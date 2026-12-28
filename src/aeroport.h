@@ -17,10 +17,10 @@
 
 /* Fichiers de donnees. A la fusion, le Makefile peut donner d'autres chemins (-DFICHIER_VOLS=...). */
 #ifndef FICHIER_AEROPORTS
-#define FICHIER_AEROPORTS "aeroports.txt"   /* id code nom ville pays capacite type statut */
+#define FICHIER_AEROPORTS "data/aeroports.txt"   /* id code nom ville pays capacite type statut */
 #endif
 #ifndef FICHIER_VOLS
-#define FICHIER_VOLS "vols.txt"             /* fichier commun aux modules 2, 3, 4 et 6 */
+#define FICHIER_VOLS "data/vols.txt"             /* fichier commun aux modules 2, 3, 4 et 6 */
 #endif
 
 typedef struct

@@ -1,3 +1,7 @@
 *.o
 src/carthage
 *.bak
+cartes/
+exports/
+data/sauvegardes/
+__pycache__/

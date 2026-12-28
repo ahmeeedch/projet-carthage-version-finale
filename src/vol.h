@@ -16,19 +16,19 @@
 
 /* Fichiers de donnees. A la fusion, le Makefile peut donner d'autres chemins (-DFICHIER_VOLS=...). */
 #ifndef FICHIER_VOLS
-#define FICHIER_VOLS         "vols.txt"          /* fichier commun aux modules 2, 3, 4 et 6 */
+#define FICHIER_VOLS         "data/vols.txt"          /* fichier commun aux modules 2, 3, 4 et 6 */
 #endif
 #ifndef FICHIER_AVIONS
-#define FICHIER_AVIONS       "avions.txt"        /* module 5 */
+#define FICHIER_AVIONS       "data/avions.txt"        /* module 5 */
 #endif
 #ifndef FICHIER_AEROPORTS
-#define FICHIER_AEROPORTS    "aeroports.txt"     /* module 6 */
+#define FICHIER_AEROPORTS    "data/aeroports.txt"     /* module 6 */
 #endif
 #ifndef FICHIER_RESAS
-#define FICHIER_RESAS "reservations.txt"  /* module 3 : le statut est le 10e champ */
+#define FICHIER_RESAS "data/reservations.txt"  /* module 3 : le statut est le 10e champ */
 #endif
 #ifndef FICHIER_AFFECTATIONS
-#define FICHIER_AFFECTATIONS "affectations.txt"  /* module 4 : matricule;id_vol */
+#define FICHIER_AFFECTATIONS "data/affectations.txt"  /* module 4 : matricule;id_vol */
 #endif
 
 typedef struct

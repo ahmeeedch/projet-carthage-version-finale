@@ -1,0 +1,25 @@
+{
+ "features": [
+  "delai_jours",
+  "coef_classe",
+  "prix",
+  "escales",
+  "duree_h",
+  "repas",
+  "pmr",
+  "bagages",
+  "nuit",
+  "weekend_res",
+  "jour_depart",
+  "mois_depart",
+  "nb_avant",
+  "taux_annul_passe",
+  "taux_repas_passe",
+  "bag_moy_passe"
+ ],
+ "auc": {
+  "Regression logistique": 0.738629403121023,
+  "Reseau de neurones (MLP)": 0.7191756403217292,
+  "Gradient boosting": 0.7298419388384446
+ }
+}

@@ -19,6 +19,7 @@
 #include "support.h"
 #include "ui_theme.h"
 #include "passager.h"
+#include "pont_reservations.h"
 
 int
 main (int argc, char *argv[])
@@ -32,6 +33,7 @@ main (int argc, char *argv[])
   textdomain (GETTEXT_PACKAGE);
 #endif
 
+  pont_dossier ();
   gtk_set_locale ();
   gtk_init (&argc, &argv);
   setlocale (LC_NUMERIC, "C");   /* 12.5 et non 12,5 dans les fichiers texte (sscanf / fprintf) */
@@ -47,6 +49,7 @@ main (int argc, char *argv[])
       nuit = TRUE;
 
   theme_init (nuit);        /* palette + gtkrc AVANT de créer la 1re fenêtre */
+  pont_demarrer ();
   connexion_ouvrir ();      /* create_window_connexion () + habillage + animation */
 
   gtk_main ();

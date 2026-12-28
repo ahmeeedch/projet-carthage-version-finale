@@ -1,0 +1,40 @@
+{
+ "colonnes": [
+  "prix",
+  "escales",
+  "duree_h",
+  "mois",
+  "jour",
+  "heure",
+  "week_end",
+  "ete_fetes",
+  "vers_Dubai",
+  "vers_Francfort",
+  "vers_Istanbul",
+  "vers_Le Caire",
+  "vers_Londres",
+  "vers_Lyon",
+  "vers_Madrid",
+  "vers_Marseille",
+  "vers_Milan",
+  "vers_New York",
+  "vers_Paris",
+  "vers_Rome"
+ ],
+ "villes": [
+  "Dubai",
+  "Francfort",
+  "Istanbul",
+  "Le Caire",
+  "Londres",
+  "Lyon",
+  "Madrid",
+  "Marseille",
+  "Milan",
+  "New York",
+  "Paris",
+  "Rome"
+ ],
+ "modele": "Gradient boosting",
+ "mae": 0.05806086374141996
+}

@@ -16,16 +16,16 @@
 
 /* Fichiers de donnees. A la fusion, le Makefile peut donner d'autres chemins (-DFICHIER_VOLS=...). */
 #ifndef FICHIER_AVIONS
-#define FICHIER_AVIONS "avions.txt"                 /* id immat modele constructeur places annee etat heures revision */
+#define FICHIER_AVIONS "data/avions.txt"                 /* id immat modele constructeur places annee etat heures revision */
 #endif
 #ifndef FICHIER_INTERVENTIONS
-#define FICHIER_INTERVENTIONS "interventions.txt"   /* id_avion;date;type;duree;cout */
+#define FICHIER_INTERVENTIONS "data/interventions.txt"   /* id_avion;date;type;duree;cout */
 #endif
 #ifndef FICHIER_VOLS
-#define FICHIER_VOLS "vols.txt"                     /* fichier commun aux modules 2, 3, 4, 5 et 6 */
+#define FICHIER_VOLS "data/vols.txt"                     /* fichier commun aux modules 2, 3, 4, 5 et 6 */
 #endif
 #ifndef FICHIER_RESAS
-#define FICHIER_RESAS "reservations.txt"            /* module 3 : id_vol = 3e champ, statut = 10e champ */
+#define FICHIER_RESAS "data/reservations.txt"            /* module 3 : id_vol = 3e champ, statut = 10e champ */
 #endif
 
 typedef struct

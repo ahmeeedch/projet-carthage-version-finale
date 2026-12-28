@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glade-interface>
+  <widget class="GtkWindow" id="WC_fenetre_reservation">
+    <property name="title">Carthage Airways - Reservations</property>
+    <property name="default_width">850</property>
+    <property name="default_height">550</property>
+    <property name="window_position">GTK_WIN_POS_CENTER</property>
+
+    <child>
+      <widget class="GtkVBox" id="WC_vbox_principal">
+        <property name="visible">True</property>
+        <property name="border_width">12</property>
+        <property name="spacing">8</property>
+
+        <child>
+          <widget class="GtkLabel" id="WC_titre">
+            <property name="visible">True</property>
+            <property name="label">CARTHAGE AIRWAYS - GESTION DES RESERVATIONS</property>
+          </widget>
+        </child>
+
+        <child>
+          <widget class="GtkHBox" id="WC_ligne_id">
+            <property name="visible">True</property>
+            <property name="spacing">8</property>
+            <child>
+              <widget class="GtkLabel" id="WC_label_id">
+                <property name="visible">True</property>
+                <property name="label">ID reservation :</property>
+              </widget>
+            </child>
+            <child>
+              <widget class="GtkEntry" id="WC_entry_id">
+                <property name="visible">True</property>
+              </widget>
+            </child>
+            <child>
+              <widget class="GtkLabel" id="WC_label_passager">
+                <property name="visible">True</property>
+                <property name="label">ID passager :</property>
+              </widget>
+            </child>
+            <child>
+              <widget class="GtkEntry" id="WC_entry_passager">
+                <property name="visible">True</property>
+              </widget>
+            </child>
+            <child>
+              <widget class="GtkLabel" id="WC_label_vol">
+                <property name="visible">True</property>
+                <property name="label">ID vol :</property>
+              </widget>
+            </child>
+            <child>
+              <widget class="GtkEntry" id="WC_entry_vol">
+                <property name="visible">True</property>
+              </widget>
+            </child>
+          </widget>
+        </child>
+
+        <child>
+          <widget class="GtkHBox" id="WC_ligne_options">
+            <property name="visible">True</property>
+            <property name="spacing">8</property>
+            <child>
+              <widget class="GtkLabel" id="WC_label_classe">
+                <property name="visible">True</property>
+                <property name="label">Classe :</property>
+              </widget>
+            </child>
+            <child>
+              <widget class="GtkComboBox" id="WC_combo_classe">
+                <property name="visible">True</property>
+              </widget>
+            </child>
+            <child>
+              <widget class="GtkLabel" id="WC_label_siege">
+                <property name="visible">True</property>
+                <property name="label">Siege :</property>
+              </widget>
+            </child>
+            <child>
+              <widget class="GtkEntry" id="WC_entry_siege">
+                <property name="visible">True</property>
+              </widget>
+            </child>
+          </widget>
+        </child>
+
+        <child>
+          <widget class="GtkHBox" id="WC_ligne_services">
+            <property name="visible">True</property>
+            <property name="spacing">12</property>
+            <child>
+              <widget class="GtkCheckButton" id="WC_check_repas">
+                <property name="visible">True</property>
+                <property name="label">Repas</property>
+              </widget>
+            </child>
+            <child>
+              <widget class="GtkCheckButton" id="WC_check_pmr">
+                <property name="visible">True</property>
+                <property name="label">Assistance PMR</property>
+              </widget>
+            </child>
+            <child>
+              <widget class="GtkCheckButton" id="WC_check_bagage">
+                <property name="visible">True</property>
+                <property name="label">Bagage supplementaire</property>
+              </widget>
+            </child>
+          </widget>
+        </child>
+
+        <child>
+          <widget class="GtkHBox" id="WC_ligne_boutons">
+            <property name="visible">True</property>
+            <property name="spacing">8</property>
+            <child>
+              <widget class="GtkButton" id="WC_btn_ajouter">
+                <property name="visible">True</property>
+                <property name="label">Ajouter</property>
+              </widget>
+            </child>
+            <child>
+              <widget class="GtkButton" id="WC_btn_modifier">
+                <property name="visible">True</property>
+                <property name="label">Modifier</property>
+              </widget>
+            </child>
+            <child>
+              <widget class="GtkButton" id="WC_btn_supprimer">
+                <property name="visible">True</property>
+                <property name="label">Supprimer</property>
+              </widget>
+            </child>
+            <child>
+              <widget class="GtkButton" id="WC_btn_actualiser">
+                <property name="visible">True</property>
+                <property name="label">Actualiser</property>
+              </widget>
+            </child>
+          </widget>
+        </child>
+
+        <child>
+          <widget class="GtkVBox" id="WC_zone_recherche">
+            <property name="visible">True</property>
+            <property name="spacing">5</property>
+            <child>
+              <widget class="GtkLabel" id="WC_label_recherche">
+                <property name="visible">True</property>
+                <property name="label">RECHERCHE ET FILTRAGE</property>
+              </widget>
+            </child>
+            <child>
+              <widget class="GtkHBox" id="WC_ligne_filtre_ids">
+                <property name="visible">True</property>
+                <property name="spacing">5</property>
+                <child>
+                  <widget class="GtkEntry" id="WC_filtre_id">
+                    <property name="visible">True</property>
+                    <property name="placeholder_text">ID reservation</property>
+                  </widget>
+                </child>
+                <child>
+                  <widget class="GtkEntry" id="WC_filtre_passager">
+                    <property name="visible">True</property>
+                    <property name="placeholder_text">ID passager</property>
+                  </widget>
+                </child>
+                <child>
+                  <widget class="GtkEntry" id="WC_filtre_vol">
+                    <property name="visible">True</property>
+                    <property name="placeholder_text">ID vol</property>
+                  </widget>
+                </child>
+              </widget>
+            </child>
+            <child>
+              <widget class="GtkHBox" id="WC_ligne_filtre_options">
+                <property name="visible">True</property>
+                <property name="spacing">5</property>
+                <child>
+                  <widget class="GtkComboBox" id="WC_filtre_classe">
+                    <property name="visible">True</property>
+                  </widget>
+                </child>
+                <child>
+                  <widget class="GtkComboBox" id="WC_filtre_statut">
+                    <property name="visible">True</property>
+                  </widget>
+                </child>
+                <child>
+                  <widget class="GtkButton" id="WC_btn_rechercher">
+                    <property name="visible">True</property>
+                    <property name="label">Rechercher</property>
+                  </widget>
+                </child>
+                <child>
+                  <widget class="GtkButton" id="WC_btn_effacer_filtre">
+                    <property name="visible">True</property>
+                    <property name="label">Effacer les filtres</property>
+                  </widget>
+                </child>
+              </widget>
+            </child>
+          </widget>
+        </child>
+
+        <child>
+          <widget class="GtkScrolledWindow" id="WC_scroll_reservations">
+            <property name="visible">True</property>
+            <property name="hscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
+            <property name="vscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
+            <child>
+              <widget class="GtkTreeView" id="WC_tree_reservations">
+                <property name="visible">True</property>
+              </widget>
+            </child>
+          </widget>
+          <packing>
+            <property name="expand">True</property>
+            <property name="fill">True</property>
+          </packing>
+        </child>
+
+      </widget>
+    </child>
+  </widget>
+</glade-interface>

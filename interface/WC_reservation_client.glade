@@ -1,0 +1,2190 @@
+<?xml version="1.0" standalone="no"?> <!--*- mode: xml -*-->
+<!DOCTYPE glade-interface SYSTEM "http://glade.gnome.org/glade-2.0.dtd">
+
+<glade-interface>
+
+<widget class="GtkWindow" id="WC_fenetre_client">
+<property name="title">Carthage Airways - Espace passager</property>
+<property name="type">GTK_WINDOW_TOPLEVEL</property>
+<property name="window_position">GTK_WIN_POS_CENTER</property>
+<property name="default_width">1260</property>
+<property name="default_height">880</property>
+<property name="resizable">True</property>
+<property name="visible">False</property>
+<child>
+<widget class="GtkVBox" id="WC_esp_vbox_racine">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">0</property>
+<child>
+<widget class="GtkEventBox" id="WC_esp_topbar_barre">
+<property name="width_request">-1</property>
+<property name="height_request">66</property>
+<property name="visible">True</property>
+<property name="visible_window">True</property>
+<property name="above_child">False</property>
+<child>
+<widget class="GtkHBox" id="WC_esp_hbox_barre">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">0</property>
+<child>
+<widget class="GtkEventBox" id="WC_esp_icone_burger">
+<property name="width_request">76</property>
+<property name="height_request">-1</property>
+<property name="visible">True</property>
+<property name="visible_window">False</property>
+<property name="above_child">False</property>
+<child>
+<widget class="GtkLabel" id="WC_esp_icotxt_burger">
+<property name="visible">True</property>
+<property name="label">☰</property>
+<property name="use_markup">False</property>
+<property name="xalign">0.5</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkImage" id="WC_esp_img_logo">
+<property name="visible">True</property>
+<property name="pixbuf">logo_ca_32.png</property>
+<property name="xalign">0.5</property>
+<property name="yalign">0.5</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkLabel" id="WC_esp_marque_nom">
+<property name="visible">True</property>
+<property name="label">CARTHAGE AIRWAYS</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">10</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_align_role">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xscale">0</property>
+<property name="yscale">0</property>
+<property name="top_padding">0</property>
+<property name="bottom_padding">0</property>
+<property name="left_padding">0</property>
+<property name="right_padding">0</property>
+<child>
+<widget class="GtkEventBox" id="WC_esp_chipa_role">
+<property name="width_request">-1</property>
+<property name="height_request">-1</property>
+<property name="visible">True</property>
+<property name="visible_window">False</property>
+<property name="above_child">False</property>
+<child>
+<widget class="GtkLabel" id="WC_esp_chiptxt_role">
+<property name="visible">True</property>
+<property name="label">PASSAGER</property>
+<property name="use_markup">False</property>
+<property name="xalign">0.5</property>
+<property name="yalign">0.5</property>
+<property name="xpad">11</property>
+<property name="ypad">5</property>
+<property name="wrap">False</property>
+</widget>
+</child>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">4</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkLabel" id="WC_esp_vide_barre">
+<property name="visible">True</property>
+<property name="label"></property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">True</property><property name="fill">True</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_align_bascule">
+<property name="visible">True</property>
+<property name="xalign">0.5</property>
+<property name="yalign">0.5</property>
+<property name="xscale">0</property>
+<property name="yscale">0</property>
+<property name="top_padding">0</property>
+<property name="bottom_padding">0</property>
+<property name="left_padding">0</property>
+<property name="right_padding">0</property>
+<child>
+<widget class="GtkEventBox" id="WC_esp_bascule_theme">
+<property name="width_request">-1</property>
+<property name="height_request">-1</property>
+<property name="visible">True</property>
+<property name="visible_window">False</property>
+<property name="above_child">False</property>
+<child>
+<widget class="GtkLabel" id="WC_esp_val_bascule">
+<property name="visible">True</property>
+<property name="label">☀  Jour</property>
+<property name="use_markup">False</property>
+<property name="xalign">0.5</property>
+<property name="yalign">0.5</property>
+<property name="xpad">14</property>
+<property name="ypad">6</property>
+<property name="wrap">False</property>
+</widget>
+</child>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">10</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_align_avatar">
+<property name="visible">True</property>
+<property name="xalign">0.5</property>
+<property name="yalign">0.5</property>
+<property name="xscale">0</property>
+<property name="yscale">0</property>
+<property name="top_padding">0</property>
+<property name="bottom_padding">0</property>
+<property name="left_padding">0</property>
+<property name="right_padding">0</property>
+<child>
+<widget class="GtkDrawingArea" id="WC_esp_avatar_initiales">
+<property name="visible">True</property>
+<property name="width_request">38</property>
+<property name="height_request">38</property>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">4</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_align_qui">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xscale">0</property>
+<property name="yscale">0</property>
+<property name="top_padding">0</property>
+<property name="bottom_padding">0</property>
+<property name="left_padding">0</property>
+<property name="right_padding">0</property>
+<child>
+<widget class="GtkVBox" id="WC_esp_vbox_qui">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">1</property>
+<child>
+<widget class="GtkLabel" id="WC_esp_val_nom">
+<property name="visible">True</property>
+<property name="label">Passager</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkLabel" id="WC_esp_t3_role">
+<property name="visible">True</property>
+<property name="label">Passager</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">6</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_align_deco">
+<property name="visible">True</property>
+<property name="xalign">0.5</property>
+<property name="yalign">0.5</property>
+<property name="xscale">0</property>
+<property name="yscale">0</property>
+<property name="top_padding">0</property>
+<property name="bottom_padding">0</property>
+<property name="left_padding">0</property>
+<property name="right_padding">0</property>
+<child>
+<widget class="GtkButton" id="WC_esp_btnf_deconnexion">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="label">Fermer</property>
+<property name="use_underline">False</property>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">14</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkEventBox" id="WC_esp_ligne_haut">
+<property name="width_request">-1</property>
+<property name="height_request">1</property>
+<property name="visible">True</property>
+<property name="visible_window">True</property>
+<property name="above_child">False</property>
+<child>
+<widget class="GtkLabel" id="WC_esp_vide_haut">
+<property name="visible">True</property>
+<property name="label"></property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkHBox" id="WC_esp_hbox_corps">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">0</property>
+<child>
+<widget class="GtkEventBox" id="WC_esp_sidebar_menu">
+<property name="width_request">248</property>
+<property name="height_request">-1</property>
+<property name="visible">True</property>
+<property name="visible_window">True</property>
+<property name="above_child">False</property>
+<child>
+<widget class="GtkVBox" id="WC_esp_vbox_nav">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">4</property>
+<property name="border_width">14</property>
+<child>
+<widget class="GtkLabel" id="WC_esp_sur_navigation">
+<property name="visible">True</property>
+<property name="label">NAVIGATION</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkEventBox" id="WC_esp_nav_rv">
+<property name="width_request">-1</property>
+<property name="height_request">46</property>
+<property name="visible">True</property>
+<property name="visible_window">False</property>
+<property name="above_child">False</property>
+<child>
+<widget class="GtkHBox" id="WC_esp_hbox_nav_rv">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">0</property>
+<child>
+<widget class="GtkLabel" id="WC_esp_badge_rv">
+<property name="visible">True</property>
+<property name="label">RV</property>
+<property name="use_markup">False</property>
+<property name="xalign">0.5</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+<property name="width_request">54</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkLabel" id="WC_esp_navtxt_rv">
+<property name="visible">True</property>
+<property name="label">Réserver un vol</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">True</property><property name="fill">True</property></packing>
+</child>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkEventBox" id="WC_esp_nav_mr">
+<property name="width_request">-1</property>
+<property name="height_request">46</property>
+<property name="visible">True</property>
+<property name="visible_window">False</property>
+<property name="above_child">False</property>
+<child>
+<widget class="GtkHBox" id="WC_esp_hbox_nav_mr">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">0</property>
+<child>
+<widget class="GtkLabel" id="WC_esp_badge_mr">
+<property name="visible">True</property>
+<property name="label">MR</property>
+<property name="use_markup">False</property>
+<property name="xalign">0.5</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+<property name="width_request">54</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkLabel" id="WC_esp_navtxt_mr">
+<property name="visible">True</property>
+<property name="label">Mes réservations</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">True</property><property name="fill">True</property></packing>
+</child>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkEventBox" id="WC_esp_nav_as">
+<property name="width_request">-1</property>
+<property name="height_request">46</property>
+<property name="visible">True</property>
+<property name="visible_window">False</property>
+<property name="above_child">False</property>
+<child>
+<widget class="GtkHBox" id="WC_esp_hbox_nav_as">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">0</property>
+<child>
+<widget class="GtkLabel" id="WC_esp_badge_as">
+<property name="visible">True</property>
+<property name="label">IA</property>
+<property name="use_markup">False</property>
+<property name="xalign">0.5</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+<property name="width_request">54</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkLabel" id="WC_esp_navtxt_as">
+<property name="visible">True</property>
+<property name="label">Assistant IA</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">True</property><property name="fill">True</property></packing>
+</child>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkEventBox" id="WC_esp_nav_pa">
+<property name="width_request">-1</property>
+<property name="height_request">46</property>
+<property name="visible">True</property>
+<property name="visible_window">False</property>
+<property name="above_child">False</property>
+<child>
+<widget class="GtkHBox" id="WC_esp_hbox_nav_pa">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">0</property>
+<child>
+<widget class="GtkLabel" id="WC_esp_badge_pa">
+<property name="visible">True</property>
+<property name="label">PA</property>
+<property name="use_markup">False</property>
+<property name="xalign">0.5</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+<property name="width_request">54</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkLabel" id="WC_esp_navtxt_pa">
+<property name="visible">True</property>
+<property name="label">Prix et alertes</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">True</property><property name="fill">True</property></packing>
+</child>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkEventBox" id="WC_esp_ligne_menu">
+<property name="width_request">1</property>
+<property name="height_request">-1</property>
+<property name="visible">True</property>
+<property name="visible_window">True</property>
+<property name="above_child">False</property>
+<child>
+<widget class="GtkLabel" id="WC_esp_vide_menu">
+<property name="visible">True</property>
+<property name="label"></property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkVBox" id="WC_esp_vbox_contenu">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">18</property>
+<property name="border_width">28</property>
+<child>
+<widget class="GtkHBox" id="WC_esp_hbox_entete">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">12</property>
+<child>
+<widget class="GtkVBox" id="WC_esp_vbox_titres">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">6</property>
+<child>
+<widget class="GtkLabel" id="WC_esp_titre_page">
+<property name="visible">True</property>
+<property name="label">Réserver un vol</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkLabel" id="WC_esp_t2_soustitre">
+<property name="visible">True</property>
+<property name="label"></property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">True</property><property name="fill">True</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_align_toast">
+<property name="visible">True</property>
+<property name="xalign">1</property>
+<property name="yalign">0.5</property>
+<property name="xscale">0</property>
+<property name="yscale">0</property>
+<property name="top_padding">0</property>
+<property name="bottom_padding">0</property>
+<property name="left_padding">0</property>
+<property name="right_padding">0</property>
+<child>
+<widget class="GtkEventBox" id="WC_esp_toast_message">
+<property name="visible">False</property>
+<property name="visible_window">False</property>
+<property name="above_child">False</property>
+<child>
+<widget class="GtkLabel" id="WC_esp_toasttxt_message">
+<property name="visible">True</property>
+<property name="label"></property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">16</property>
+<property name="ypad">7</property>
+<property name="wrap">False</property>
+</widget>
+</child>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property><property name="pack_type">GTK_PACK_END</property></packing>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkNotebook" id="WC_esp_notebook_pages">
+<property name="visible">True</property>
+<property name="show_tabs">False</property>
+<property name="show_border">False</property>
+<property name="can_focus">False</property>
+<child>
+<widget class="GtkScrolledWindow" id="WC_esp_scroll_rv">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="hscrollbar_policy">GTK_POLICY_NEVER</property>
+<property name="vscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
+<property name="shadow_type">GTK_SHADOW_NONE</property>
+<child>
+<widget class="GtkViewport" id="WC_esp_vp_rv">
+<property name="visible">True</property>
+<property name="shadow_type">GTK_SHADOW_NONE</property>
+<child>
+<widget class="GtkVBox" id="WC_esp_vbox_page_vols">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">14</property>
+<child>
+<widget class="GtkLabel" id="WC_label_client_bienvenue">
+<property name="visible">True</property>
+<property name="label">Bienvenue</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_carte_recherche">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">0</property>
+<property name="xscale">1</property>
+<property name="yscale">1</property>
+<property name="top_padding">18</property>
+<property name="bottom_padding">18</property>
+<property name="left_padding">18</property>
+<property name="right_padding">18</property>
+<child>
+<widget class="GtkVBox" id="WC_esp_vbox_recherche">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">14</property>
+<child>
+<widget class="GtkLabel" id="WC_label_section_vols">
+<property name="visible">True</property>
+<property name="label">Rechercher un vol</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkHBox" id="WC_esp_hbox_recherche_vol">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">12</property>
+<child>
+<widget class="GtkVBox" id="WC_esp_vbox_r_dep">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">6</property>
+<child>
+<widget class="GtkLabel" id="WC_lbl_rech_depart">
+<property name="visible">True</property>
+<property name="label">VILLE DE DÉPART</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_champ_r_dep">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">0</property>
+<property name="xscale">1</property>
+<property name="yscale">1</property>
+<property name="top_padding">3</property>
+<property name="bottom_padding">3</property>
+<property name="left_padding">9</property>
+<property name="right_padding">9</property>
+<property name="width_request">160</property>
+<child>
+<widget class="GtkEntry" id="WC_rech_depart">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="has_frame">False</property>
+<property name="editable">True</property>
+<property name="visibility">True</property>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkVBox" id="WC_esp_vbox_r_arr">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">6</property>
+<child>
+<widget class="GtkLabel" id="WC_lbl_rech_arrivee">
+<property name="visible">True</property>
+<property name="label">DESTINATION</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_champ_r_arr">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">0</property>
+<property name="xscale">1</property>
+<property name="yscale">1</property>
+<property name="top_padding">3</property>
+<property name="bottom_padding">3</property>
+<property name="left_padding">9</property>
+<property name="right_padding">9</property>
+<property name="width_request">160</property>
+<child>
+<widget class="GtkEntry" id="WC_rech_arrivee">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="has_frame">False</property>
+<property name="editable">True</property>
+<property name="visibility">True</property>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkVBox" id="WC_esp_vbox_r_date">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">6</property>
+<child>
+<widget class="GtkLabel" id="WC_lbl_rech_date">
+<property name="visible">True</property>
+<property name="label">DATE (AAAA-MM-JJ)</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_champ_r_date">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">0</property>
+<property name="xscale">1</property>
+<property name="yscale">1</property>
+<property name="top_padding">3</property>
+<property name="bottom_padding">3</property>
+<property name="left_padding">9</property>
+<property name="right_padding">9</property>
+<property name="width_request">150</property>
+<child>
+<widget class="GtkEntry" id="WC_rech_date">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="has_frame">False</property>
+<property name="editable">True</property>
+<property name="visibility">True</property>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkVBox" id="WC_esp_vbox_r_esc">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">6</property>
+<child>
+<widget class="GtkLabel" id="WC_lbl_rech_escales">
+<property name="visible">True</property>
+<property name="label">ESCALES</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_champ_r_esc">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">0</property>
+<property name="xscale">1</property>
+<property name="yscale">1</property>
+<property name="top_padding">3</property>
+<property name="bottom_padding">3</property>
+<property name="left_padding">9</property>
+<property name="right_padding">9</property>
+<property name="width_request">150</property>
+<child>
+<widget class="GtkHBox" id="WC_zone_rech_escales">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkLabel" id="WC_esp_vide_r">
+<property name="visible">True</property>
+<property name="label"></property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">True</property><property name="fill">True</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_align_btn_r">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">1</property>
+<property name="xscale">0</property>
+<property name="yscale">0</property>
+<property name="top_padding">0</property>
+<property name="bottom_padding">0</property>
+<property name="left_padding">0</property>
+<property name="right_padding">0</property>
+<child>
+<widget class="GtkHBox" id="WC_esp_hbox_btn_r">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">8</property>
+<child>
+<widget class="GtkButton" id="WC_btn_client_rechercher_vol">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="label">Rechercher</property>
+<property name="use_underline">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkButton" id="WC_btn_client_tous_vols">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="label">Tous les vols</property>
+<property name="use_underline">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkLabel" id="WC_label_client_info_vols">
+<property name="visible">True</property>
+<property name="label"></property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_carte_vols">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">0</property>
+<property name="xscale">1</property>
+<property name="yscale">1</property>
+<property name="top_padding">18</property>
+<property name="bottom_padding">18</property>
+<property name="left_padding">18</property>
+<property name="right_padding">18</property>
+<child>
+<widget class="GtkScrolledWindow" id="WC_scroll_vols">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="height_request">200</property>
+<property name="hscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
+<property name="vscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
+<property name="shadow_type">GTK_SHADOW_NONE</property>
+<child>
+<widget class="GtkTreeView" id="WC_tree_vols">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="headers_visible">True</property>
+<property name="rules_hint">True</property>
+<property name="enable_search">False</property>
+</widget>
+</child>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">True</property><property name="fill">True</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_carte_options">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">0</property>
+<property name="xscale">1</property>
+<property name="yscale">1</property>
+<property name="top_padding">18</property>
+<property name="bottom_padding">18</property>
+<property name="left_padding">18</property>
+<property name="right_padding">18</property>
+<child>
+<widget class="GtkVBox" id="WC_esp_vbox_options">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">14</property>
+<child>
+<widget class="GtkLabel" id="WC_esp_stitre_options">
+<property name="visible">True</property>
+<property name="label">Vos options</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkHBox" id="WC_esp_hbox_options">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">22</property>
+<child>
+<widget class="GtkVBox" id="WC_esp_vbox_o_classe">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">6</property>
+<child>
+<widget class="GtkLabel" id="WC_lbl_client_classe">
+<property name="visible">True</property>
+<property name="label">CLASSE</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_champ_o_classe">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">0</property>
+<property name="xscale">1</property>
+<property name="yscale">1</property>
+<property name="top_padding">3</property>
+<property name="bottom_padding">3</property>
+<property name="left_padding">9</property>
+<property name="right_padding">9</property>
+<property name="width_request">160</property>
+<child>
+<widget class="GtkHBox" id="WC_zone_client_classe">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkVBox" id="WC_esp_vbox_o_siege">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">6</property>
+<child>
+<widget class="GtkLabel" id="WC_lbl_client_siege">
+<property name="visible">True</property>
+<property name="label">SIÈGE (EX : 12A)</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_champ_o_siege">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">0</property>
+<property name="xscale">1</property>
+<property name="yscale">1</property>
+<property name="top_padding">3</property>
+<property name="bottom_padding">3</property>
+<property name="left_padding">9</property>
+<property name="right_padding">9</property>
+<property name="width_request">120</property>
+<child>
+<widget class="GtkEntry" id="WC_entry_client_siege">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="has_frame">False</property>
+<property name="editable">True</property>
+<property name="visibility">True</property>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_align_plan">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">1</property>
+<property name="xscale">0</property>
+<property name="yscale">0</property>
+<property name="top_padding">0</property>
+<property name="bottom_padding">0</property>
+<property name="left_padding">0</property>
+<property name="right_padding">0</property>
+<child>
+<widget class="GtkButton" id="WC_esp_btn_plan_cabine">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="label">Plan</property>
+<property name="use_underline">False</property>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_align_repas">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">1</property>
+<property name="xscale">0</property>
+<property name="yscale">0</property>
+<property name="top_padding">0</property>
+<property name="bottom_padding">0</property>
+<property name="left_padding">0</property>
+<property name="right_padding">0</property>
+<child>
+<widget class="GtkCheckButton" id="WC_check_client_repas">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="label">Repas particulier (+25 DT)</property>
+<property name="use_underline">False</property>
+<property name="active">False</property>
+<property name="draw_indicator">True</property>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_align_pmr">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">1</property>
+<property name="xscale">0</property>
+<property name="yscale">0</property>
+<property name="top_padding">0</property>
+<property name="bottom_padding">0</property>
+<property name="left_padding">0</property>
+<property name="right_padding">0</property>
+<child>
+<widget class="GtkCheckButton" id="WC_check_client_pmr">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="label">Assistance PMR (gratuite)</property>
+<property name="use_underline">False</property>
+<property name="active">False</property>
+<property name="draw_indicator">True</property>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkVBox" id="WC_esp_vbox_o_bag">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">6</property>
+<child>
+<widget class="GtkLabel" id="WC_lbl_client_bagage">
+<property name="visible">True</property>
+<property name="label">BAGAGES SUP. (+30 DT)</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_champ_o_bag">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">0</property>
+<property name="xscale">1</property>
+<property name="yscale">1</property>
+<property name="top_padding">3</property>
+<property name="bottom_padding">3</property>
+<property name="left_padding">9</property>
+<property name="right_padding">9</property>
+<property name="width_request">90</property>
+<child>
+<widget class="GtkSpinButton" id="WC_spin_client_bagage">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="climb_rate">1</property>
+<property name="digits">0</property>
+<property name="numeric">True</property>
+<property name="adjustment">0 0 10 1 1 0</property>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkHBox" id="WC_esp_hbox_reserver">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">10</property>
+<child>
+<widget class="GtkLabel" id="WC_label_client_prix">
+<property name="visible">True</property>
+<property name="label"></property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkLabel" id="WC_esp_vide_res">
+<property name="visible">True</property>
+<property name="label"></property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">True</property><property name="fill">True</property></packing>
+</child>
+<child>
+<widget class="GtkButton" id="WC_esp_btn_alerte_prix">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="label">Surveiller le prix</property>
+<property name="use_underline">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkButton" id="WC_esp_btn_liste_attente">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="label">Liste d'attente</property>
+<property name="use_underline">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkButton" id="WC_esp_btn_ia_conseil">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="label">Conseil IA</property>
+<property name="use_underline">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkButton" id="WC_btn_client_calculer">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="label">Détail du prix</property>
+<property name="use_underline">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkButton" id="WC_btn_client_reserver">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="label">Réserver ce vol</property>
+<property name="use_underline">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkLabel" id="WC_esp_t2_ia_conseil">
+<property name="visible">True</property>
+<property name="label"></property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+</child>
+</widget>
+</child>
+</widget>
+</child>
+<child>
+<widget class="GtkScrolledWindow" id="WC_esp_scroll_mr">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="hscrollbar_policy">GTK_POLICY_NEVER</property>
+<property name="vscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
+<property name="shadow_type">GTK_SHADOW_NONE</property>
+<child>
+<widget class="GtkViewport" id="WC_esp_vp_mr">
+<property name="visible">True</property>
+<property name="shadow_type">GTK_SHADOW_NONE</property>
+<child>
+<widget class="GtkVBox" id="WC_esp_vbox_page_mes">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">14</property>
+<child>
+<widget class="GtkAlignment" id="WC_esp_carte_mes">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">0</property>
+<property name="xscale">1</property>
+<property name="yscale">1</property>
+<property name="top_padding">18</property>
+<property name="bottom_padding">18</property>
+<property name="left_padding">18</property>
+<property name="right_padding">18</property>
+<child>
+<widget class="GtkVBox" id="WC_esp_vbox_mes">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">14</property>
+<child>
+<widget class="GtkLabel" id="WC_label_section_res">
+<property name="visible">True</property>
+<property name="label">Mes réservations</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkScrolledWindow" id="WC_scroll_mes_reservations">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="height_request">250</property>
+<property name="hscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
+<property name="vscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
+<property name="shadow_type">GTK_SHADOW_NONE</property>
+<child>
+<widget class="GtkTreeView" id="WC_tree_mes_reservations">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="headers_visible">True</property>
+<property name="rules_hint">True</property>
+<property name="enable_search">False</property>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">True</property><property name="fill">True</property></packing>
+</child>
+<child>
+<widget class="GtkHBox" id="WC_esp_hbox_actions_res">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">12</property>
+<child>
+<widget class="GtkVBox" id="WC_esp_vbox_nsiege">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">6</property>
+<child>
+<widget class="GtkLabel" id="WC_lbl_nouveau_siege">
+<property name="visible">True</property>
+<property name="label">NOUVEAU SIÈGE (EX : 14C)</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_champ_nsiege">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">0</property>
+<property name="xscale">1</property>
+<property name="yscale">1</property>
+<property name="top_padding">3</property>
+<property name="bottom_padding">3</property>
+<property name="left_padding">9</property>
+<property name="right_padding">9</property>
+<property name="width_request">120</property>
+<child>
+<widget class="GtkEntry" id="WC_entry_client_nouveau_siege">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="has_frame">False</property>
+<property name="editable">True</property>
+<property name="visibility">True</property>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_align_plan2">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">1</property>
+<property name="xscale">0</property>
+<property name="yscale">0</property>
+<property name="top_padding">0</property>
+<property name="bottom_padding">0</property>
+<property name="left_padding">0</property>
+<property name="right_padding">0</property>
+<child>
+<widget class="GtkButton" id="WC_esp_btn_plan_cabine2">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="label">Plan</property>
+<property name="use_underline">False</property>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_align_changer">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">1</property>
+<property name="xscale">0</property>
+<property name="yscale">0</property>
+<property name="top_padding">0</property>
+<property name="bottom_padding">0</property>
+<property name="left_padding">0</property>
+<property name="right_padding">0</property>
+<child>
+<widget class="GtkButton" id="WC_btn_client_changer_siege">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="label">Changer de siège</property>
+<property name="use_underline">False</property>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_align_billet">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">1</property>
+<property name="xscale">0</property>
+<property name="yscale">0</property>
+<property name="top_padding">0</property>
+<property name="bottom_padding">0</property>
+<property name="left_padding">0</property>
+<property name="right_padding">0</property>
+<child>
+<widget class="GtkButton" id="WC_esp_btnp_billet">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="label">Carte d'embarquement</property>
+<property name="use_underline">False</property>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkLabel" id="WC_esp_vide_act">
+<property name="visible">True</property>
+<property name="label"></property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">True</property><property name="fill">True</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_align_annuler">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">1</property>
+<property name="xscale">0</property>
+<property name="yscale">0</property>
+<property name="top_padding">0</property>
+<property name="bottom_padding">0</property>
+<property name="left_padding">0</property>
+<property name="right_padding">0</property>
+<child>
+<widget class="GtkButton" id="WC_btn_client_annuler">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="label">Annuler la réservation</property>
+<property name="use_underline">False</property>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_align_actu">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">1</property>
+<property name="xscale">0</property>
+<property name="yscale">0</property>
+<property name="top_padding">0</property>
+<property name="bottom_padding">0</property>
+<property name="left_padding">0</property>
+<property name="right_padding">0</property>
+<child>
+<widget class="GtkButton" id="WC_btn_client_actualiser">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="label">Actualiser</property>
+<property name="use_underline">False</property>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkLabel" id="WC_label_client_info">
+<property name="visible">True</property>
+<property name="label"></property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">True</property><property name="fill">True</property></packing>
+</child>
+</widget>
+</child>
+</widget>
+</child>
+</widget>
+</child>
+<child>
+<widget class="GtkScrolledWindow" id="WC_esp_scroll_as">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="hscrollbar_policy">GTK_POLICY_NEVER</property>
+<property name="vscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
+<property name="shadow_type">GTK_SHADOW_NONE</property>
+<child>
+<widget class="GtkViewport" id="WC_esp_vp_as">
+<property name="visible">True</property>
+<property name="shadow_type">GTK_SHADOW_NONE</property>
+<child>
+<widget class="GtkVBox" id="WC_esp_vbox_page_ia">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">14</property>
+<child>
+<widget class="GtkAlignment" id="WC_esp_carte_ia_assistant">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">0</property>
+<property name="xscale">1</property>
+<property name="yscale">1</property>
+<property name="top_padding">18</property>
+<property name="bottom_padding">18</property>
+<property name="left_padding">18</property>
+<property name="right_padding">18</property>
+<child>
+<widget class="GtkVBox" id="WC_esp_vbox_ia_assistant">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">10</property>
+<child>
+<widget class="GtkLabel" id="WC_esp_stitre_ia_assistant">
+<property name="visible">True</property>
+<property name="label">Votre assistant de réservation</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkLabel" id="WC_esp_t2_ia_aide">
+<property name="visible">True</property>
+<property name="label">Écrivez ce que vous voulez avec vos mots : l'assistant remplit le formulaire pour vous. Touche Tab : accepter la suggestion.</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">True</property>
+<property name="width_request">900</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkHBox" id="WC_esp_hbox_question">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">12</property>
+<child>
+<widget class="GtkAlignment" id="WC_esp_champ_ia_question">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">0</property>
+<property name="xscale">1</property>
+<property name="yscale">1</property>
+<property name="top_padding">3</property>
+<property name="bottom_padding">3</property>
+<property name="left_padding">9</property>
+<property name="right_padding">9</property>
+<property name="width_request">560</property>
+<child>
+<widget class="GtkEntry" id="WC_esp_entree_ia">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="has_frame">False</property>
+<property name="editable">True</property>
+<property name="visibility">True</property>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkButton" id="WC_esp_btnp_ia_demander">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="label">Demander</property>
+<property name="use_underline">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkLabel" id="WC_esp_vide_q">
+<property name="visible">True</property>
+<property name="label"></property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">True</property><property name="fill">True</property></packing>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkHBox" id="WC_esp_hbox_ia_voix">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">10</property>
+<child>
+<widget class="GtkButton" id="WC_esp_btn_ia_vocal">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="label">Parler (micro)</property>
+<property name="use_underline">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkButton" id="WC_esp_btn_ia_llm">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="label">Question libre (LLM)</property>
+<property name="use_underline">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkLabel" id="WC_esp_vide_ia_voix">
+<property name="visible">True</property>
+<property name="label"></property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">True</property><property name="fill">True</property></packing>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkLabel" id="WC_esp_t3_ia_suggestion">
+<property name="visible">True</property>
+<property name="label"></property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkLabel" id="WC_esp_val_ia_reponse">
+<property name="visible">True</property>
+<property name="label"></property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">True</property>
+<property name="width_request">900</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkLabel" id="WC_esp_t3_ia_exemples">
+<property name="visible">True</property>
+<property name="label">Exemples :  vol de tunis vers paris demain en affaires avec repas   |   annule la reservation 12   |   change mon siege en 14C   |   combien coute le vol 2001 en premiere   |   mes reservations</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">True</property>
+<property name="width_request">900</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+</child>
+</widget>
+</child>
+</widget>
+</child>
+<child>
+<widget class="GtkScrolledWindow" id="WC_esp_scroll_pa">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="hscrollbar_policy">GTK_POLICY_NEVER</property>
+<property name="vscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
+<property name="shadow_type">GTK_SHADOW_NONE</property>
+<child>
+<widget class="GtkViewport" id="WC_esp_vp_pa">
+<property name="visible">True</property>
+<property name="shadow_type">GTK_SHADOW_NONE</property>
+<child>
+<widget class="GtkVBox" id="WC_esp_vbox_page_pa">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">14</property>
+<child>
+<widget class="GtkAlignment" id="WC_esp_carte_cal">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">0</property>
+<property name="xscale">1</property>
+<property name="yscale">1</property>
+<property name="top_padding">18</property>
+<property name="bottom_padding">18</property>
+<property name="left_padding">18</property>
+<property name="right_padding">18</property>
+<child>
+<widget class="GtkVBox" id="WC_esp_vbox_cal">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">12</property>
+<child>
+<widget class="GtkLabel" id="WC_esp_stitre_cal">
+<property name="visible">True</property>
+<property name="label">Calendrier des prix</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkLabel" id="WC_esp_t2_cal_aide">
+<property name="visible">True</property>
+<property name="label">Le prix le plus bas de chaque jour (prix de base). Cliquez sur un jour pour lancer la recherche.</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkHBox" id="WC_esp_hbox_cal_nav">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">12</property>
+<child>
+<widget class="GtkVBox" id="WC_esp_vbox_cal_dep">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">6</property>
+<child>
+<widget class="GtkLabel" id="WC_esp_sur_cal_dep">
+<property name="visible">True</property>
+<property name="label">DÉPART</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_champ_cal_dep">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">0</property>
+<property name="xscale">1</property>
+<property name="yscale">1</property>
+<property name="top_padding">3</property>
+<property name="bottom_padding">3</property>
+<property name="left_padding">9</property>
+<property name="right_padding">9</property>
+<property name="width_request">150</property>
+<child>
+<widget class="GtkEntry" id="WC_esp_entree_cal_depart">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="has_frame">False</property>
+<property name="editable">True</property>
+<property name="visibility">True</property>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkVBox" id="WC_esp_vbox_cal_arr">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">6</property>
+<child>
+<widget class="GtkLabel" id="WC_esp_sur_cal_arr">
+<property name="visible">True</property>
+<property name="label">DESTINATION</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_champ_cal_arr">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">0</property>
+<property name="xscale">1</property>
+<property name="yscale">1</property>
+<property name="top_padding">3</property>
+<property name="bottom_padding">3</property>
+<property name="left_padding">9</property>
+<property name="right_padding">9</property>
+<property name="width_request">150</property>
+<child>
+<widget class="GtkEntry" id="WC_esp_entree_cal_arrivee">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="has_frame">False</property>
+<property name="editable">True</property>
+<property name="visibility">True</property>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_align_cal_btn">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">1</property>
+<property name="xscale">0</property>
+<property name="yscale">0</property>
+<property name="top_padding">0</property>
+<property name="bottom_padding">0</property>
+<property name="left_padding">0</property>
+<property name="right_padding">0</property>
+<child>
+<widget class="GtkHBox" id="WC_esp_hbox_cal_btn">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">8</property>
+<child>
+<widget class="GtkButton" id="WC_esp_btn_cal_prec">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="label">◀</property>
+<property name="use_underline">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkLabel" id="WC_esp_val_cal_mois">
+<property name="visible">True</property>
+<property name="label"></property>
+<property name="use_markup">False</property>
+<property name="xalign">0.5</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+<property name="width_request">170</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkButton" id="WC_esp_btn_cal_suiv">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="label">▶</property>
+<property name="use_underline">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkLabel" id="WC_esp_vide_cal">
+<property name="visible">True</property>
+<property name="label"></property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">True</property><property name="fill">True</property></packing>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkDrawingArea" id="WC_esp_dessin_calendrier">
+<property name="visible">True</property>
+<property name="width_request">900</property>
+<property name="height_request">330</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_carte_alertes">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">0</property>
+<property name="xscale">1</property>
+<property name="yscale">1</property>
+<property name="top_padding">18</property>
+<property name="bottom_padding">18</property>
+<property name="left_padding">18</property>
+<property name="right_padding">18</property>
+<child>
+<widget class="GtkVBox" id="WC_esp_vbox_alertes">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">12</property>
+<child>
+<widget class="GtkLabel" id="WC_esp_stitre_alertes">
+<property name="visible">True</property>
+<property name="label">Mes alertes de prix</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkLabel" id="WC_esp_t2_alertes_aide">
+<property name="visible">True</property>
+<property name="label">Ajoutez un vol depuis « Réserver un vol » (bouton « Surveiller le prix »). Conseil calculé avec la prévision IA.</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">True</property>
+<property name="width_request">900</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkScrolledWindow" id="WC_esp_scroll_alertes">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="height_request">150</property>
+<property name="hscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
+<property name="vscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
+<property name="shadow_type">GTK_SHADOW_NONE</property>
+<child>
+<widget class="GtkTreeView" id="WC_esp_table_alertes">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="headers_visible">True</property>
+<property name="rules_hint">True</property>
+<property name="enable_search">False</property>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">True</property><property name="fill">True</property></packing>
+</child>
+<child>
+<widget class="GtkHBox" id="WC_esp_hbox_alertes_btn">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">10</property>
+<child>
+<widget class="GtkButton" id="WC_esp_btnd_alerte_retirer">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="label">Retirer l'alerte</property>
+<property name="use_underline">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkLabel" id="WC_esp_vide_alertes_btn">
+<property name="visible">True</property>
+<property name="label"></property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">True</property><property name="fill">True</property></packing>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkAlignment" id="WC_esp_carte_attente">
+<property name="visible">True</property>
+<property name="xalign">0</property>
+<property name="yalign">0</property>
+<property name="xscale">1</property>
+<property name="yscale">1</property>
+<property name="top_padding">18</property>
+<property name="bottom_padding">18</property>
+<property name="left_padding">18</property>
+<property name="right_padding">18</property>
+<child>
+<widget class="GtkVBox" id="WC_esp_vbox_attente">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">12</property>
+<child>
+<widget class="GtkLabel" id="WC_esp_stitre_attente">
+<property name="visible">True</property>
+<property name="label">Mes listes d'attente</property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkScrolledWindow" id="WC_esp_scroll_attente">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="height_request">120</property>
+<property name="hscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
+<property name="vscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
+<property name="shadow_type">GTK_SHADOW_NONE</property>
+<child>
+<widget class="GtkTreeView" id="WC_esp_table_attente">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="headers_visible">True</property>
+<property name="rules_hint">True</property>
+<property name="enable_search">False</property>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">True</property><property name="fill">True</property></packing>
+</child>
+<child>
+<widget class="GtkHBox" id="WC_esp_hbox_attente_btn">
+<property name="visible">True</property>
+<property name="homogeneous">False</property>
+<property name="spacing">10</property>
+<child>
+<widget class="GtkButton" id="WC_esp_btnd_attente_retirer">
+<property name="visible">True</property>
+<property name="can_focus">True</property>
+<property name="label">Quitter la liste d'attente</property>
+<property name="use_underline">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+<child>
+<widget class="GtkLabel" id="WC_esp_vide_attente_btn">
+<property name="visible">True</property>
+<property name="label"></property>
+<property name="use_markup">False</property>
+<property name="xalign">0</property>
+<property name="yalign">0.5</property>
+<property name="xpad">0</property>
+<property name="ypad">0</property>
+<property name="wrap">False</property>
+</widget>
+<packing><property name="padding">0</property><property name="expand">True</property><property name="fill">True</property></packing>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">False</property><property name="fill">False</property></packing>
+</child>
+</widget>
+</child>
+</widget>
+</child>
+</widget>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">True</property><property name="fill">True</property></packing>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">True</property><property name="fill">True</property></packing>
+</child>
+</widget>
+<packing><property name="padding">0</property><property name="expand">True</property><property name="fill">True</property></packing>
+</child>
+</widget>
+</child>
+</widget>
+
+</glade-interface>

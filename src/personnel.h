@@ -20,13 +20,13 @@
 
 /* Fichiers de donnees. A la fusion, le Makefile peut donner d'autres chemins (-DFICHIER_VOLS=...). */
 #ifndef FICHIER_PERSONNEL
-#define FICHIER_PERSONNEL    "personnel.txt"
+#define FICHIER_PERSONNEL    "data/personnel.txt"
 #endif
 #ifndef FICHIER_VOLS
-#define FICHIER_VOLS         "vols.txt"           /* fichier commun aux modules 2, 3, 4 et 6 (lu seulement ici) */
+#define FICHIER_VOLS         "data/vols.txt"           /* fichier commun aux modules 2, 3, 4 et 6 (lu seulement ici) */
 #endif
 #ifndef FICHIER_AFFECTATIONS
-#define FICHIER_AFFECTATIONS "affectations.txt"   /* matricule;id_vol */
+#define FICHIER_AFFECTATIONS "data/affectations.txt"   /* matricule;id_vol */
 #endif
 
 typedef struct

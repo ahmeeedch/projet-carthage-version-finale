@@ -21,6 +21,7 @@
 #include "ui_anim.h"
 #include "ui_shell.h"
 #include "vol.h"
+#include "pont_reservations.h"
 #include "personnel.h"
 #include "avion.h"
 #include "aeroport.h"
@@ -524,14 +525,31 @@ int compter_reservations(char *fichier_reservations, char *cin)
     return n;
 }
 
+static int numero_passager(char *cin, char *numero)
+{
+    char c[9], n[9];
+    int trouve = 0;
+    FILE *f = fopen(FICHIER_NUMEROS, "r");
+    strcpy(numero, "-");
+    if (f == NULL) return 0;
+    while (trouve == 0 && fscanf(f, " %8[^;];%8s", c, n) == 2)
+        if (strcmp(c, cin) == 0) { strcpy(numero, n); trouve = 1; }
+    fclose(f);
+    return trouve;
+}
+
 int classement_passagers(char *fichier_passagers, char *fichier_reservations, Passager top[], int nb_resa[], int max)
 {
+    char numero[9];
     Passager t[MAX_PASSAGERS], aux;
     int nb[MAX_PASSAGERS];
     int n, i, j, x, k = 0;
     n = charger_passagers(fichier_passagers, t, MAX_PASSAGERS);
     for (i = 0; i < n; i++)
-        nb[i] = compter_reservations(fichier_reservations, t[i].cin);
+    {
+        numero_passager(t[i].cin, numero);
+        nb[i] = compter_reservations(fichier_reservations, numero);
+    }
     for (i = 0; i < n - 1; i++)
     {
         for (j = 0; j < n - 1 - i; j++)
@@ -558,7 +576,6 @@ int classement_passagers(char *fichier_passagers, char *fichier_reservations, Pa
     }
     return k;
 }
-
 /* ===================== option 2 : blocage ===================== */
 
 int est_bloque(char *filename, char *cin)
@@ -1524,6 +1541,7 @@ void admin_ouvrir(void)
     ui_habiller(fen_adm);
     shell_adm = shell_attacher(fen_adm, "adm", codes, sous, 6, "admin", "AD");
     vol_admin_ouvrir(fen_adm);
+    pont_page(fen_adm, "adm", NULL);
     per_admin_ouvrir(fen_adm);
     av_admin_ouvrir(fen_adm);
     ae_admin_ouvrir(fen_adm);
@@ -1550,6 +1568,7 @@ void admin_ouvrir(void)
 void admin_fermer(void)
 {
     if (fen_adm == NULL) return;
+    pont_fermer();
     if (ong.anim) g_source_remove(ong.anim);
     ong.anim = 0;
     theme_oublier(theme_change_adm);
@@ -1761,6 +1780,19 @@ void espace_enregistrer_profil(void)
 }
 
 /* ---------------- ouverture / fermeture ---------------- */
+static void reserver_vol(int id_vol)
+{
+    shell_selectionner(shell_esp, 3, TRUE);
+    pont_ouvrir(fen_esp);
+    pont_choisir_vol(id_vol);
+}
+
+void espace_recharger(void)
+{
+    if (fen_esp == NULL) return;
+    moi = chercher_passager(FICHIER_PASSAGERS, moi.cin);
+    fidelite_remplir();
+}
 
 void espace_ouvrir(const char *identifiant)
 {
@@ -1786,6 +1818,8 @@ void espace_ouvrir(const char *identifiant)
     g_snprintf(shell_esp->titres[0], sizeof shell_esp->titres[0], "Bonjour, %s", moi.prenom);   /* « Bonjour, Rania » */
     shell_esp->montree = page_montree;
     vol_espace_ouvrir(fen_esp);
+    vol_brancher_reservation(reserver_vol);
+    pont_page(fen_esp, "esp", identifiant);
     ae_espace_ouvrir(fen_esp);
     g_signal_connect(We("pas_cartefid_dessin"), "expose-event", G_CALLBACK(carte_expose), NULL);
     fidelite_remplir();
@@ -1796,6 +1830,7 @@ void espace_ouvrir(const char *identifiant)
 void espace_fermer(void)
 {
     if (fen_esp == NULL) return;
+    pont_fermer();
     if (reflet_id) g_source_remove(reflet_id);
     reflet_id = 0;
     reflet_t = -1;

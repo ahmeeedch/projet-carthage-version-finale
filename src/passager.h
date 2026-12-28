@@ -16,9 +16,9 @@
 #define MAX_PASSAGERS 1000
 
 /* fichiers de donnees : dans le dossier d'ou l'on lance ./src/carthage (racine du projet) */
-#define FICHIER_PASSAGERS    "passagers.txt"
-#define FICHIER_RESERVATIONS "reservations.txt"
-
+#define FICHIER_PASSAGERS    "data/passagers.txt"
+#define FICHIER_RESERVATIONS "data/reservations.txt"
+#define FICHIER_NUMEROS "data/correspondance_cin.txt"
 typedef struct
 {
     int jour, mois, annee;
@@ -88,7 +88,7 @@ int bloquer_passager(char *filename, char *cin, char *motif);
 int reactiver_passager(char *filename, char *cin);
 
 /* ===================== 2. espace authentification ===================== */
-#define FICHIER_USERS "users.txt"   /* identifiant;mot_de_passe;role (admin ou passager) */
+#define FICHIER_USERS "data/users.txt"   /* identifiant;mot_de_passe;role (admin ou passager) */
 
 /* 1 = identifiant et mot de passe corrects (role rempli), 0 = incorrects, -1 = fichier introuvable */
 int  verifier_utilisateur(char *filename, char *login, char *mdp, char *role);
@@ -123,6 +123,7 @@ void admin_bloquer(void);
 /* ===================== 4. espace passager ===================== */
 void     espace_ouvrir(const char *identifiant);   /* CIN du passager connecté */
 void     espace_fermer(void);              /* destroy de window_passager */
+void     espace_recharger(void);
 gboolean espace_touche(GdkEventKey *e);
 void     espace_enregistrer_profil(void);
 
