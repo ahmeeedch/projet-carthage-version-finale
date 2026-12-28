@@ -25385,7 +25385,7 @@ Autre</property>
 					      <property name="editable">True</property>
 					      <property name="visibility">True</property>
 					      <property name="max_length">0</property>
-					      <property name="text" translatable="yes">TS-IMA</property>
+					      <property name="text" translatable="yes"></property>
 					      <property name="has_frame">False</property>
 					      <property name="invisible_char">•</property>
 					      <property name="activates_default">False</property>

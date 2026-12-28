@@ -11557,7 +11557,6 @@ create_window_personnel (void)
   gtk_widget_set_name (av_entry_consultation_recherche, "av_entry_consultation_recherche");
   gtk_widget_show (av_entry_consultation_recherche);
   gtk_container_add (GTK_CONTAINER (av_champ_consultation_recherche), av_entry_consultation_recherche);
-  gtk_entry_set_text (GTK_ENTRY (av_entry_consultation_recherche), _("TS-IMA"));
   gtk_entry_set_has_frame (GTK_ENTRY (av_entry_consultation_recherche), FALSE);
   gtk_entry_set_invisible_char (GTK_ENTRY (av_entry_consultation_recherche), 8226);
 

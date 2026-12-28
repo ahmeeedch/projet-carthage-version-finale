@@ -5,3 +5,4 @@ cartes/
 exports/
 data/sauvegardes/
 __pycache__/
+data/journal_audit.txt
