@@ -126,3 +126,71 @@ on_window_compte_bloque_delete_event   (GtkWidget       *widget,
 void
 on_blq_btnp_retour_clicked             (GtkButton       *button,
                                         gpointer         user_data);
+
+void
+on_vol_entry_filtre_activate           (GtkEntry        *entry,
+                                        gpointer         user_data);
+
+void
+on_vol_btn_filtrer_clicked             (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_vol_btnp_nouveau_clicked            (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_vol_btn_modifier_clicked            (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_vol_btnd_supprimer_clicked          (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_vol_btn_affecter_clicked            (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_vol_entry_heure_changed             (GtkEditable     *editable,
+                                        gpointer         user_data);
+
+void
+on_vol_combo_ville_changed             (GtkComboBox     *combobox,
+                                        gpointer         user_data);
+
+void
+on_vol_btnp_enregistrer_clicked        (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_vol_btnf_retour_clicked             (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_vol_entry_passagers_changed         (GtkEditable     *editable,
+                                        gpointer         user_data);
+
+void
+on_vol_table_avions_cursor_changed     (GtkTreeView     *treeview,
+                                        gpointer         user_data);
+
+void
+on_vol_btnp_affecter_clicked           (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_vol_btnp_confirmer_clicked          (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_vol_btnp_chercher_clicked           (GtkButton       *button,
+                                        gpointer         user_data);
+
+void
+on_vol_table_res_cursor_changed        (GtkTreeView     *treeview,
+                                        gpointer         user_data);
+
+void
+on_vol_btnp_reserver_clicked           (GtkButton       *button,
+                                        gpointer         user_data);

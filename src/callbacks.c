@@ -253,3 +253,125 @@ on_pas_btnp_enregistrer_pr_clicked     (GtkButton       *button,
 {
   espace_enregistrer_profil ();
 }
+/* ===================== MODULE : à copier à la fusion ===================== */
+
+#include "vol.h"
+
+void
+on_vol_entry_filtre_activate           (GtkEntry *entry,
+                                        gpointer user_data)
+{
+  vol_filtrer ();
+}
+
+void
+on_vol_btn_filtrer_clicked             (GtkButton *button,
+                                        gpointer user_data)
+{
+  vol_filtrer ();
+}
+
+void
+on_vol_btnp_nouveau_clicked            (GtkButton *button,
+                                        gpointer user_data)
+{
+  vol_nouveau ();
+}
+
+void
+on_vol_btn_modifier_clicked            (GtkButton *button,
+                                        gpointer user_data)
+{
+  vol_modifier ();
+}
+
+void
+on_vol_btnd_supprimer_clicked          (GtkButton *button,
+                                        gpointer user_data)
+{
+  vol_demander_annulation ();
+}
+
+void
+on_vol_btn_affecter_clicked            (GtkButton *button,
+                                        gpointer user_data)
+{
+  vol_ouvrir_affectation ();
+}
+
+void
+on_vol_entry_heure_changed             (GtkEditable *editable,
+                                        gpointer user_data)
+{
+  vol_controler ();
+}
+
+void
+on_vol_combo_ville_changed             (GtkComboBox *combobox,
+                                        gpointer user_data)
+{
+  vol_controler ();
+}
+
+void
+on_vol_btnp_enregistrer_clicked        (GtkButton *button,
+                                        gpointer user_data)
+{
+  vol_enregistrer ();
+}
+
+void
+on_vol_btnf_retour_clicked             (GtkButton *button,
+                                        gpointer user_data)
+{
+  vol_retour ();
+}
+
+void
+on_vol_entry_passagers_changed         (GtkEditable *editable,
+                                        gpointer user_data)
+{
+  vol_passagers ();
+}
+
+void
+on_vol_table_avions_cursor_changed     (GtkTreeView *treeview,
+                                        gpointer user_data)
+{
+  vol_avion_choisi ();
+}
+
+void
+on_vol_btnp_affecter_clicked           (GtkButton *button,
+                                        gpointer user_data)
+{
+  vol_affecter ();
+}
+
+void
+on_vol_btnp_confirmer_clicked          (GtkButton *button,
+                                        gpointer user_data)
+{
+  vol_confirmer_annulation ();
+}
+
+void
+on_vol_btnp_chercher_clicked           (GtkButton *button,
+                                        gpointer user_data)
+{
+  vol_chercher ();
+}
+
+void
+on_vol_table_res_cursor_changed        (GtkTreeView *treeview,
+                                        gpointer user_data)
+{
+  vol_details ();
+}
+
+void
+on_vol_btnp_reserver_clicked           (GtkButton *button,
+                                        gpointer user_data)
+{
+  vol_reserver ();
+}

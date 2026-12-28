@@ -20,6 +20,7 @@
 #include "ui_theme.h"
 #include "ui_anim.h"
 #include "ui_shell.h"
+#include "vol.h"
 
 /* #####################################################################
  * 1. BACK : fonctions sur passagers.txt
@@ -1482,7 +1483,7 @@ void admin_ouvrir(void)
     fen_adm = create_window_admin();
     ui_habiller(fen_adm);
     shell_adm = shell_attacher(fen_adm, "adm", codes, sous, 6, "admin", "AD");
-
+    vol_admin_ouvrir(fen_adm);
     memset(&ong, 0, sizeof ong);
     for (i = 0; i < 4; i++) g_object_set_data(G_OBJECT(Wa(ONGLETS[i])), "index", GINT_TO_POINTER(i));
     gtk_widget_set_state(Wa(ONGLETS[0]), GTK_STATE_SELECTED);
@@ -1740,7 +1741,7 @@ void espace_ouvrir(const char *identifiant)
     shell_esp = shell_attacher(fen_esp, "esp", codes, sous, 4, nom, ini);
     g_snprintf(shell_esp->titres[0], sizeof shell_esp->titres[0], "Bonjour, %s", moi.prenom);   /* « Bonjour, Rania » */
     shell_esp->montree = page_montree;
-
+    vol_espace_ouvrir(fen_esp);
     g_signal_connect(We("pas_cartefid_dessin"), "expose-event", G_CALLBACK(carte_expose), NULL);
     fidelite_remplir();
     profil_remplir();
