@@ -375,3 +375,139 @@ on_vol_btnp_reserver_clicked           (GtkButton *button,
 {
   vol_reserver ();
 }
+/* ===================== MODULE : à copier à la fusion ===================== */
+
+#include "personnel.h"
+
+void
+on_per_entry_recherche_changed         (GtkEditable *editable,
+                                        gpointer user_data)
+{
+  per_admin_rafraichir_liste ();
+}
+
+void
+on_per_combo_f_base_changed            (GtkComboBox *combobox,
+                                        gpointer user_data)
+{
+  /* -1 : la combo dynamique est en train d'être remplie */
+  if (gtk_combo_box_get_active (combobox) >= 0) per_admin_rafraichir_liste ();
+}
+
+void
+on_per_btnp_nouveau_clicked            (GtkButton *button,
+                                        gpointer user_data)
+{
+  per_admin_nouveau ();
+}
+
+void
+on_per_btn_tri_desc_clicked            (GtkButton *button,
+                                        gpointer user_data)
+{
+  per_admin_trier (FALSE);
+}
+
+void
+on_per_btn_tri_asc_clicked             (GtkButton *button,
+                                        gpointer user_data)
+{
+  per_admin_trier (TRUE);
+}
+
+void
+on_per_table_liste_row_activated       (GtkTreeView *treeview,
+                                        GtkTreePath *path,
+                                        GtkTreeViewColumn *column,
+                                        gpointer user_data)
+{
+  per_admin_ligne_activee (path);
+}
+
+void
+on_per_btnp_enregistrer_clicked        (GtkButton *button,
+                                        gpointer user_data)
+{
+  per_admin_enregistrer ();
+}
+
+void
+on_per_btnf_vider_clicked              (GtkButton *button,
+                                        gpointer user_data)
+{
+  per_admin_vider ();
+}
+
+void
+on_per_btnd_supprimer_clicked          (GtkButton *button,
+                                        gpointer user_data)
+{
+  per_admin_supprimer ();
+}
+
+void
+on_per_btn_alertes_clicked             (GtkButton *button,
+                                        gpointer user_data)
+{
+  per_admin_alertes ();
+}
+
+void
+on_per_table_licences_cursor_changed   (GtkTreeView *treeview,
+                                        gpointer user_data)
+{
+  per_admin_licence_choisie ();
+}
+
+void
+on_per_btnp_maj_lic_clicked            (GtkButton *button,
+                                        gpointer user_data)
+{
+  per_admin_maj_licence ();
+}
+
+void
+on_per_btnd_retirer_clicked            (GtkButton *button,
+                                        gpointer user_data)
+{
+  per_espace_retirer ();
+}
+
+void
+on_per_entry_ville_changed             (GtkEditable *editable,
+                                        gpointer user_data)
+{
+  per_espace_rafraichir_vols ();
+}
+
+void
+on_per_combo_f_dest_changed            (GtkComboBox *combobox,
+                                        gpointer user_data)
+{
+  if (gtk_combo_box_get_active (combobox) >= 0) per_espace_rafraichir_vols ();
+}
+
+void
+on_per_btnp_affecter_clicked           (GtkButton *button,
+                                        gpointer user_data)
+{
+  per_espace_affecter ();
+}
+
+void
+on_per_btnp_enregistrer_pr_clicked     (GtkButton *button,
+                                        gpointer user_data)
+{
+  per_espace_enregistrer_profil ();
+}
+void
+on_window_personnel_destroy (GtkObject *object, gpointer user_data)
+{
+  personnel_fermer ();
+}
+
+gboolean
+on_window_personnel_key_press_event (GtkWidget *widget, GdkEventKey *event, gpointer user_data)
+{
+  return shell_touche (shell_de (widget), event);
+}

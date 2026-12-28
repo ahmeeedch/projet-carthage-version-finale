@@ -100,18 +100,21 @@ create_window_connexion (void)
   gtk_widget_set_name (cnx_or_marque, "cnx_or_marque");
   gtk_widget_show (cnx_or_marque);
   gtk_fixed_put (GTK_FIXED (cnx_fixed_panneau), cnx_or_marque, 34, 36);
+  gtk_widget_set_size_request (cnx_or_marque, 0, 0);
   gtk_misc_set_alignment (GTK_MISC (cnx_or_marque), 0, 0.5);
 
   cnx_blanc_bienvenue = gtk_label_new (_("Bienvenue\n\303\240 bord."));
   gtk_widget_set_name (cnx_blanc_bienvenue, "cnx_blanc_bienvenue");
   gtk_widget_show (cnx_blanc_bienvenue);
   gtk_fixed_put (GTK_FIXED (cnx_fixed_panneau), cnx_blanc_bienvenue, 34, 412);
+  gtk_widget_set_size_request (cnx_blanc_bienvenue, 0, 0);
   gtk_misc_set_alignment (GTK_MISC (cnx_blanc_bienvenue), 0, 0.5);
 
   cnx_blancp_slogan = gtk_label_new (_("Plateforme de gestion \302\267 Tunis-Carthage"));
   gtk_widget_set_name (cnx_blancp_slogan, "cnx_blancp_slogan");
   gtk_widget_show (cnx_blancp_slogan);
   gtk_fixed_put (GTK_FIXED (cnx_fixed_panneau), cnx_blancp_slogan, 34, 496);
+  gtk_widget_set_size_request (cnx_blancp_slogan, 0, 0);
   gtk_misc_set_alignment (GTK_MISC (cnx_blancp_slogan), 0, 0.5);
 
   cnx_surface_droite = gtk_event_box_new ();
@@ -729,19 +732,241 @@ create_window_admin (void)
   GtkWidget *adm_chiptxt_shell_re;
   GtkWidget *adm_img_res_re;
   GtkWidget *adm_tab_re;
-  GtkWidget *adm_align_res_pn;
-  GtkWidget *adm_carte_res_pn;
-  GtkWidget *adm_hbox_res_pn;
-  GtkWidget *adm_vbox_res_pn;
-  GtkWidget *adm_sur_res_pn;
-  GtkWidget *adm_stitre_res_pn;
-  GtkWidget *adm_t2_res_pn;
-  GtkWidget *adm_hbox_chips_pn;
-  GtkWidget *adm_chipa_dev_pn;
-  GtkWidget *adm_chiptxt_dev_pn;
-  GtkWidget *adm_chip_shell_pn;
-  GtkWidget *adm_chiptxt_shell_pn;
-  GtkWidget *adm_img_res_pn;
+  GtkWidget *per_vbox_module;
+  GtkWidget *per_align_piste;
+  GtkWidget *per_piste_onglets;
+  GtkWidget *per_hbox_onglets;
+  GtkWidget *per_onglet_liste;
+  GtkWidget *per_ongtxt_liste;
+  GtkWidget *per_onglet_fiche;
+  GtkWidget *per_ongtxt_fiche;
+  GtkWidget *per_onglet_stats;
+  GtkWidget *per_ongtxt_stats;
+  GtkWidget *per_onglet_licences;
+  GtkWidget *per_ongtxt_licences;
+  GtkWidget *per_notebook_onglets;
+  GtkWidget *per_carte_liste;
+  GtkWidget *per_vbox_liste;
+  GtkWidget *per_hbox_outils;
+  GtkWidget *per_champ_recherche;
+  GtkWidget *per_entry_recherche;
+  GtkWidget *per_champ_f_base;
+  GtkWidget *per_combo_f_base;
+  GtkWidget *per_align_nouveau;
+  GtkWidget *per_btnp_nouveau;
+  GtkWidget *per_align_desc;
+  GtkWidget *per_btn_tri_desc;
+  GtkWidget *per_align_asc;
+  GtkWidget *per_btn_tri_asc;
+  GtkWidget *per_scroll_liste;
+  GtkWidget *per_table_liste;
+  GtkWidget *per_hbox_pied;
+  GtkWidget *per_t3_aide;
+  GtkWidget *per_t2_compte;
+  GtkWidget *per_tab_liste;
+  GtkWidget *per_vbox_fiche;
+  GtkWidget *per_hbox_entete;
+  GtkWidget *per_vbox_titres_fiche;
+  GtkWidget *per_stitre_fiche;
+  GtkWidget *per_t2_fiche;
+  GtkWidget *per_align_infos;
+  GtkWidget *per_hbox_infos;
+  GtkWidget *per_chipa_poste;
+  GtkWidget *per_chiptxt_poste;
+  GtkWidget *per_chip_heures;
+  GtkWidget *per_chiptxt_heures;
+  GtkWidget *per_chipok_statut;
+  GtkWidget *per_chiptxt_statut;
+  GtkWidget *per_hbox_cartes;
+  GtkWidget *per_carte_identite;
+  GtkWidget *per_vbox_identite;
+  GtkWidget *per_sur_identite;
+  GtkWidget *per_hbox_identifiant;
+  GtkWidget *per_vbox_matricule;
+  GtkWidget *per_sur_matricule;
+  GtkWidget *per_champ_matricule;
+  GtkWidget *per_entry_matricule;
+  GtkWidget *per_vbox_poste;
+  GtkWidget *per_sur_poste;
+  GtkWidget *per_champ_poste;
+  GtkWidget *per_combo_poste;
+  GtkWidget *per_hbox_noms;
+  GtkWidget *per_vbox_nom;
+  GtkWidget *per_sur_nom;
+  GtkWidget *per_champ_nom;
+  GtkWidget *per_entry_nom;
+  GtkWidget *per_vbox_prenom;
+  GtkWidget *per_sur_prenom;
+  GtkWidget *per_champ_prenom;
+  GtkWidget *per_entry_prenom;
+  GtkWidget *per_hbox_naiss;
+  GtkWidget *per_vbox_naiss;
+  GtkWidget *per_sur_naiss;
+  GtkWidget *per_hbox_date;
+  GtkWidget *per_champ_jour;
+  GtkObject *per_spin_jour_adj;
+  GtkWidget *per_spin_jour;
+  GtkWidget *per_champ_mois;
+  GtkObject *per_spin_mois_adj;
+  GtkWidget *per_spin_mois;
+  GtkWidget *per_champ_annee;
+  GtkObject *per_spin_annee_adj;
+  GtkWidget *per_spin_annee;
+  GtkWidget *per_vbox_sexe;
+  GtkWidget *per_sur_sexe;
+  GtkWidget *per_hbox_sexe;
+  GtkWidget *per_coche_homme;
+  GSList *per_coche_homme_group = NULL;
+  GtkWidget *per_coche_femme;
+  GtkWidget *per_carte_contact;
+  GtkWidget *per_vbox_contact;
+  GtkWidget *per_sur_contact;
+  GtkWidget *per_vbox_attache;
+  GtkWidget *per_sur_attache;
+  GtkWidget *per_champ_attache;
+  GtkWidget *per_combo_base;
+  GtkWidget *per_vbox_tel;
+  GtkWidget *per_sur_tel;
+  GtkWidget *per_champ_tel;
+  GtkWidget *per_entry_tel;
+  GtkWidget *per_vbox_email;
+  GtkWidget *per_sur_email;
+  GtkWidget *per_champ_email;
+  GtkWidget *per_entry_email;
+  GtkWidget *per_coche_dispo;
+  GtkWidget *per_hbox_actions;
+  GtkWidget *per_btnp_enregistrer;
+  GtkWidget *per_btnf_vider;
+  GtkWidget *per_btnd_supprimer;
+  GtkWidget *per_tab_fiche;
+  GtkWidget *per_vbox_stats;
+  GtkWidget *per_hbox_kpi;
+  GtkWidget *per_carte_kpi_total;
+  GtkWidget *per_vbox_kpi_total;
+  GtkWidget *per_sur_kpi_total;
+  GtkWidget *per_chiffre_kpi_total;
+  GtkWidget *per_t3_kpi_total;
+  GtkWidget *per_carte_kpi_dispo;
+  GtkWidget *per_vbox_kpi_dispo;
+  GtkWidget *per_sur_kpi_dispo;
+  GtkWidget *per_chiffre_kpi_dispo;
+  GtkWidget *per_t3_kpi_dispo;
+  GtkWidget *per_carte_kpi_licences;
+  GtkWidget *per_vbox_kpi_licences;
+  GtkWidget *per_sur_kpi_licences;
+  GtkWidget *per_chiffre_kpi_licences;
+  GtkWidget *per_t3_kpi_licences;
+  GtkWidget *per_carte_kpi_heures;
+  GtkWidget *per_vbox_kpi_heures;
+  GtkWidget *per_sur_kpi_heures;
+  GtkWidget *per_chiffre_kpi_heures;
+  GtkWidget *per_t3_kpi_heures;
+  GtkWidget *per_hbox_duo;
+  GtkWidget *per_carte_fct;
+  GtkWidget *per_vbox_fct;
+  GtkWidget *per_sur_fct;
+  GtkWidget *per_hbox_fct1;
+  GtkWidget *per_t2_fct1;
+  GtkWidget *per_align_fct1;
+  GtkWidget *per_jauge_fct1;
+  GtkWidget *per_val_fct1;
+  GtkWidget *per_hbox_fct2;
+  GtkWidget *per_t2_fct2;
+  GtkWidget *per_align_fct2;
+  GtkWidget *per_jauge_fct2;
+  GtkWidget *per_val_fct2;
+  GtkWidget *per_hbox_fct3;
+  GtkWidget *per_t2_fct3;
+  GtkWidget *per_align_fct3;
+  GtkWidget *per_jauge_fct3;
+  GtkWidget *per_val_fct3;
+  GtkWidget *per_hbox_fct4;
+  GtkWidget *per_t2_fct4;
+  GtkWidget *per_align_fct4;
+  GtkWidget *per_jauge_fct4;
+  GtkWidget *per_val_fct4;
+  GtkWidget *per_carte_base;
+  GtkWidget *per_vbox_base;
+  GtkWidget *per_sur_base;
+  GtkWidget *per_hbox_base1;
+  GtkWidget *per_t2_base1;
+  GtkWidget *per_align_base1;
+  GtkWidget *per_jauge_base1;
+  GtkWidget *per_val_base1;
+  GtkWidget *per_hbox_base2;
+  GtkWidget *per_t2_base2;
+  GtkWidget *per_align_base2;
+  GtkWidget *per_jauge_base2;
+  GtkWidget *per_val_base2;
+  GtkWidget *per_hbox_base3;
+  GtkWidget *per_t2_base3;
+  GtkWidget *per_align_base3;
+  GtkWidget *per_jauge_base3;
+  GtkWidget *per_val_base3;
+  GtkWidget *per_hbox_base4;
+  GtkWidget *per_t2_base4;
+  GtkWidget *per_align_base4;
+  GtkWidget *per_jauge_base4;
+  GtkWidget *per_val_base4;
+  GtkWidget *per_carte_heures;
+  GtkWidget *per_vbox_heures;
+  GtkWidget *per_sur_heures;
+  GtkWidget *per_scroll_heures;
+  GtkWidget *per_table_heures;
+  GtkWidget *per_tab_stats;
+  GtkWidget *per_vbox_tab_lic;
+  GtkWidget *per_carte_licences;
+  GtkWidget *per_vbox_licences;
+  GtkWidget *per_hbox_ent_lic;
+  GtkWidget *per_sur_licences;
+  GtkWidget *per_align_alertes;
+  GtkWidget *per_btn_alertes;
+  GtkWidget *per_scroll_licences;
+  GtkWidget *per_table_licences;
+  GtkWidget *per_carte_maj;
+  GtkWidget *per_vbox_maj;
+  GtkWidget *per_sur_maj;
+  GtkWidget *per_hbox_maj;
+  GtkWidget *per_vbox_matbl;
+  GtkWidget *per_sur_matbl;
+  GtkWidget *per_champ_matbl;
+  GtkWidget *per_entry_mat_lic;
+  GtkWidget *per_vbox_licence;
+  GtkWidget *per_sur_licence;
+  GtkWidget *per_champ_licence;
+  GtkWidget *per_entry_licence;
+  GtkWidget *per_vbox_explic;
+  GtkWidget *per_sur_explic;
+  GtkWidget *per_hbox_dexplic;
+  GtkWidget *per_champ_jour_lic;
+  GtkObject *per_spin_jour_lic_adj;
+  GtkWidget *per_spin_jour_lic;
+  GtkWidget *per_champ_mois_lic;
+  GtkObject *per_spin_mois_lic_adj;
+  GtkWidget *per_spin_mois_lic;
+  GtkWidget *per_champ_annee_lic;
+  GtkObject *per_spin_annee_lic_adj;
+  GtkWidget *per_spin_annee_lic;
+  GtkWidget *per_hbox_qualif;
+  GtkWidget *per_vbox_qualif;
+  GtkWidget *per_sur_qualif;
+  GtkWidget *per_champ_qualif;
+  GtkWidget *per_combo_qualif;
+  GtkWidget *per_vbox_expqual;
+  GtkWidget *per_sur_expqual;
+  GtkWidget *per_hbox_dexpqual;
+  GtkWidget *per_champ_jour_qual;
+  GtkObject *per_spin_jour_qual_adj;
+  GtkWidget *per_spin_jour_qual;
+  GtkWidget *per_champ_mois_qual;
+  GtkObject *per_spin_mois_qual_adj;
+  GtkWidget *per_spin_mois_qual;
+  GtkWidget *per_champ_annee_qual;
+  GtkObject *per_spin_annee_qual_adj;
+  GtkWidget *per_spin_annee_qual;
+  GtkWidget *per_align_maj_lic;
+  GtkWidget *per_btnp_maj_lic;
+  GtkWidget *per_tab_licences;
   GtkWidget *adm_tab_pn;
   GtkWidget *adm_align_res_av;
   GtkWidget *adm_carte_res_av;
@@ -3239,79 +3464,1350 @@ create_window_admin (void)
   gtk_widget_show (adm_tab_re);
   gtk_notebook_set_tab_label (GTK_NOTEBOOK (adm_notebook_pages), gtk_notebook_get_nth_page (GTK_NOTEBOOK (adm_notebook_pages), 2), adm_tab_re);
 
-  adm_align_res_pn = gtk_alignment_new (0, 0, 0, 0);
-  gtk_widget_set_name (adm_align_res_pn, "adm_align_res_pn");
-  gtk_widget_show (adm_align_res_pn);
-  gtk_container_add (GTK_CONTAINER (adm_notebook_pages), adm_align_res_pn);
+  per_vbox_module = gtk_vbox_new (FALSE, 22);
+  gtk_widget_set_name (per_vbox_module, "per_vbox_module");
+  gtk_widget_show (per_vbox_module);
+  gtk_container_add (GTK_CONTAINER (adm_notebook_pages), per_vbox_module);
 
-  adm_carte_res_pn = gtk_alignment_new (0, 0, 1, 1);
-  gtk_widget_set_name (adm_carte_res_pn, "adm_carte_res_pn");
-  gtk_widget_show (adm_carte_res_pn);
-  gtk_container_add (GTK_CONTAINER (adm_align_res_pn), adm_carte_res_pn);
-  gtk_widget_set_size_request (adm_carte_res_pn, 640, -1);
-  gtk_alignment_set_padding (GTK_ALIGNMENT (adm_carte_res_pn), 31, 31, 31, 31);
+  per_align_piste = gtk_alignment_new (0, 0, 0, 0);
+  gtk_widget_set_name (per_align_piste, "per_align_piste");
+  gtk_widget_show (per_align_piste);
+  gtk_box_pack_start (GTK_BOX (per_vbox_module), per_align_piste, FALSE, FALSE, 0);
 
-  adm_hbox_res_pn = gtk_hbox_new (FALSE, 24);
-  gtk_widget_set_name (adm_hbox_res_pn, "adm_hbox_res_pn");
-  gtk_widget_show (adm_hbox_res_pn);
-  gtk_container_add (GTK_CONTAINER (adm_carte_res_pn), adm_hbox_res_pn);
+  per_piste_onglets = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_piste_onglets, "per_piste_onglets");
+  gtk_widget_show (per_piste_onglets);
+  gtk_container_add (GTK_CONTAINER (per_align_piste), per_piste_onglets);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_piste_onglets), 4, 4, 4, 4);
 
-  adm_vbox_res_pn = gtk_vbox_new (FALSE, 16);
-  gtk_widget_set_name (adm_vbox_res_pn, "adm_vbox_res_pn");
-  gtk_widget_show (adm_vbox_res_pn);
-  gtk_box_pack_start (GTK_BOX (adm_hbox_res_pn), adm_vbox_res_pn, TRUE, TRUE, 0);
+  per_hbox_onglets = gtk_hbox_new (FALSE, 0);
+  gtk_widget_set_name (per_hbox_onglets, "per_hbox_onglets");
+  gtk_widget_show (per_hbox_onglets);
+  gtk_container_add (GTK_CONTAINER (per_piste_onglets), per_hbox_onglets);
 
-  adm_sur_res_pn = gtk_label_new (_("ESPACE R\303\211SERV\303\211"));
-  gtk_widget_set_name (adm_sur_res_pn, "adm_sur_res_pn");
-  gtk_widget_show (adm_sur_res_pn);
-  gtk_box_pack_start (GTK_BOX (adm_vbox_res_pn), adm_sur_res_pn, FALSE, FALSE, 0);
-  gtk_misc_set_alignment (GTK_MISC (adm_sur_res_pn), 0, 0.5);
+  per_onglet_liste = gtk_event_box_new ();
+  gtk_widget_set_name (per_onglet_liste, "per_onglet_liste");
+  gtk_widget_show (per_onglet_liste);
+  gtk_box_pack_start (GTK_BOX (per_hbox_onglets), per_onglet_liste, FALSE, FALSE, 0);
+  gtk_event_box_set_visible_window (GTK_EVENT_BOX (per_onglet_liste), FALSE);
 
-  adm_stitre_res_pn = gtk_label_new (_("Personnel navigant"));
-  gtk_widget_set_name (adm_stitre_res_pn, "adm_stitre_res_pn");
-  gtk_widget_show (adm_stitre_res_pn);
-  gtk_box_pack_start (GTK_BOX (adm_vbox_res_pn), adm_stitre_res_pn, FALSE, FALSE, 0);
-  gtk_misc_set_alignment (GTK_MISC (adm_stitre_res_pn), 0, 0.5);
+  per_ongtxt_liste = gtk_label_new (_("Liste"));
+  gtk_widget_set_name (per_ongtxt_liste, "per_ongtxt_liste");
+  gtk_widget_show (per_ongtxt_liste);
+  gtk_container_add (GTK_CONTAINER (per_onglet_liste), per_ongtxt_liste);
+  gtk_misc_set_padding (GTK_MISC (per_ongtxt_liste), 20, 9);
 
-  adm_t2_res_pn = gtk_label_new (_("\303\211quipages, plannings, licences."));
-  gtk_widget_set_name (adm_t2_res_pn, "adm_t2_res_pn");
-  gtk_widget_show (adm_t2_res_pn);
-  gtk_box_pack_start (GTK_BOX (adm_vbox_res_pn), adm_t2_res_pn, FALSE, FALSE, 0);
-  gtk_misc_set_alignment (GTK_MISC (adm_t2_res_pn), 0, 0.5);
+  per_onglet_fiche = gtk_event_box_new ();
+  gtk_widget_set_name (per_onglet_fiche, "per_onglet_fiche");
+  gtk_widget_show (per_onglet_fiche);
+  gtk_box_pack_start (GTK_BOX (per_hbox_onglets), per_onglet_fiche, FALSE, FALSE, 0);
+  gtk_event_box_set_visible_window (GTK_EVENT_BOX (per_onglet_fiche), FALSE);
 
-  adm_hbox_chips_pn = gtk_hbox_new (FALSE, 8);
-  gtk_widget_set_name (adm_hbox_chips_pn, "adm_hbox_chips_pn");
-  gtk_widget_show (adm_hbox_chips_pn);
-  gtk_box_pack_start (GTK_BOX (adm_vbox_res_pn), adm_hbox_chips_pn, FALSE, FALSE, 4);
+  per_ongtxt_fiche = gtk_label_new (_("Ajouter / Modifier"));
+  gtk_widget_set_name (per_ongtxt_fiche, "per_ongtxt_fiche");
+  gtk_widget_show (per_ongtxt_fiche);
+  gtk_container_add (GTK_CONTAINER (per_onglet_fiche), per_ongtxt_fiche);
+  gtk_misc_set_padding (GTK_MISC (per_ongtxt_fiche), 20, 9);
 
-  adm_chipa_dev_pn = gtk_event_box_new ();
-  gtk_widget_set_name (adm_chipa_dev_pn, "adm_chipa_dev_pn");
-  gtk_widget_show (adm_chipa_dev_pn);
-  gtk_box_pack_start (GTK_BOX (adm_hbox_chips_pn), adm_chipa_dev_pn, FALSE, FALSE, 0);
-  gtk_event_box_set_visible_window (GTK_EVENT_BOX (adm_chipa_dev_pn), FALSE);
+  per_onglet_stats = gtk_event_box_new ();
+  gtk_widget_set_name (per_onglet_stats, "per_onglet_stats");
+  gtk_widget_show (per_onglet_stats);
+  gtk_box_pack_start (GTK_BOX (per_hbox_onglets), per_onglet_stats, FALSE, FALSE, 0);
+  gtk_event_box_set_visible_window (GTK_EVENT_BOX (per_onglet_stats), FALSE);
 
-  adm_chiptxt_dev_pn = gtk_label_new (_("EN D\303\211VELOPPEMENT"));
-  gtk_widget_set_name (adm_chiptxt_dev_pn, "adm_chiptxt_dev_pn");
-  gtk_widget_show (adm_chiptxt_dev_pn);
-  gtk_container_add (GTK_CONTAINER (adm_chipa_dev_pn), adm_chiptxt_dev_pn);
-  gtk_misc_set_padding (GTK_MISC (adm_chiptxt_dev_pn), 11, 5);
+  per_ongtxt_stats = gtk_label_new (_("Statistiques"));
+  gtk_widget_set_name (per_ongtxt_stats, "per_ongtxt_stats");
+  gtk_widget_show (per_ongtxt_stats);
+  gtk_container_add (GTK_CONTAINER (per_onglet_stats), per_ongtxt_stats);
+  gtk_misc_set_padding (GTK_MISC (per_ongtxt_stats), 20, 9);
 
-  adm_chip_shell_pn = gtk_event_box_new ();
-  gtk_widget_set_name (adm_chip_shell_pn, "adm_chip_shell_pn");
-  gtk_widget_show (adm_chip_shell_pn);
-  gtk_box_pack_start (GTK_BOX (adm_hbox_chips_pn), adm_chip_shell_pn, FALSE, FALSE, 0);
-  gtk_event_box_set_visible_window (GTK_EVENT_BOX (adm_chip_shell_pn), FALSE);
+  per_onglet_licences = gtk_event_box_new ();
+  gtk_widget_set_name (per_onglet_licences, "per_onglet_licences");
+  gtk_widget_show (per_onglet_licences);
+  gtk_box_pack_start (GTK_BOX (per_hbox_onglets), per_onglet_licences, FALSE, FALSE, 0);
+  gtk_event_box_set_visible_window (GTK_EVENT_BOX (per_onglet_licences), FALSE);
 
-  adm_chiptxt_shell_pn = gtk_label_new (_("M\303\212ME COQUILLE, M\303\212MES COULEURS"));
-  gtk_widget_set_name (adm_chiptxt_shell_pn, "adm_chiptxt_shell_pn");
-  gtk_widget_show (adm_chiptxt_shell_pn);
-  gtk_container_add (GTK_CONTAINER (adm_chip_shell_pn), adm_chiptxt_shell_pn);
-  gtk_misc_set_padding (GTK_MISC (adm_chiptxt_shell_pn), 11, 5);
+  per_ongtxt_licences = gtk_label_new (_("Licences"));
+  gtk_widget_set_name (per_ongtxt_licences, "per_ongtxt_licences");
+  gtk_widget_show (per_ongtxt_licences);
+  gtk_container_add (GTK_CONTAINER (per_onglet_licences), per_ongtxt_licences);
+  gtk_misc_set_padding (GTK_MISC (per_ongtxt_licences), 20, 9);
 
-  adm_img_res_pn = create_pixmap (window_admin, "illus_module.png");
-  gtk_widget_set_name (adm_img_res_pn, "adm_img_res_pn");
-  gtk_widget_show (adm_img_res_pn);
-  gtk_box_pack_start (GTK_BOX (adm_hbox_res_pn), adm_img_res_pn, FALSE, FALSE, 0);
+  per_notebook_onglets = gtk_notebook_new ();
+  gtk_widget_set_name (per_notebook_onglets, "per_notebook_onglets");
+  gtk_widget_show (per_notebook_onglets);
+  gtk_box_pack_start (GTK_BOX (per_vbox_module), per_notebook_onglets, TRUE, TRUE, 0);
+  GTK_WIDGET_UNSET_FLAGS (per_notebook_onglets, GTK_CAN_FOCUS);
+  gtk_notebook_set_show_tabs (GTK_NOTEBOOK (per_notebook_onglets), FALSE);
+  gtk_notebook_set_show_border (GTK_NOTEBOOK (per_notebook_onglets), FALSE);
+
+  per_carte_liste = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_carte_liste, "per_carte_liste");
+  gtk_widget_show (per_carte_liste);
+  gtk_container_add (GTK_CONTAINER (per_notebook_onglets), per_carte_liste);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_carte_liste), 23, 23, 23, 23);
+
+  per_vbox_liste = gtk_vbox_new (FALSE, 16);
+  gtk_widget_set_name (per_vbox_liste, "per_vbox_liste");
+  gtk_widget_show (per_vbox_liste);
+  gtk_container_add (GTK_CONTAINER (per_carte_liste), per_vbox_liste);
+
+  per_hbox_outils = gtk_hbox_new (FALSE, 10);
+  gtk_widget_set_name (per_hbox_outils, "per_hbox_outils");
+  gtk_widget_show (per_hbox_outils);
+  gtk_box_pack_start (GTK_BOX (per_vbox_liste), per_hbox_outils, FALSE, FALSE, 0);
+
+  per_champ_recherche = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_champ_recherche, "per_champ_recherche");
+  gtk_widget_show (per_champ_recherche);
+  gtk_box_pack_start (GTK_BOX (per_hbox_outils), per_champ_recherche, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_champ_recherche, 215, -1);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_champ_recherche), 3, 3, 9, 9);
+
+  per_entry_recherche = gtk_entry_new ();
+  gtk_widget_set_name (per_entry_recherche, "per_entry_recherche");
+  gtk_widget_show (per_entry_recherche);
+  gtk_container_add (GTK_CONTAINER (per_champ_recherche), per_entry_recherche);
+  gtk_entry_set_max_length (GTK_ENTRY (per_entry_recherche), 30);
+  gtk_entry_set_has_frame (GTK_ENTRY (per_entry_recherche), FALSE);
+  gtk_entry_set_invisible_char (GTK_ENTRY (per_entry_recherche), 8226);
+
+  per_champ_f_base = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_champ_f_base, "per_champ_f_base");
+  gtk_widget_show (per_champ_f_base);
+  gtk_box_pack_start (GTK_BOX (per_hbox_outils), per_champ_f_base, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_champ_f_base, 212, -1);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_champ_f_base), 3, 3, 9, 9);
+
+  per_combo_f_base = gtk_combo_box_new_text ();
+  gtk_widget_set_name (per_combo_f_base, "per_combo_f_base");
+  gtk_widget_show (per_combo_f_base);
+  gtk_container_add (GTK_CONTAINER (per_champ_f_base), per_combo_f_base);
+
+  per_align_nouveau = gtk_alignment_new (0, 0.5, 0, 0);
+  gtk_widget_set_name (per_align_nouveau, "per_align_nouveau");
+  gtk_widget_show (per_align_nouveau);
+  gtk_box_pack_end (GTK_BOX (per_hbox_outils), per_align_nouveau, FALSE, FALSE, 0);
+
+  per_btnp_nouveau = gtk_button_new_with_mnemonic (_("+  Nouveau membre"));
+  gtk_widget_set_name (per_btnp_nouveau, "per_btnp_nouveau");
+  gtk_widget_show (per_btnp_nouveau);
+  gtk_container_add (GTK_CONTAINER (per_align_nouveau), per_btnp_nouveau);
+
+  per_align_desc = gtk_alignment_new (0, 0.5, 0, 0);
+  gtk_widget_set_name (per_align_desc, "per_align_desc");
+  gtk_widget_show (per_align_desc);
+  gtk_box_pack_end (GTK_BOX (per_hbox_outils), per_align_desc, FALSE, FALSE, 0);
+
+  per_btn_tri_desc = gtk_button_new_with_mnemonic (_("Z \342\206\222 A"));
+  gtk_widget_set_name (per_btn_tri_desc, "per_btn_tri_desc");
+  gtk_widget_show (per_btn_tri_desc);
+  gtk_container_add (GTK_CONTAINER (per_align_desc), per_btn_tri_desc);
+
+  per_align_asc = gtk_alignment_new (0, 0.5, 0, 0);
+  gtk_widget_set_name (per_align_asc, "per_align_asc");
+  gtk_widget_show (per_align_asc);
+  gtk_box_pack_end (GTK_BOX (per_hbox_outils), per_align_asc, FALSE, FALSE, 0);
+
+  per_btn_tri_asc = gtk_button_new_with_mnemonic (_("A \342\206\222 Z"));
+  gtk_widget_set_name (per_btn_tri_asc, "per_btn_tri_asc");
+  gtk_widget_show (per_btn_tri_asc);
+  gtk_container_add (GTK_CONTAINER (per_align_asc), per_btn_tri_asc);
+
+  per_scroll_liste = gtk_scrolled_window_new (NULL, NULL);
+  gtk_widget_set_name (per_scroll_liste, "per_scroll_liste");
+  gtk_widget_show (per_scroll_liste);
+  gtk_box_pack_start (GTK_BOX (per_vbox_liste), per_scroll_liste, TRUE, TRUE, 0);
+  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (per_scroll_liste), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+
+  per_table_liste = gtk_tree_view_new ();
+  gtk_widget_set_name (per_table_liste, "per_table_liste");
+  gtk_widget_show (per_table_liste);
+  gtk_container_add (GTK_CONTAINER (per_scroll_liste), per_table_liste);
+  gtk_tree_view_set_rules_hint (GTK_TREE_VIEW (per_table_liste), TRUE);
+  gtk_tree_view_set_enable_search (GTK_TREE_VIEW (per_table_liste), FALSE);
+
+  per_hbox_pied = gtk_hbox_new (FALSE, 0);
+  gtk_widget_set_name (per_hbox_pied, "per_hbox_pied");
+  gtk_widget_show (per_hbox_pied);
+  gtk_box_pack_start (GTK_BOX (per_vbox_liste), per_hbox_pied, FALSE, FALSE, 0);
+
+  per_t3_aide = gtk_label_new (_("Double-clic sur une ligne pour ouvrir la fiche."));
+  gtk_widget_set_name (per_t3_aide, "per_t3_aide");
+  gtk_widget_show (per_t3_aide);
+  gtk_box_pack_start (GTK_BOX (per_hbox_pied), per_t3_aide, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_t3_aide), 0, 0.5);
+
+  per_t2_compte = gtk_label_new ("");
+  gtk_widget_set_name (per_t2_compte, "per_t2_compte");
+  gtk_widget_show (per_t2_compte);
+  gtk_box_pack_end (GTK_BOX (per_hbox_pied), per_t2_compte, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_t2_compte), 1, 0.5);
+
+  per_tab_liste = gtk_label_new (_("Liste"));
+  gtk_widget_set_name (per_tab_liste, "per_tab_liste");
+  gtk_widget_show (per_tab_liste);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (per_notebook_onglets), gtk_notebook_get_nth_page (GTK_NOTEBOOK (per_notebook_onglets), 0), per_tab_liste);
+
+  per_vbox_fiche = gtk_vbox_new (FALSE, 18);
+  gtk_widget_set_name (per_vbox_fiche, "per_vbox_fiche");
+  gtk_widget_show (per_vbox_fiche);
+  gtk_container_add (GTK_CONTAINER (per_notebook_onglets), per_vbox_fiche);
+
+  per_hbox_entete = gtk_hbox_new (FALSE, 12);
+  gtk_widget_set_name (per_hbox_entete, "per_hbox_entete");
+  gtk_widget_show (per_hbox_entete);
+  gtk_box_pack_start (GTK_BOX (per_vbox_fiche), per_hbox_entete, FALSE, FALSE, 0);
+
+  per_vbox_titres_fiche = gtk_vbox_new (FALSE, 4);
+  gtk_widget_set_name (per_vbox_titres_fiche, "per_vbox_titres_fiche");
+  gtk_widget_show (per_vbox_titres_fiche);
+  gtk_box_pack_start (GTK_BOX (per_hbox_entete), per_vbox_titres_fiche, FALSE, FALSE, 0);
+
+  per_stitre_fiche = gtk_label_new (_("Nouveau membre"));
+  gtk_widget_set_name (per_stitre_fiche, "per_stitre_fiche");
+  gtk_widget_show (per_stitre_fiche);
+  gtk_box_pack_start (GTK_BOX (per_vbox_titres_fiche), per_stitre_fiche, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_stitre_fiche), 0, 0.5);
+
+  per_t2_fiche = gtk_label_new (_("Tous les champs sont obligatoires. Les licences se saisissent dans l'onglet Licences."));
+  gtk_widget_set_name (per_t2_fiche, "per_t2_fiche");
+  gtk_widget_show (per_t2_fiche);
+  gtk_box_pack_start (GTK_BOX (per_vbox_titres_fiche), per_t2_fiche, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_t2_fiche), 0, 0.5);
+
+  per_align_infos = gtk_alignment_new (0, 0.5, 0, 0);
+  gtk_widget_set_name (per_align_infos, "per_align_infos");
+  gtk_box_pack_start (GTK_BOX (per_hbox_entete), per_align_infos, FALSE, FALSE, 14);
+
+  per_hbox_infos = gtk_hbox_new (FALSE, 8);
+  gtk_widget_set_name (per_hbox_infos, "per_hbox_infos");
+  gtk_widget_show (per_hbox_infos);
+  gtk_container_add (GTK_CONTAINER (per_align_infos), per_hbox_infos);
+
+  per_chipa_poste = gtk_event_box_new ();
+  gtk_widget_set_name (per_chipa_poste, "per_chipa_poste");
+  gtk_widget_show (per_chipa_poste);
+  gtk_box_pack_start (GTK_BOX (per_hbox_infos), per_chipa_poste, FALSE, FALSE, 0);
+  gtk_event_box_set_visible_window (GTK_EVENT_BOX (per_chipa_poste), FALSE);
+
+  per_chiptxt_poste = gtk_label_new (_("PILOTE"));
+  gtk_widget_set_name (per_chiptxt_poste, "per_chiptxt_poste");
+  gtk_widget_show (per_chiptxt_poste);
+  gtk_container_add (GTK_CONTAINER (per_chipa_poste), per_chiptxt_poste);
+  gtk_misc_set_padding (GTK_MISC (per_chiptxt_poste), 11, 5);
+
+  per_chip_heures = gtk_event_box_new ();
+  gtk_widget_set_name (per_chip_heures, "per_chip_heures");
+  gtk_widget_show (per_chip_heures);
+  gtk_box_pack_start (GTK_BOX (per_hbox_infos), per_chip_heures, FALSE, FALSE, 0);
+  gtk_event_box_set_visible_window (GTK_EVENT_BOX (per_chip_heures), FALSE);
+
+  per_chiptxt_heures = gtk_label_new (_("0 H"));
+  gtk_widget_set_name (per_chiptxt_heures, "per_chiptxt_heures");
+  gtk_widget_show (per_chiptxt_heures);
+  gtk_container_add (GTK_CONTAINER (per_chip_heures), per_chiptxt_heures);
+  gtk_misc_set_padding (GTK_MISC (per_chiptxt_heures), 11, 5);
+
+  per_chipok_statut = gtk_event_box_new ();
+  gtk_widget_set_name (per_chipok_statut, "per_chipok_statut");
+  gtk_widget_show (per_chipok_statut);
+  gtk_box_pack_start (GTK_BOX (per_hbox_infos), per_chipok_statut, FALSE, FALSE, 0);
+  gtk_event_box_set_visible_window (GTK_EVENT_BOX (per_chipok_statut), FALSE);
+
+  per_chiptxt_statut = gtk_label_new (_("ACTIF"));
+  gtk_widget_set_name (per_chiptxt_statut, "per_chiptxt_statut");
+  gtk_widget_show (per_chiptxt_statut);
+  gtk_container_add (GTK_CONTAINER (per_chipok_statut), per_chiptxt_statut);
+  gtk_misc_set_padding (GTK_MISC (per_chiptxt_statut), 11, 5);
+
+  per_hbox_cartes = gtk_hbox_new (FALSE, 18);
+  gtk_widget_set_name (per_hbox_cartes, "per_hbox_cartes");
+  gtk_widget_show (per_hbox_cartes);
+  gtk_box_pack_start (GTK_BOX (per_vbox_fiche), per_hbox_cartes, FALSE, FALSE, 0);
+
+  per_carte_identite = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_carte_identite, "per_carte_identite");
+  gtk_widget_show (per_carte_identite);
+  gtk_box_pack_start (GTK_BOX (per_hbox_cartes), per_carte_identite, FALSE, FALSE, 0);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_carte_identite), 27, 27, 27, 27);
+
+  per_vbox_identite = gtk_vbox_new (FALSE, 16);
+  gtk_widget_set_name (per_vbox_identite, "per_vbox_identite");
+  gtk_widget_show (per_vbox_identite);
+  gtk_container_add (GTK_CONTAINER (per_carte_identite), per_vbox_identite);
+
+  per_sur_identite = gtk_label_new (_("IDENTIT\303\211"));
+  gtk_widget_set_name (per_sur_identite, "per_sur_identite");
+  gtk_widget_show (per_sur_identite);
+  gtk_box_pack_start (GTK_BOX (per_vbox_identite), per_sur_identite, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_identite), 0, 0.5);
+
+  per_hbox_identifiant = gtk_hbox_new (FALSE, 12);
+  gtk_widget_set_name (per_hbox_identifiant, "per_hbox_identifiant");
+  gtk_widget_show (per_hbox_identifiant);
+  gtk_box_pack_start (GTK_BOX (per_vbox_identite), per_hbox_identifiant, FALSE, FALSE, 0);
+
+  per_vbox_matricule = gtk_vbox_new (FALSE, 7);
+  gtk_widget_set_name (per_vbox_matricule, "per_vbox_matricule");
+  gtk_widget_show (per_vbox_matricule);
+  gtk_box_pack_start (GTK_BOX (per_hbox_identifiant), per_vbox_matricule, FALSE, FALSE, 0);
+
+  per_sur_matricule = gtk_label_new (_("MATRICULE"));
+  gtk_widget_set_name (per_sur_matricule, "per_sur_matricule");
+  gtk_widget_show (per_sur_matricule);
+  gtk_box_pack_start (GTK_BOX (per_vbox_matricule), per_sur_matricule, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_matricule), 0, 0.5);
+
+  per_champ_matricule = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_champ_matricule, "per_champ_matricule");
+  gtk_widget_show (per_champ_matricule);
+  gtk_box_pack_start (GTK_BOX (per_vbox_matricule), per_champ_matricule, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_champ_matricule, 190, -1);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_champ_matricule), 3, 3, 9, 9);
+
+  per_entry_matricule = gtk_entry_new ();
+  gtk_widget_set_name (per_entry_matricule, "per_entry_matricule");
+  gtk_widget_show (per_entry_matricule);
+  gtk_container_add (GTK_CONTAINER (per_champ_matricule), per_entry_matricule);
+  gtk_entry_set_max_length (GTK_ENTRY (per_entry_matricule), 6);
+  gtk_entry_set_has_frame (GTK_ENTRY (per_entry_matricule), FALSE);
+  gtk_entry_set_invisible_char (GTK_ENTRY (per_entry_matricule), 8226);
+
+  per_vbox_poste = gtk_vbox_new (FALSE, 7);
+  gtk_widget_set_name (per_vbox_poste, "per_vbox_poste");
+  gtk_widget_show (per_vbox_poste);
+  gtk_box_pack_start (GTK_BOX (per_hbox_identifiant), per_vbox_poste, FALSE, FALSE, 0);
+
+  per_sur_poste = gtk_label_new (_("POSTE"));
+  gtk_widget_set_name (per_sur_poste, "per_sur_poste");
+  gtk_widget_show (per_sur_poste);
+  gtk_box_pack_start (GTK_BOX (per_vbox_poste), per_sur_poste, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_poste), 0, 0.5);
+
+  per_champ_poste = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_champ_poste, "per_champ_poste");
+  gtk_widget_show (per_champ_poste);
+  gtk_box_pack_start (GTK_BOX (per_vbox_poste), per_champ_poste, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_champ_poste, 190, -1);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_champ_poste), 3, 3, 9, 9);
+
+  per_combo_poste = gtk_combo_box_new_text ();
+  gtk_widget_set_name (per_combo_poste, "per_combo_poste");
+  gtk_widget_show (per_combo_poste);
+  gtk_container_add (GTK_CONTAINER (per_champ_poste), per_combo_poste);
+  gtk_combo_box_append_text (GTK_COMBO_BOX (per_combo_poste), _("Pilote"));
+  gtk_combo_box_append_text (GTK_COMBO_BOX (per_combo_poste), _("Copilote"));
+  gtk_combo_box_append_text (GTK_COMBO_BOX (per_combo_poste), _("Chef de cabine"));
+  gtk_combo_box_append_text (GTK_COMBO_BOX (per_combo_poste), _("H\303\264tesse"));
+  gtk_combo_box_append_text (GTK_COMBO_BOX (per_combo_poste), _("Steward"));
+
+  per_hbox_noms = gtk_hbox_new (FALSE, 12);
+  gtk_widget_set_name (per_hbox_noms, "per_hbox_noms");
+  gtk_widget_show (per_hbox_noms);
+  gtk_box_pack_start (GTK_BOX (per_vbox_identite), per_hbox_noms, FALSE, FALSE, 0);
+
+  per_vbox_nom = gtk_vbox_new (FALSE, 7);
+  gtk_widget_set_name (per_vbox_nom, "per_vbox_nom");
+  gtk_widget_show (per_vbox_nom);
+  gtk_box_pack_start (GTK_BOX (per_hbox_noms), per_vbox_nom, FALSE, FALSE, 0);
+
+  per_sur_nom = gtk_label_new (_("NOM"));
+  gtk_widget_set_name (per_sur_nom, "per_sur_nom");
+  gtk_widget_show (per_sur_nom);
+  gtk_box_pack_start (GTK_BOX (per_vbox_nom), per_sur_nom, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_nom), 0, 0.5);
+
+  per_champ_nom = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_champ_nom, "per_champ_nom");
+  gtk_widget_show (per_champ_nom);
+  gtk_box_pack_start (GTK_BOX (per_vbox_nom), per_champ_nom, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_champ_nom, 190, -1);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_champ_nom), 3, 3, 9, 9);
+
+  per_entry_nom = gtk_entry_new ();
+  gtk_widget_set_name (per_entry_nom, "per_entry_nom");
+  gtk_widget_show (per_entry_nom);
+  gtk_container_add (GTK_CONTAINER (per_champ_nom), per_entry_nom);
+  gtk_entry_set_max_length (GTK_ENTRY (per_entry_nom), 30);
+  gtk_entry_set_has_frame (GTK_ENTRY (per_entry_nom), FALSE);
+  gtk_entry_set_invisible_char (GTK_ENTRY (per_entry_nom), 8226);
+
+  per_vbox_prenom = gtk_vbox_new (FALSE, 7);
+  gtk_widget_set_name (per_vbox_prenom, "per_vbox_prenom");
+  gtk_widget_show (per_vbox_prenom);
+  gtk_box_pack_start (GTK_BOX (per_hbox_noms), per_vbox_prenom, FALSE, FALSE, 0);
+
+  per_sur_prenom = gtk_label_new (_("PR\303\211NOM"));
+  gtk_widget_set_name (per_sur_prenom, "per_sur_prenom");
+  gtk_widget_show (per_sur_prenom);
+  gtk_box_pack_start (GTK_BOX (per_vbox_prenom), per_sur_prenom, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_prenom), 0, 0.5);
+
+  per_champ_prenom = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_champ_prenom, "per_champ_prenom");
+  gtk_widget_show (per_champ_prenom);
+  gtk_box_pack_start (GTK_BOX (per_vbox_prenom), per_champ_prenom, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_champ_prenom, 190, -1);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_champ_prenom), 3, 3, 9, 9);
+
+  per_entry_prenom = gtk_entry_new ();
+  gtk_widget_set_name (per_entry_prenom, "per_entry_prenom");
+  gtk_widget_show (per_entry_prenom);
+  gtk_container_add (GTK_CONTAINER (per_champ_prenom), per_entry_prenom);
+  gtk_entry_set_max_length (GTK_ENTRY (per_entry_prenom), 30);
+  gtk_entry_set_has_frame (GTK_ENTRY (per_entry_prenom), FALSE);
+  gtk_entry_set_invisible_char (GTK_ENTRY (per_entry_prenom), 8226);
+
+  per_hbox_naiss = gtk_hbox_new (FALSE, 24);
+  gtk_widget_set_name (per_hbox_naiss, "per_hbox_naiss");
+  gtk_widget_show (per_hbox_naiss);
+  gtk_box_pack_start (GTK_BOX (per_vbox_identite), per_hbox_naiss, FALSE, FALSE, 0);
+
+  per_vbox_naiss = gtk_vbox_new (FALSE, 7);
+  gtk_widget_set_name (per_vbox_naiss, "per_vbox_naiss");
+  gtk_widget_show (per_vbox_naiss);
+  gtk_box_pack_start (GTK_BOX (per_hbox_naiss), per_vbox_naiss, FALSE, FALSE, 0);
+
+  per_sur_naiss = gtk_label_new (_("DATE DE NAISSANCE"));
+  gtk_widget_set_name (per_sur_naiss, "per_sur_naiss");
+  gtk_widget_show (per_sur_naiss);
+  gtk_box_pack_start (GTK_BOX (per_vbox_naiss), per_sur_naiss, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_naiss), 0, 0.5);
+
+  per_hbox_date = gtk_hbox_new (FALSE, 6);
+  gtk_widget_set_name (per_hbox_date, "per_hbox_date");
+  gtk_widget_show (per_hbox_date);
+  gtk_box_pack_start (GTK_BOX (per_vbox_naiss), per_hbox_date, FALSE, FALSE, 0);
+
+  per_champ_jour = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_champ_jour, "per_champ_jour");
+  gtk_widget_show (per_champ_jour);
+  gtk_box_pack_start (GTK_BOX (per_hbox_date), per_champ_jour, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_champ_jour, 66, -1);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_champ_jour), 3, 3, 9, 9);
+
+  per_spin_jour_adj = gtk_adjustment_new (1, 1, 31, 1, 10, 0);
+  per_spin_jour = gtk_spin_button_new (GTK_ADJUSTMENT (per_spin_jour_adj), 1, 0);
+  gtk_widget_set_name (per_spin_jour, "per_spin_jour");
+  gtk_widget_show (per_spin_jour);
+  gtk_container_add (GTK_CONTAINER (per_champ_jour), per_spin_jour);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (per_spin_jour), TRUE);
+
+  per_champ_mois = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_champ_mois, "per_champ_mois");
+  gtk_widget_show (per_champ_mois);
+  gtk_box_pack_start (GTK_BOX (per_hbox_date), per_champ_mois, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_champ_mois, 66, -1);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_champ_mois), 3, 3, 9, 9);
+
+  per_spin_mois_adj = gtk_adjustment_new (1, 1, 12, 1, 3, 0);
+  per_spin_mois = gtk_spin_button_new (GTK_ADJUSTMENT (per_spin_mois_adj), 1, 0);
+  gtk_widget_set_name (per_spin_mois, "per_spin_mois");
+  gtk_widget_show (per_spin_mois);
+  gtk_container_add (GTK_CONTAINER (per_champ_mois), per_spin_mois);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (per_spin_mois), TRUE);
+
+  per_champ_annee = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_champ_annee, "per_champ_annee");
+  gtk_widget_show (per_champ_annee);
+  gtk_box_pack_start (GTK_BOX (per_hbox_date), per_champ_annee, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_champ_annee, 86, -1);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_champ_annee), 3, 3, 9, 9);
+
+  per_spin_annee_adj = gtk_adjustment_new (1990, 1950, 2008, 1, 10, 0);
+  per_spin_annee = gtk_spin_button_new (GTK_ADJUSTMENT (per_spin_annee_adj), 1, 0);
+  gtk_widget_set_name (per_spin_annee, "per_spin_annee");
+  gtk_widget_show (per_spin_annee);
+  gtk_container_add (GTK_CONTAINER (per_champ_annee), per_spin_annee);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (per_spin_annee), TRUE);
+
+  per_vbox_sexe = gtk_vbox_new (FALSE, 7);
+  gtk_widget_set_name (per_vbox_sexe, "per_vbox_sexe");
+  gtk_widget_show (per_vbox_sexe);
+  gtk_box_pack_start (GTK_BOX (per_hbox_naiss), per_vbox_sexe, FALSE, FALSE, 0);
+
+  per_sur_sexe = gtk_label_new (_("SEXE"));
+  gtk_widget_set_name (per_sur_sexe, "per_sur_sexe");
+  gtk_widget_show (per_sur_sexe);
+  gtk_box_pack_start (GTK_BOX (per_vbox_sexe), per_sur_sexe, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_sexe), 0, 0.5);
+
+  per_hbox_sexe = gtk_hbox_new (FALSE, 16);
+  gtk_widget_set_name (per_hbox_sexe, "per_hbox_sexe");
+  gtk_widget_show (per_hbox_sexe);
+  gtk_box_pack_start (GTK_BOX (per_vbox_sexe), per_hbox_sexe, FALSE, FALSE, 0);
+
+  per_coche_homme = gtk_radio_button_new_with_mnemonic (NULL, _("Homme"));
+  gtk_widget_set_name (per_coche_homme, "per_coche_homme");
+  gtk_widget_show (per_coche_homme);
+  gtk_box_pack_start (GTK_BOX (per_hbox_sexe), per_coche_homme, FALSE, FALSE, 0);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (per_coche_homme), per_coche_homme_group);
+  per_coche_homme_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (per_coche_homme));
+  gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (per_coche_homme), TRUE);
+
+  per_coche_femme = gtk_radio_button_new_with_mnemonic (NULL, _("Femme"));
+  gtk_widget_set_name (per_coche_femme, "per_coche_femme");
+  gtk_widget_show (per_coche_femme);
+  gtk_box_pack_start (GTK_BOX (per_hbox_sexe), per_coche_femme, FALSE, FALSE, 0);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (per_coche_femme), per_coche_homme_group);
+  per_coche_homme_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (per_coche_femme));
+
+  per_carte_contact = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_carte_contact, "per_carte_contact");
+  gtk_widget_show (per_carte_contact);
+  gtk_box_pack_start (GTK_BOX (per_hbox_cartes), per_carte_contact, FALSE, FALSE, 0);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_carte_contact), 27, 27, 27, 27);
+
+  per_vbox_contact = gtk_vbox_new (FALSE, 16);
+  gtk_widget_set_name (per_vbox_contact, "per_vbox_contact");
+  gtk_widget_show (per_vbox_contact);
+  gtk_container_add (GTK_CONTAINER (per_carte_contact), per_vbox_contact);
+
+  per_sur_contact = gtk_label_new (_("AFFECTATION ET CONTACT"));
+  gtk_widget_set_name (per_sur_contact, "per_sur_contact");
+  gtk_widget_show (per_sur_contact);
+  gtk_box_pack_start (GTK_BOX (per_vbox_contact), per_sur_contact, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_contact), 0, 0.5);
+
+  per_vbox_attache = gtk_vbox_new (FALSE, 7);
+  gtk_widget_set_name (per_vbox_attache, "per_vbox_attache");
+  gtk_widget_show (per_vbox_attache);
+  gtk_box_pack_start (GTK_BOX (per_vbox_contact), per_vbox_attache, FALSE, FALSE, 0);
+
+  per_sur_attache = gtk_label_new (_("BASE D'ATTACHE"));
+  gtk_widget_set_name (per_sur_attache, "per_sur_attache");
+  gtk_widget_show (per_sur_attache);
+  gtk_box_pack_start (GTK_BOX (per_vbox_attache), per_sur_attache, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_attache), 0, 0.5);
+
+  per_champ_attache = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_champ_attache, "per_champ_attache");
+  gtk_widget_show (per_champ_attache);
+  gtk_box_pack_start (GTK_BOX (per_vbox_attache), per_champ_attache, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_champ_attache, 240, -1);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_champ_attache), 3, 3, 9, 9);
+
+  per_combo_base = gtk_combo_box_new_text ();
+  gtk_widget_set_name (per_combo_base, "per_combo_base");
+  gtk_widget_show (per_combo_base);
+  gtk_container_add (GTK_CONTAINER (per_champ_attache), per_combo_base);
+  gtk_combo_box_append_text (GTK_COMBO_BOX (per_combo_base), _("Tunis"));
+  gtk_combo_box_append_text (GTK_COMBO_BOX (per_combo_base), _("Monastir"));
+  gtk_combo_box_append_text (GTK_COMBO_BOX (per_combo_base), _("Djerba"));
+  gtk_combo_box_append_text (GTK_COMBO_BOX (per_combo_base), _("Sfax"));
+
+  per_vbox_tel = gtk_vbox_new (FALSE, 7);
+  gtk_widget_set_name (per_vbox_tel, "per_vbox_tel");
+  gtk_widget_show (per_vbox_tel);
+  gtk_box_pack_start (GTK_BOX (per_vbox_contact), per_vbox_tel, FALSE, FALSE, 0);
+
+  per_sur_tel = gtk_label_new (_("T\303\211L\303\211PHONE"));
+  gtk_widget_set_name (per_sur_tel, "per_sur_tel");
+  gtk_widget_show (per_sur_tel);
+  gtk_box_pack_start (GTK_BOX (per_vbox_tel), per_sur_tel, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_tel), 0, 0.5);
+
+  per_champ_tel = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_champ_tel, "per_champ_tel");
+  gtk_widget_show (per_champ_tel);
+  gtk_box_pack_start (GTK_BOX (per_vbox_tel), per_champ_tel, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_champ_tel, 240, -1);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_champ_tel), 3, 3, 9, 9);
+
+  per_entry_tel = gtk_entry_new ();
+  gtk_widget_set_name (per_entry_tel, "per_entry_tel");
+  gtk_widget_show (per_entry_tel);
+  gtk_container_add (GTK_CONTAINER (per_champ_tel), per_entry_tel);
+  gtk_entry_set_max_length (GTK_ENTRY (per_entry_tel), 8);
+  gtk_entry_set_has_frame (GTK_ENTRY (per_entry_tel), FALSE);
+  gtk_entry_set_invisible_char (GTK_ENTRY (per_entry_tel), 8226);
+
+  per_vbox_email = gtk_vbox_new (FALSE, 7);
+  gtk_widget_set_name (per_vbox_email, "per_vbox_email");
+  gtk_widget_show (per_vbox_email);
+  gtk_box_pack_start (GTK_BOX (per_vbox_contact), per_vbox_email, FALSE, FALSE, 0);
+
+  per_sur_email = gtk_label_new (_("E-MAIL"));
+  gtk_widget_set_name (per_sur_email, "per_sur_email");
+  gtk_widget_show (per_sur_email);
+  gtk_box_pack_start (GTK_BOX (per_vbox_email), per_sur_email, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_email), 0, 0.5);
+
+  per_champ_email = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_champ_email, "per_champ_email");
+  gtk_widget_show (per_champ_email);
+  gtk_box_pack_start (GTK_BOX (per_vbox_email), per_champ_email, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_champ_email, 290, -1);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_champ_email), 3, 3, 9, 9);
+
+  per_entry_email = gtk_entry_new ();
+  gtk_widget_set_name (per_entry_email, "per_entry_email");
+  gtk_widget_show (per_entry_email);
+  gtk_container_add (GTK_CONTAINER (per_champ_email), per_entry_email);
+  gtk_entry_set_max_length (GTK_ENTRY (per_entry_email), 50);
+  gtk_entry_set_has_frame (GTK_ENTRY (per_entry_email), FALSE);
+  gtk_entry_set_invisible_char (GTK_ENTRY (per_entry_email), 8226);
+
+  per_coche_dispo = gtk_check_button_new_with_mnemonic (_("Disponible pour voler"));
+  gtk_widget_set_name (per_coche_dispo, "per_coche_dispo");
+  gtk_widget_show (per_coche_dispo);
+  gtk_box_pack_start (GTK_BOX (per_vbox_contact), per_coche_dispo, FALSE, FALSE, 0);
+
+  per_hbox_actions = gtk_hbox_new (FALSE, 10);
+  gtk_widget_set_name (per_hbox_actions, "per_hbox_actions");
+  gtk_widget_show (per_hbox_actions);
+  gtk_box_pack_start (GTK_BOX (per_vbox_fiche), per_hbox_actions, FALSE, FALSE, 0);
+
+  per_btnp_enregistrer = gtk_button_new_with_mnemonic (_("Enregistrer"));
+  gtk_widget_set_name (per_btnp_enregistrer, "per_btnp_enregistrer");
+  gtk_widget_show (per_btnp_enregistrer);
+  gtk_box_pack_start (GTK_BOX (per_hbox_actions), per_btnp_enregistrer, FALSE, FALSE, 0);
+
+  per_btnf_vider = gtk_button_new_with_mnemonic (_("Vider les champs"));
+  gtk_widget_set_name (per_btnf_vider, "per_btnf_vider");
+  gtk_widget_show (per_btnf_vider);
+  gtk_box_pack_start (GTK_BOX (per_hbox_actions), per_btnf_vider, FALSE, FALSE, 0);
+
+  per_btnd_supprimer = gtk_button_new_with_mnemonic (_("Supprimer le membre"));
+  gtk_widget_set_name (per_btnd_supprimer, "per_btnd_supprimer");
+  gtk_widget_show (per_btnd_supprimer);
+  gtk_box_pack_end (GTK_BOX (per_hbox_actions), per_btnd_supprimer, FALSE, FALSE, 0);
+
+  per_tab_fiche = gtk_label_new (_("Ajouter / Modifier"));
+  gtk_widget_set_name (per_tab_fiche, "per_tab_fiche");
+  gtk_widget_show (per_tab_fiche);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (per_notebook_onglets), gtk_notebook_get_nth_page (GTK_NOTEBOOK (per_notebook_onglets), 1), per_tab_fiche);
+
+  per_vbox_stats = gtk_vbox_new (FALSE, 14);
+  gtk_widget_set_name (per_vbox_stats, "per_vbox_stats");
+  gtk_widget_show (per_vbox_stats);
+  gtk_container_add (GTK_CONTAINER (per_notebook_onglets), per_vbox_stats);
+
+  per_hbox_kpi = gtk_hbox_new (TRUE, 14);
+  gtk_widget_set_name (per_hbox_kpi, "per_hbox_kpi");
+  gtk_widget_show (per_hbox_kpi);
+  gtk_box_pack_start (GTK_BOX (per_vbox_stats), per_hbox_kpi, FALSE, FALSE, 0);
+
+  per_carte_kpi_total = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_carte_kpi_total, "per_carte_kpi_total");
+  gtk_widget_show (per_carte_kpi_total);
+  gtk_box_pack_start (GTK_BOX (per_hbox_kpi), per_carte_kpi_total, TRUE, TRUE, 0);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_carte_kpi_total), 21, 21, 21, 21);
+
+  per_vbox_kpi_total = gtk_vbox_new (FALSE, 6);
+  gtk_widget_set_name (per_vbox_kpi_total, "per_vbox_kpi_total");
+  gtk_widget_show (per_vbox_kpi_total);
+  gtk_container_add (GTK_CONTAINER (per_carte_kpi_total), per_vbox_kpi_total);
+
+  per_sur_kpi_total = gtk_label_new (_("PERSONNEL"));
+  gtk_widget_set_name (per_sur_kpi_total, "per_sur_kpi_total");
+  gtk_widget_show (per_sur_kpi_total);
+  gtk_box_pack_start (GTK_BOX (per_vbox_kpi_total), per_sur_kpi_total, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_kpi_total), 0, 0.5);
+
+  per_chiffre_kpi_total = gtk_label_new (_("0"));
+  gtk_widget_set_name (per_chiffre_kpi_total, "per_chiffre_kpi_total");
+  gtk_widget_show (per_chiffre_kpi_total);
+  gtk_box_pack_start (GTK_BOX (per_vbox_kpi_total), per_chiffre_kpi_total, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_chiffre_kpi_total), 0, 0.5);
+
+  per_t3_kpi_total = gtk_label_new (_("membres enregistr\303\251s"));
+  gtk_widget_set_name (per_t3_kpi_total, "per_t3_kpi_total");
+  gtk_widget_show (per_t3_kpi_total);
+  gtk_box_pack_start (GTK_BOX (per_vbox_kpi_total), per_t3_kpi_total, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_t3_kpi_total), 0, 0.5);
+
+  per_carte_kpi_dispo = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_carte_kpi_dispo, "per_carte_kpi_dispo");
+  gtk_widget_show (per_carte_kpi_dispo);
+  gtk_box_pack_start (GTK_BOX (per_hbox_kpi), per_carte_kpi_dispo, TRUE, TRUE, 0);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_carte_kpi_dispo), 21, 21, 21, 21);
+
+  per_vbox_kpi_dispo = gtk_vbox_new (FALSE, 6);
+  gtk_widget_set_name (per_vbox_kpi_dispo, "per_vbox_kpi_dispo");
+  gtk_widget_show (per_vbox_kpi_dispo);
+  gtk_container_add (GTK_CONTAINER (per_carte_kpi_dispo), per_vbox_kpi_dispo);
+
+  per_sur_kpi_dispo = gtk_label_new (_("DISPONIBLES"));
+  gtk_widget_set_name (per_sur_kpi_dispo, "per_sur_kpi_dispo");
+  gtk_widget_show (per_sur_kpi_dispo);
+  gtk_box_pack_start (GTK_BOX (per_vbox_kpi_dispo), per_sur_kpi_dispo, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_kpi_dispo), 0, 0.5);
+
+  per_chiffre_kpi_dispo = gtk_label_new (_("0"));
+  gtk_widget_set_name (per_chiffre_kpi_dispo, "per_chiffre_kpi_dispo");
+  gtk_widget_show (per_chiffre_kpi_dispo);
+  gtk_box_pack_start (GTK_BOX (per_vbox_kpi_dispo), per_chiffre_kpi_dispo, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_chiffre_kpi_dispo), 0, 0.5);
+
+  per_t3_kpi_dispo = gtk_label_new (_("membres pr\303\252ts \303\240 voler"));
+  gtk_widget_set_name (per_t3_kpi_dispo, "per_t3_kpi_dispo");
+  gtk_widget_show (per_t3_kpi_dispo);
+  gtk_box_pack_start (GTK_BOX (per_vbox_kpi_dispo), per_t3_kpi_dispo, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_t3_kpi_dispo), 0, 0.5);
+
+  per_carte_kpi_licences = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_carte_kpi_licences, "per_carte_kpi_licences");
+  gtk_widget_show (per_carte_kpi_licences);
+  gtk_box_pack_start (GTK_BOX (per_hbox_kpi), per_carte_kpi_licences, TRUE, TRUE, 0);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_carte_kpi_licences), 21, 21, 21, 21);
+
+  per_vbox_kpi_licences = gtk_vbox_new (FALSE, 6);
+  gtk_widget_set_name (per_vbox_kpi_licences, "per_vbox_kpi_licences");
+  gtk_widget_show (per_vbox_kpi_licences);
+  gtk_container_add (GTK_CONTAINER (per_carte_kpi_licences), per_vbox_kpi_licences);
+
+  per_sur_kpi_licences = gtk_label_new (_("LICENCES \303\200 SUIVRE"));
+  gtk_widget_set_name (per_sur_kpi_licences, "per_sur_kpi_licences");
+  gtk_widget_show (per_sur_kpi_licences);
+  gtk_box_pack_start (GTK_BOX (per_vbox_kpi_licences), per_sur_kpi_licences, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_kpi_licences), 0, 0.5);
+
+  per_chiffre_kpi_licences = gtk_label_new (_("0"));
+  gtk_widget_set_name (per_chiffre_kpi_licences, "per_chiffre_kpi_licences");
+  gtk_widget_show (per_chiffre_kpi_licences);
+  gtk_box_pack_start (GTK_BOX (per_vbox_kpi_licences), per_chiffre_kpi_licences, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_chiffre_kpi_licences), 0, 0.5);
+
+  per_t3_kpi_licences = gtk_label_new (_("expir\303\251es ou proches"));
+  gtk_widget_set_name (per_t3_kpi_licences, "per_t3_kpi_licences");
+  gtk_widget_show (per_t3_kpi_licences);
+  gtk_box_pack_start (GTK_BOX (per_vbox_kpi_licences), per_t3_kpi_licences, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_t3_kpi_licences), 0, 0.5);
+
+  per_carte_kpi_heures = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_carte_kpi_heures, "per_carte_kpi_heures");
+  gtk_widget_show (per_carte_kpi_heures);
+  gtk_box_pack_start (GTK_BOX (per_hbox_kpi), per_carte_kpi_heures, TRUE, TRUE, 0);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_carte_kpi_heures), 21, 21, 21, 21);
+
+  per_vbox_kpi_heures = gtk_vbox_new (FALSE, 6);
+  gtk_widget_set_name (per_vbox_kpi_heures, "per_vbox_kpi_heures");
+  gtk_widget_show (per_vbox_kpi_heures);
+  gtk_container_add (GTK_CONTAINER (per_carte_kpi_heures), per_vbox_kpi_heures);
+
+  per_sur_kpi_heures = gtk_label_new (_("HEURES DE VOL"));
+  gtk_widget_set_name (per_sur_kpi_heures, "per_sur_kpi_heures");
+  gtk_widget_show (per_sur_kpi_heures);
+  gtk_box_pack_start (GTK_BOX (per_vbox_kpi_heures), per_sur_kpi_heures, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_kpi_heures), 0, 0.5);
+
+  per_chiffre_kpi_heures = gtk_label_new (_("0"));
+  gtk_widget_set_name (per_chiffre_kpi_heures, "per_chiffre_kpi_heures");
+  gtk_widget_show (per_chiffre_kpi_heures);
+  gtk_box_pack_start (GTK_BOX (per_vbox_kpi_heures), per_chiffre_kpi_heures, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_chiffre_kpi_heures), 0, 0.5);
+
+  per_t3_kpi_heures = gtk_label_new (_("vols d\303\251j\303\240 effectu\303\251s"));
+  gtk_widget_set_name (per_t3_kpi_heures, "per_t3_kpi_heures");
+  gtk_widget_show (per_t3_kpi_heures);
+  gtk_box_pack_start (GTK_BOX (per_vbox_kpi_heures), per_t3_kpi_heures, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_t3_kpi_heures), 0, 0.5);
+
+  per_hbox_duo = gtk_hbox_new (TRUE, 14);
+  gtk_widget_set_name (per_hbox_duo, "per_hbox_duo");
+  gtk_widget_show (per_hbox_duo);
+  gtk_box_pack_start (GTK_BOX (per_vbox_stats), per_hbox_duo, FALSE, FALSE, 0);
+
+  per_carte_fct = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_carte_fct, "per_carte_fct");
+  gtk_widget_show (per_carte_fct);
+  gtk_box_pack_start (GTK_BOX (per_hbox_duo), per_carte_fct, TRUE, TRUE, 0);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_carte_fct), 25, 25, 25, 25);
+
+  per_vbox_fct = gtk_vbox_new (FALSE, 14);
+  gtk_widget_set_name (per_vbox_fct, "per_vbox_fct");
+  gtk_widget_show (per_vbox_fct);
+  gtk_container_add (GTK_CONTAINER (per_carte_fct), per_vbox_fct);
+
+  per_sur_fct = gtk_label_new (_("R\303\211PARTITION PAR FONCTION"));
+  gtk_widget_set_name (per_sur_fct, "per_sur_fct");
+  gtk_widget_show (per_sur_fct);
+  gtk_box_pack_start (GTK_BOX (per_vbox_fct), per_sur_fct, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_fct), 0, 0.5);
+
+  per_hbox_fct1 = gtk_hbox_new (FALSE, 14);
+  gtk_widget_set_name (per_hbox_fct1, "per_hbox_fct1");
+  gtk_widget_show (per_hbox_fct1);
+  gtk_box_pack_start (GTK_BOX (per_vbox_fct), per_hbox_fct1, FALSE, FALSE, 0);
+
+  per_t2_fct1 = gtk_label_new (_("Pilote"));
+  gtk_widget_set_name (per_t2_fct1, "per_t2_fct1");
+  gtk_widget_show (per_t2_fct1);
+  gtk_box_pack_start (GTK_BOX (per_hbox_fct1), per_t2_fct1, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_t2_fct1, 130, -1);
+  gtk_misc_set_alignment (GTK_MISC (per_t2_fct1), 0, 0.5);
+
+  per_align_fct1 = gtk_alignment_new (0, 0.5, 1, 0);
+  gtk_widget_set_name (per_align_fct1, "per_align_fct1");
+  gtk_widget_show (per_align_fct1);
+  gtk_box_pack_start (GTK_BOX (per_hbox_fct1), per_align_fct1, TRUE, TRUE, 0);
+
+  per_jauge_fct1 = gtk_progress_bar_new ();
+  gtk_widget_set_name (per_jauge_fct1, "per_jauge_fct1");
+  gtk_widget_show (per_jauge_fct1);
+  gtk_container_add (GTK_CONTAINER (per_align_fct1), per_jauge_fct1);
+  gtk_widget_set_size_request (per_jauge_fct1, -1, 10);
+
+  per_val_fct1 = gtk_label_new ("");
+  gtk_widget_set_name (per_val_fct1, "per_val_fct1");
+  gtk_widget_show (per_val_fct1);
+  gtk_box_pack_start (GTK_BOX (per_hbox_fct1), per_val_fct1, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_val_fct1, 76, -1);
+  gtk_misc_set_alignment (GTK_MISC (per_val_fct1), 1, 0.5);
+
+  per_hbox_fct2 = gtk_hbox_new (FALSE, 14);
+  gtk_widget_set_name (per_hbox_fct2, "per_hbox_fct2");
+  gtk_widget_show (per_hbox_fct2);
+  gtk_box_pack_start (GTK_BOX (per_vbox_fct), per_hbox_fct2, FALSE, FALSE, 0);
+
+  per_t2_fct2 = gtk_label_new (_("Copilote"));
+  gtk_widget_set_name (per_t2_fct2, "per_t2_fct2");
+  gtk_widget_show (per_t2_fct2);
+  gtk_box_pack_start (GTK_BOX (per_hbox_fct2), per_t2_fct2, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_t2_fct2, 130, -1);
+  gtk_misc_set_alignment (GTK_MISC (per_t2_fct2), 0, 0.5);
+
+  per_align_fct2 = gtk_alignment_new (0, 0.5, 1, 0);
+  gtk_widget_set_name (per_align_fct2, "per_align_fct2");
+  gtk_widget_show (per_align_fct2);
+  gtk_box_pack_start (GTK_BOX (per_hbox_fct2), per_align_fct2, TRUE, TRUE, 0);
+
+  per_jauge_fct2 = gtk_progress_bar_new ();
+  gtk_widget_set_name (per_jauge_fct2, "per_jauge_fct2");
+  gtk_widget_show (per_jauge_fct2);
+  gtk_container_add (GTK_CONTAINER (per_align_fct2), per_jauge_fct2);
+  gtk_widget_set_size_request (per_jauge_fct2, -1, 10);
+
+  per_val_fct2 = gtk_label_new ("");
+  gtk_widget_set_name (per_val_fct2, "per_val_fct2");
+  gtk_widget_show (per_val_fct2);
+  gtk_box_pack_start (GTK_BOX (per_hbox_fct2), per_val_fct2, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_val_fct2, 76, -1);
+  gtk_misc_set_alignment (GTK_MISC (per_val_fct2), 1, 0.5);
+
+  per_hbox_fct3 = gtk_hbox_new (FALSE, 14);
+  gtk_widget_set_name (per_hbox_fct3, "per_hbox_fct3");
+  gtk_widget_show (per_hbox_fct3);
+  gtk_box_pack_start (GTK_BOX (per_vbox_fct), per_hbox_fct3, FALSE, FALSE, 0);
+
+  per_t2_fct3 = gtk_label_new (_("Chef de cabine"));
+  gtk_widget_set_name (per_t2_fct3, "per_t2_fct3");
+  gtk_widget_show (per_t2_fct3);
+  gtk_box_pack_start (GTK_BOX (per_hbox_fct3), per_t2_fct3, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_t2_fct3, 130, -1);
+  gtk_misc_set_alignment (GTK_MISC (per_t2_fct3), 0, 0.5);
+
+  per_align_fct3 = gtk_alignment_new (0, 0.5, 1, 0);
+  gtk_widget_set_name (per_align_fct3, "per_align_fct3");
+  gtk_widget_show (per_align_fct3);
+  gtk_box_pack_start (GTK_BOX (per_hbox_fct3), per_align_fct3, TRUE, TRUE, 0);
+
+  per_jauge_fct3 = gtk_progress_bar_new ();
+  gtk_widget_set_name (per_jauge_fct3, "per_jauge_fct3");
+  gtk_widget_show (per_jauge_fct3);
+  gtk_container_add (GTK_CONTAINER (per_align_fct3), per_jauge_fct3);
+  gtk_widget_set_size_request (per_jauge_fct3, -1, 10);
+
+  per_val_fct3 = gtk_label_new ("");
+  gtk_widget_set_name (per_val_fct3, "per_val_fct3");
+  gtk_widget_show (per_val_fct3);
+  gtk_box_pack_start (GTK_BOX (per_hbox_fct3), per_val_fct3, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_val_fct3, 76, -1);
+  gtk_misc_set_alignment (GTK_MISC (per_val_fct3), 1, 0.5);
+
+  per_hbox_fct4 = gtk_hbox_new (FALSE, 14);
+  gtk_widget_set_name (per_hbox_fct4, "per_hbox_fct4");
+  gtk_widget_show (per_hbox_fct4);
+  gtk_box_pack_start (GTK_BOX (per_vbox_fct), per_hbox_fct4, FALSE, FALSE, 0);
+
+  per_t2_fct4 = gtk_label_new (_("H\303\264tesse / Steward"));
+  gtk_widget_set_name (per_t2_fct4, "per_t2_fct4");
+  gtk_widget_show (per_t2_fct4);
+  gtk_box_pack_start (GTK_BOX (per_hbox_fct4), per_t2_fct4, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_t2_fct4, 130, -1);
+  gtk_misc_set_alignment (GTK_MISC (per_t2_fct4), 0, 0.5);
+
+  per_align_fct4 = gtk_alignment_new (0, 0.5, 1, 0);
+  gtk_widget_set_name (per_align_fct4, "per_align_fct4");
+  gtk_widget_show (per_align_fct4);
+  gtk_box_pack_start (GTK_BOX (per_hbox_fct4), per_align_fct4, TRUE, TRUE, 0);
+
+  per_jauge_fct4 = gtk_progress_bar_new ();
+  gtk_widget_set_name (per_jauge_fct4, "per_jauge_fct4");
+  gtk_widget_show (per_jauge_fct4);
+  gtk_container_add (GTK_CONTAINER (per_align_fct4), per_jauge_fct4);
+  gtk_widget_set_size_request (per_jauge_fct4, -1, 10);
+
+  per_val_fct4 = gtk_label_new ("");
+  gtk_widget_set_name (per_val_fct4, "per_val_fct4");
+  gtk_widget_show (per_val_fct4);
+  gtk_box_pack_start (GTK_BOX (per_hbox_fct4), per_val_fct4, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_val_fct4, 76, -1);
+  gtk_misc_set_alignment (GTK_MISC (per_val_fct4), 1, 0.5);
+
+  per_carte_base = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_carte_base, "per_carte_base");
+  gtk_widget_show (per_carte_base);
+  gtk_box_pack_start (GTK_BOX (per_hbox_duo), per_carte_base, TRUE, TRUE, 0);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_carte_base), 25, 25, 25, 25);
+
+  per_vbox_base = gtk_vbox_new (FALSE, 14);
+  gtk_widget_set_name (per_vbox_base, "per_vbox_base");
+  gtk_widget_show (per_vbox_base);
+  gtk_container_add (GTK_CONTAINER (per_carte_base), per_vbox_base);
+
+  per_sur_base = gtk_label_new (_("R\303\211PARTITION PAR BASE"));
+  gtk_widget_set_name (per_sur_base, "per_sur_base");
+  gtk_widget_show (per_sur_base);
+  gtk_box_pack_start (GTK_BOX (per_vbox_base), per_sur_base, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_base), 0, 0.5);
+
+  per_hbox_base1 = gtk_hbox_new (FALSE, 14);
+  gtk_widget_set_name (per_hbox_base1, "per_hbox_base1");
+  gtk_widget_show (per_hbox_base1);
+  gtk_box_pack_start (GTK_BOX (per_vbox_base), per_hbox_base1, FALSE, FALSE, 0);
+
+  per_t2_base1 = gtk_label_new (_("Tunis"));
+  gtk_widget_set_name (per_t2_base1, "per_t2_base1");
+  gtk_widget_show (per_t2_base1);
+  gtk_box_pack_start (GTK_BOX (per_hbox_base1), per_t2_base1, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_t2_base1, 100, -1);
+  gtk_misc_set_alignment (GTK_MISC (per_t2_base1), 0, 0.5);
+
+  per_align_base1 = gtk_alignment_new (0, 0.5, 1, 0);
+  gtk_widget_set_name (per_align_base1, "per_align_base1");
+  gtk_widget_show (per_align_base1);
+  gtk_box_pack_start (GTK_BOX (per_hbox_base1), per_align_base1, TRUE, TRUE, 0);
+
+  per_jauge_base1 = gtk_progress_bar_new ();
+  gtk_widget_set_name (per_jauge_base1, "per_jauge_base1");
+  gtk_widget_show (per_jauge_base1);
+  gtk_container_add (GTK_CONTAINER (per_align_base1), per_jauge_base1);
+  gtk_widget_set_size_request (per_jauge_base1, -1, 10);
+
+  per_val_base1 = gtk_label_new ("");
+  gtk_widget_set_name (per_val_base1, "per_val_base1");
+  gtk_widget_show (per_val_base1);
+  gtk_box_pack_start (GTK_BOX (per_hbox_base1), per_val_base1, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_val_base1, 76, -1);
+  gtk_misc_set_alignment (GTK_MISC (per_val_base1), 1, 0.5);
+
+  per_hbox_base2 = gtk_hbox_new (FALSE, 14);
+  gtk_widget_set_name (per_hbox_base2, "per_hbox_base2");
+  gtk_widget_show (per_hbox_base2);
+  gtk_box_pack_start (GTK_BOX (per_vbox_base), per_hbox_base2, FALSE, FALSE, 0);
+
+  per_t2_base2 = gtk_label_new (_("Monastir"));
+  gtk_widget_set_name (per_t2_base2, "per_t2_base2");
+  gtk_widget_show (per_t2_base2);
+  gtk_box_pack_start (GTK_BOX (per_hbox_base2), per_t2_base2, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_t2_base2, 100, -1);
+  gtk_misc_set_alignment (GTK_MISC (per_t2_base2), 0, 0.5);
+
+  per_align_base2 = gtk_alignment_new (0, 0.5, 1, 0);
+  gtk_widget_set_name (per_align_base2, "per_align_base2");
+  gtk_widget_show (per_align_base2);
+  gtk_box_pack_start (GTK_BOX (per_hbox_base2), per_align_base2, TRUE, TRUE, 0);
+
+  per_jauge_base2 = gtk_progress_bar_new ();
+  gtk_widget_set_name (per_jauge_base2, "per_jauge_base2");
+  gtk_widget_show (per_jauge_base2);
+  gtk_container_add (GTK_CONTAINER (per_align_base2), per_jauge_base2);
+  gtk_widget_set_size_request (per_jauge_base2, -1, 10);
+
+  per_val_base2 = gtk_label_new ("");
+  gtk_widget_set_name (per_val_base2, "per_val_base2");
+  gtk_widget_show (per_val_base2);
+  gtk_box_pack_start (GTK_BOX (per_hbox_base2), per_val_base2, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_val_base2, 76, -1);
+  gtk_misc_set_alignment (GTK_MISC (per_val_base2), 1, 0.5);
+
+  per_hbox_base3 = gtk_hbox_new (FALSE, 14);
+  gtk_widget_set_name (per_hbox_base3, "per_hbox_base3");
+  gtk_widget_show (per_hbox_base3);
+  gtk_box_pack_start (GTK_BOX (per_vbox_base), per_hbox_base3, FALSE, FALSE, 0);
+
+  per_t2_base3 = gtk_label_new (_("Djerba"));
+  gtk_widget_set_name (per_t2_base3, "per_t2_base3");
+  gtk_widget_show (per_t2_base3);
+  gtk_box_pack_start (GTK_BOX (per_hbox_base3), per_t2_base3, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_t2_base3, 100, -1);
+  gtk_misc_set_alignment (GTK_MISC (per_t2_base3), 0, 0.5);
+
+  per_align_base3 = gtk_alignment_new (0, 0.5, 1, 0);
+  gtk_widget_set_name (per_align_base3, "per_align_base3");
+  gtk_widget_show (per_align_base3);
+  gtk_box_pack_start (GTK_BOX (per_hbox_base3), per_align_base3, TRUE, TRUE, 0);
+
+  per_jauge_base3 = gtk_progress_bar_new ();
+  gtk_widget_set_name (per_jauge_base3, "per_jauge_base3");
+  gtk_widget_show (per_jauge_base3);
+  gtk_container_add (GTK_CONTAINER (per_align_base3), per_jauge_base3);
+  gtk_widget_set_size_request (per_jauge_base3, -1, 10);
+
+  per_val_base3 = gtk_label_new ("");
+  gtk_widget_set_name (per_val_base3, "per_val_base3");
+  gtk_widget_show (per_val_base3);
+  gtk_box_pack_start (GTK_BOX (per_hbox_base3), per_val_base3, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_val_base3, 76, -1);
+  gtk_misc_set_alignment (GTK_MISC (per_val_base3), 1, 0.5);
+
+  per_hbox_base4 = gtk_hbox_new (FALSE, 14);
+  gtk_widget_set_name (per_hbox_base4, "per_hbox_base4");
+  gtk_widget_show (per_hbox_base4);
+  gtk_box_pack_start (GTK_BOX (per_vbox_base), per_hbox_base4, FALSE, FALSE, 0);
+
+  per_t2_base4 = gtk_label_new (_("Sfax"));
+  gtk_widget_set_name (per_t2_base4, "per_t2_base4");
+  gtk_widget_show (per_t2_base4);
+  gtk_box_pack_start (GTK_BOX (per_hbox_base4), per_t2_base4, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_t2_base4, 100, -1);
+  gtk_misc_set_alignment (GTK_MISC (per_t2_base4), 0, 0.5);
+
+  per_align_base4 = gtk_alignment_new (0, 0.5, 1, 0);
+  gtk_widget_set_name (per_align_base4, "per_align_base4");
+  gtk_widget_show (per_align_base4);
+  gtk_box_pack_start (GTK_BOX (per_hbox_base4), per_align_base4, TRUE, TRUE, 0);
+
+  per_jauge_base4 = gtk_progress_bar_new ();
+  gtk_widget_set_name (per_jauge_base4, "per_jauge_base4");
+  gtk_widget_show (per_jauge_base4);
+  gtk_container_add (GTK_CONTAINER (per_align_base4), per_jauge_base4);
+  gtk_widget_set_size_request (per_jauge_base4, -1, 10);
+
+  per_val_base4 = gtk_label_new ("");
+  gtk_widget_set_name (per_val_base4, "per_val_base4");
+  gtk_widget_show (per_val_base4);
+  gtk_box_pack_start (GTK_BOX (per_hbox_base4), per_val_base4, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_val_base4, 76, -1);
+  gtk_misc_set_alignment (GTK_MISC (per_val_base4), 1, 0.5);
+
+  per_carte_heures = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_carte_heures, "per_carte_heures");
+  gtk_widget_show (per_carte_heures);
+  gtk_box_pack_start (GTK_BOX (per_vbox_stats), per_carte_heures, TRUE, TRUE, 0);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_carte_heures), 21, 21, 21, 21);
+
+  per_vbox_heures = gtk_vbox_new (FALSE, 6);
+  gtk_widget_set_name (per_vbox_heures, "per_vbox_heures");
+  gtk_widget_show (per_vbox_heures);
+  gtk_container_add (GTK_CONTAINER (per_carte_heures), per_vbox_heures);
+
+  per_sur_heures = gtk_label_new (_("HEURES DE VOL ET DISPONIBILIT\303\211 PAR MEMBRE"));
+  gtk_widget_set_name (per_sur_heures, "per_sur_heures");
+  gtk_widget_show (per_sur_heures);
+  gtk_box_pack_start (GTK_BOX (per_vbox_heures), per_sur_heures, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_heures), 0, 0.5);
+
+  per_scroll_heures = gtk_scrolled_window_new (NULL, NULL);
+  gtk_widget_set_name (per_scroll_heures, "per_scroll_heures");
+  gtk_widget_show (per_scroll_heures);
+  gtk_box_pack_start (GTK_BOX (per_vbox_heures), per_scroll_heures, TRUE, TRUE, 0);
+  gtk_widget_set_size_request (per_scroll_heures, -1, 100);
+  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (per_scroll_heures), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+
+  per_table_heures = gtk_tree_view_new ();
+  gtk_widget_set_name (per_table_heures, "per_table_heures");
+  gtk_widget_show (per_table_heures);
+  gtk_container_add (GTK_CONTAINER (per_scroll_heures), per_table_heures);
+  gtk_tree_view_set_rules_hint (GTK_TREE_VIEW (per_table_heures), TRUE);
+  gtk_tree_view_set_enable_search (GTK_TREE_VIEW (per_table_heures), FALSE);
+
+  per_tab_stats = gtk_label_new (_("Statistiques"));
+  gtk_widget_set_name (per_tab_stats, "per_tab_stats");
+  gtk_widget_show (per_tab_stats);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (per_notebook_onglets), gtk_notebook_get_nth_page (GTK_NOTEBOOK (per_notebook_onglets), 2), per_tab_stats);
+
+  per_vbox_tab_lic = gtk_vbox_new (FALSE, 14);
+  gtk_widget_set_name (per_vbox_tab_lic, "per_vbox_tab_lic");
+  gtk_widget_show (per_vbox_tab_lic);
+  gtk_container_add (GTK_CONTAINER (per_notebook_onglets), per_vbox_tab_lic);
+
+  per_carte_licences = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_carte_licences, "per_carte_licences");
+  gtk_widget_show (per_carte_licences);
+  gtk_box_pack_start (GTK_BOX (per_vbox_tab_lic), per_carte_licences, TRUE, TRUE, 0);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_carte_licences), 23, 23, 23, 23);
+
+  per_vbox_licences = gtk_vbox_new (FALSE, 16);
+  gtk_widget_set_name (per_vbox_licences, "per_vbox_licences");
+  gtk_widget_show (per_vbox_licences);
+  gtk_container_add (GTK_CONTAINER (per_carte_licences), per_vbox_licences);
+
+  per_hbox_ent_lic = gtk_hbox_new (FALSE, 0);
+  gtk_widget_set_name (per_hbox_ent_lic, "per_hbox_ent_lic");
+  gtk_widget_show (per_hbox_ent_lic);
+  gtk_box_pack_start (GTK_BOX (per_vbox_licences), per_hbox_ent_lic, FALSE, FALSE, 0);
+
+  per_sur_licences = gtk_label_new (_("LICENCES ET QUALIFICATIONS"));
+  gtk_widget_set_name (per_sur_licences, "per_sur_licences");
+  gtk_widget_show (per_sur_licences);
+  gtk_box_pack_start (GTK_BOX (per_hbox_ent_lic), per_sur_licences, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_licences), 0, 0.5);
+
+  per_align_alertes = gtk_alignment_new (0, 0.5, 0, 0);
+  gtk_widget_set_name (per_align_alertes, "per_align_alertes");
+  gtk_widget_show (per_align_alertes);
+  gtk_box_pack_end (GTK_BOX (per_hbox_ent_lic), per_align_alertes, FALSE, FALSE, 0);
+
+  per_btn_alertes = gtk_button_new_with_mnemonic (_("Voir les alertes"));
+  gtk_widget_set_name (per_btn_alertes, "per_btn_alertes");
+  gtk_widget_show (per_btn_alertes);
+  gtk_container_add (GTK_CONTAINER (per_align_alertes), per_btn_alertes);
+
+  per_scroll_licences = gtk_scrolled_window_new (NULL, NULL);
+  gtk_widget_set_name (per_scroll_licences, "per_scroll_licences");
+  gtk_widget_show (per_scroll_licences);
+  gtk_box_pack_start (GTK_BOX (per_vbox_licences), per_scroll_licences, TRUE, TRUE, 0);
+  gtk_widget_set_size_request (per_scroll_licences, -1, 150);
+  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (per_scroll_licences), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+
+  per_table_licences = gtk_tree_view_new ();
+  gtk_widget_set_name (per_table_licences, "per_table_licences");
+  gtk_widget_show (per_table_licences);
+  gtk_container_add (GTK_CONTAINER (per_scroll_licences), per_table_licences);
+  gtk_tree_view_set_rules_hint (GTK_TREE_VIEW (per_table_licences), TRUE);
+  gtk_tree_view_set_enable_search (GTK_TREE_VIEW (per_table_licences), FALSE);
+
+  per_carte_maj = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_carte_maj, "per_carte_maj");
+  gtk_widget_show (per_carte_maj);
+  gtk_box_pack_start (GTK_BOX (per_vbox_tab_lic), per_carte_maj, FALSE, FALSE, 0);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_carte_maj), 27, 27, 27, 27);
+
+  per_vbox_maj = gtk_vbox_new (FALSE, 16);
+  gtk_widget_set_name (per_vbox_maj, "per_vbox_maj");
+  gtk_widget_show (per_vbox_maj);
+  gtk_container_add (GTK_CONTAINER (per_carte_maj), per_vbox_maj);
+
+  per_sur_maj = gtk_label_new (_("METTRE \303\200 JOUR UN MEMBRE"));
+  gtk_widget_set_name (per_sur_maj, "per_sur_maj");
+  gtk_widget_show (per_sur_maj);
+  gtk_box_pack_start (GTK_BOX (per_vbox_maj), per_sur_maj, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_maj), 0, 0.5);
+
+  per_hbox_maj = gtk_hbox_new (FALSE, 14);
+  gtk_widget_set_name (per_hbox_maj, "per_hbox_maj");
+  gtk_widget_show (per_hbox_maj);
+  gtk_box_pack_start (GTK_BOX (per_vbox_maj), per_hbox_maj, FALSE, FALSE, 0);
+
+  per_vbox_matbl = gtk_vbox_new (FALSE, 7);
+  gtk_widget_set_name (per_vbox_matbl, "per_vbox_matbl");
+  gtk_widget_show (per_vbox_matbl);
+  gtk_box_pack_start (GTK_BOX (per_hbox_maj), per_vbox_matbl, FALSE, FALSE, 0);
+
+  per_sur_matbl = gtk_label_new (_("MATRICULE"));
+  gtk_widget_set_name (per_sur_matbl, "per_sur_matbl");
+  gtk_widget_show (per_sur_matbl);
+  gtk_box_pack_start (GTK_BOX (per_vbox_matbl), per_sur_matbl, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_matbl), 0, 0.5);
+
+  per_champ_matbl = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_champ_matbl, "per_champ_matbl");
+  gtk_widget_show (per_champ_matbl);
+  gtk_box_pack_start (GTK_BOX (per_vbox_matbl), per_champ_matbl, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_champ_matbl, 180, -1);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_champ_matbl), 3, 3, 9, 9);
+
+  per_entry_mat_lic = gtk_entry_new ();
+  gtk_widget_set_name (per_entry_mat_lic, "per_entry_mat_lic");
+  gtk_widget_show (per_entry_mat_lic);
+  gtk_container_add (GTK_CONTAINER (per_champ_matbl), per_entry_mat_lic);
+  gtk_entry_set_max_length (GTK_ENTRY (per_entry_mat_lic), 6);
+  gtk_entry_set_has_frame (GTK_ENTRY (per_entry_mat_lic), FALSE);
+  gtk_entry_set_invisible_char (GTK_ENTRY (per_entry_mat_lic), 8226);
+
+  per_vbox_licence = gtk_vbox_new (FALSE, 7);
+  gtk_widget_set_name (per_vbox_licence, "per_vbox_licence");
+  gtk_widget_show (per_vbox_licence);
+  gtk_box_pack_start (GTK_BOX (per_hbox_maj), per_vbox_licence, FALSE, FALSE, 0);
+
+  per_sur_licence = gtk_label_new (_("N\302\260 DE LICENCE"));
+  gtk_widget_set_name (per_sur_licence, "per_sur_licence");
+  gtk_widget_show (per_sur_licence);
+  gtk_box_pack_start (GTK_BOX (per_vbox_licence), per_sur_licence, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_licence), 0, 0.5);
+
+  per_champ_licence = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_champ_licence, "per_champ_licence");
+  gtk_widget_show (per_champ_licence);
+  gtk_box_pack_start (GTK_BOX (per_vbox_licence), per_champ_licence, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_champ_licence, 240, -1);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_champ_licence), 3, 3, 9, 9);
+
+  per_entry_licence = gtk_entry_new ();
+  gtk_widget_set_name (per_entry_licence, "per_entry_licence");
+  gtk_widget_show (per_entry_licence);
+  gtk_container_add (GTK_CONTAINER (per_champ_licence), per_entry_licence);
+  gtk_entry_set_max_length (GTK_ENTRY (per_entry_licence), 20);
+  gtk_entry_set_has_frame (GTK_ENTRY (per_entry_licence), FALSE);
+  gtk_entry_set_invisible_char (GTK_ENTRY (per_entry_licence), 8226);
+
+  per_vbox_explic = gtk_vbox_new (FALSE, 7);
+  gtk_widget_set_name (per_vbox_explic, "per_vbox_explic");
+  gtk_widget_show (per_vbox_explic);
+  gtk_box_pack_start (GTK_BOX (per_hbox_maj), per_vbox_explic, FALSE, FALSE, 0);
+
+  per_sur_explic = gtk_label_new (_("LICENCE VALABLE JUSQU'AU"));
+  gtk_widget_set_name (per_sur_explic, "per_sur_explic");
+  gtk_widget_show (per_sur_explic);
+  gtk_box_pack_start (GTK_BOX (per_vbox_explic), per_sur_explic, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_explic), 0, 0.5);
+
+  per_hbox_dexplic = gtk_hbox_new (FALSE, 6);
+  gtk_widget_set_name (per_hbox_dexplic, "per_hbox_dexplic");
+  gtk_widget_show (per_hbox_dexplic);
+  gtk_box_pack_start (GTK_BOX (per_vbox_explic), per_hbox_dexplic, FALSE, FALSE, 0);
+
+  per_champ_jour_lic = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_champ_jour_lic, "per_champ_jour_lic");
+  gtk_widget_show (per_champ_jour_lic);
+  gtk_box_pack_start (GTK_BOX (per_hbox_dexplic), per_champ_jour_lic, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_champ_jour_lic, 66, -1);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_champ_jour_lic), 3, 3, 9, 9);
+
+  per_spin_jour_lic_adj = gtk_adjustment_new (1, 1, 31, 1, 10, 0);
+  per_spin_jour_lic = gtk_spin_button_new (GTK_ADJUSTMENT (per_spin_jour_lic_adj), 1, 0);
+  gtk_widget_set_name (per_spin_jour_lic, "per_spin_jour_lic");
+  gtk_widget_show (per_spin_jour_lic);
+  gtk_container_add (GTK_CONTAINER (per_champ_jour_lic), per_spin_jour_lic);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (per_spin_jour_lic), TRUE);
+
+  per_champ_mois_lic = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_champ_mois_lic, "per_champ_mois_lic");
+  gtk_widget_show (per_champ_mois_lic);
+  gtk_box_pack_start (GTK_BOX (per_hbox_dexplic), per_champ_mois_lic, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_champ_mois_lic, 66, -1);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_champ_mois_lic), 3, 3, 9, 9);
+
+  per_spin_mois_lic_adj = gtk_adjustment_new (1, 1, 12, 1, 3, 0);
+  per_spin_mois_lic = gtk_spin_button_new (GTK_ADJUSTMENT (per_spin_mois_lic_adj), 1, 0);
+  gtk_widget_set_name (per_spin_mois_lic, "per_spin_mois_lic");
+  gtk_widget_show (per_spin_mois_lic);
+  gtk_container_add (GTK_CONTAINER (per_champ_mois_lic), per_spin_mois_lic);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (per_spin_mois_lic), TRUE);
+
+  per_champ_annee_lic = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_champ_annee_lic, "per_champ_annee_lic");
+  gtk_widget_show (per_champ_annee_lic);
+  gtk_box_pack_start (GTK_BOX (per_hbox_dexplic), per_champ_annee_lic, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_champ_annee_lic, 86, -1);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_champ_annee_lic), 3, 3, 9, 9);
+
+  per_spin_annee_lic_adj = gtk_adjustment_new (2028, 2015, 2045, 1, 5, 0);
+  per_spin_annee_lic = gtk_spin_button_new (GTK_ADJUSTMENT (per_spin_annee_lic_adj), 1, 0);
+  gtk_widget_set_name (per_spin_annee_lic, "per_spin_annee_lic");
+  gtk_widget_show (per_spin_annee_lic);
+  gtk_container_add (GTK_CONTAINER (per_champ_annee_lic), per_spin_annee_lic);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (per_spin_annee_lic), TRUE);
+
+  per_hbox_qualif = gtk_hbox_new (FALSE, 14);
+  gtk_widget_set_name (per_hbox_qualif, "per_hbox_qualif");
+  gtk_widget_show (per_hbox_qualif);
+  gtk_box_pack_start (GTK_BOX (per_vbox_maj), per_hbox_qualif, FALSE, FALSE, 0);
+
+  per_vbox_qualif = gtk_vbox_new (FALSE, 7);
+  gtk_widget_set_name (per_vbox_qualif, "per_vbox_qualif");
+  gtk_widget_show (per_vbox_qualif);
+  gtk_box_pack_start (GTK_BOX (per_hbox_qualif), per_vbox_qualif, FALSE, FALSE, 0);
+
+  per_sur_qualif = gtk_label_new (_("QUALIFICATION"));
+  gtk_widget_set_name (per_sur_qualif, "per_sur_qualif");
+  gtk_widget_show (per_sur_qualif);
+  gtk_box_pack_start (GTK_BOX (per_vbox_qualif), per_sur_qualif, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_qualif), 0, 0.5);
+
+  per_champ_qualif = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_champ_qualif, "per_champ_qualif");
+  gtk_widget_show (per_champ_qualif);
+  gtk_box_pack_start (GTK_BOX (per_vbox_qualif), per_champ_qualif, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_champ_qualif, 242, -1);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_champ_qualif), 3, 3, 9, 9);
+
+  per_combo_qualif = gtk_combo_box_new_text ();
+  gtk_widget_set_name (per_combo_qualif, "per_combo_qualif");
+  gtk_widget_show (per_combo_qualif);
+  gtk_container_add (GTK_CONTAINER (per_champ_qualif), per_combo_qualif);
+  gtk_combo_box_append_text (GTK_COMBO_BOX (per_combo_qualif), _("A320"));
+  gtk_combo_box_append_text (GTK_COMBO_BOX (per_combo_qualif), _("A330"));
+  gtk_combo_box_append_text (GTK_COMBO_BOX (per_combo_qualif), _("B737"));
+  gtk_combo_box_append_text (GTK_COMBO_BOX (per_combo_qualif), _("ATR 72"));
+  gtk_combo_box_append_text (GTK_COMBO_BOX (per_combo_qualif), _("S\303\251curit\303\251 cabine"));
+
+  per_vbox_expqual = gtk_vbox_new (FALSE, 7);
+  gtk_widget_set_name (per_vbox_expqual, "per_vbox_expqual");
+  gtk_widget_show (per_vbox_expqual);
+  gtk_box_pack_start (GTK_BOX (per_hbox_qualif), per_vbox_expqual, FALSE, FALSE, 0);
+
+  per_sur_expqual = gtk_label_new (_("QUALIFICATION VALABLE JUSQU'AU"));
+  gtk_widget_set_name (per_sur_expqual, "per_sur_expqual");
+  gtk_widget_show (per_sur_expqual);
+  gtk_box_pack_start (GTK_BOX (per_vbox_expqual), per_sur_expqual, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_expqual), 0, 0.5);
+
+  per_hbox_dexpqual = gtk_hbox_new (FALSE, 6);
+  gtk_widget_set_name (per_hbox_dexpqual, "per_hbox_dexpqual");
+  gtk_widget_show (per_hbox_dexpqual);
+  gtk_box_pack_start (GTK_BOX (per_vbox_expqual), per_hbox_dexpqual, FALSE, FALSE, 0);
+
+  per_champ_jour_qual = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_champ_jour_qual, "per_champ_jour_qual");
+  gtk_widget_show (per_champ_jour_qual);
+  gtk_box_pack_start (GTK_BOX (per_hbox_dexpqual), per_champ_jour_qual, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_champ_jour_qual, 66, -1);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_champ_jour_qual), 3, 3, 9, 9);
+
+  per_spin_jour_qual_adj = gtk_adjustment_new (1, 1, 31, 1, 10, 0);
+  per_spin_jour_qual = gtk_spin_button_new (GTK_ADJUSTMENT (per_spin_jour_qual_adj), 1, 0);
+  gtk_widget_set_name (per_spin_jour_qual, "per_spin_jour_qual");
+  gtk_widget_show (per_spin_jour_qual);
+  gtk_container_add (GTK_CONTAINER (per_champ_jour_qual), per_spin_jour_qual);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (per_spin_jour_qual), TRUE);
+
+  per_champ_mois_qual = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_champ_mois_qual, "per_champ_mois_qual");
+  gtk_widget_show (per_champ_mois_qual);
+  gtk_box_pack_start (GTK_BOX (per_hbox_dexpqual), per_champ_mois_qual, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_champ_mois_qual, 66, -1);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_champ_mois_qual), 3, 3, 9, 9);
+
+  per_spin_mois_qual_adj = gtk_adjustment_new (1, 1, 12, 1, 3, 0);
+  per_spin_mois_qual = gtk_spin_button_new (GTK_ADJUSTMENT (per_spin_mois_qual_adj), 1, 0);
+  gtk_widget_set_name (per_spin_mois_qual, "per_spin_mois_qual");
+  gtk_widget_show (per_spin_mois_qual);
+  gtk_container_add (GTK_CONTAINER (per_champ_mois_qual), per_spin_mois_qual);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (per_spin_mois_qual), TRUE);
+
+  per_champ_annee_qual = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_champ_annee_qual, "per_champ_annee_qual");
+  gtk_widget_show (per_champ_annee_qual);
+  gtk_box_pack_start (GTK_BOX (per_hbox_dexpqual), per_champ_annee_qual, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_champ_annee_qual, 86, -1);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_champ_annee_qual), 3, 3, 9, 9);
+
+  per_spin_annee_qual_adj = gtk_adjustment_new (2028, 2015, 2045, 1, 5, 0);
+  per_spin_annee_qual = gtk_spin_button_new (GTK_ADJUSTMENT (per_spin_annee_qual_adj), 1, 0);
+  gtk_widget_set_name (per_spin_annee_qual, "per_spin_annee_qual");
+  gtk_widget_show (per_spin_annee_qual);
+  gtk_container_add (GTK_CONTAINER (per_champ_annee_qual), per_spin_annee_qual);
+  gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (per_spin_annee_qual), TRUE);
+
+  per_align_maj_lic = gtk_alignment_new (0, 1, 0, 0);
+  gtk_widget_set_name (per_align_maj_lic, "per_align_maj_lic");
+  gtk_widget_show (per_align_maj_lic);
+  gtk_box_pack_start (GTK_BOX (per_hbox_qualif), per_align_maj_lic, FALSE, FALSE, 0);
+
+  per_btnp_maj_lic = gtk_button_new_with_mnemonic (_("Enregistrer"));
+  gtk_widget_set_name (per_btnp_maj_lic, "per_btnp_maj_lic");
+  gtk_widget_show (per_btnp_maj_lic);
+  gtk_container_add (GTK_CONTAINER (per_align_maj_lic), per_btnp_maj_lic);
+
+  per_tab_licences = gtk_label_new (_("Licences"));
+  gtk_widget_set_name (per_tab_licences, "per_tab_licences");
+  gtk_widget_show (per_tab_licences);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (per_notebook_onglets), gtk_notebook_get_nth_page (GTK_NOTEBOOK (per_notebook_onglets), 3), per_tab_licences);
 
   adm_tab_pn = gtk_label_new (_("Personnel navigant"));
   gtk_widget_set_name (adm_tab_pn, "adm_tab_pn");
@@ -3616,6 +5112,42 @@ create_window_admin (void)
                     NULL);
   g_signal_connect ((gpointer) vol_btnf_retour_annul, "clicked",
                     G_CALLBACK (on_vol_btnf_retour_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) per_entry_recherche, "changed",
+                    G_CALLBACK (on_per_entry_recherche_changed),
+                    NULL);
+  g_signal_connect ((gpointer) per_combo_f_base, "changed",
+                    G_CALLBACK (on_per_combo_f_base_changed),
+                    NULL);
+  g_signal_connect ((gpointer) per_btnp_nouveau, "clicked",
+                    G_CALLBACK (on_per_btnp_nouveau_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) per_btn_tri_desc, "clicked",
+                    G_CALLBACK (on_per_btn_tri_desc_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) per_btn_tri_asc, "clicked",
+                    G_CALLBACK (on_per_btn_tri_asc_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) per_table_liste, "row_activated",
+                    G_CALLBACK (on_per_table_liste_row_activated),
+                    NULL);
+  g_signal_connect ((gpointer) per_btnp_enregistrer, "clicked",
+                    G_CALLBACK (on_per_btnp_enregistrer_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) per_btnf_vider, "clicked",
+                    G_CALLBACK (on_per_btnf_vider_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) per_btnd_supprimer, "clicked",
+                    G_CALLBACK (on_per_btnd_supprimer_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) per_btn_alertes, "clicked",
+                    G_CALLBACK (on_per_btn_alertes_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) per_table_licences, "cursor_changed",
+                    G_CALLBACK (on_per_table_licences_cursor_changed),
+                    NULL);
+  g_signal_connect ((gpointer) per_btnp_maj_lic, "clicked",
+                    G_CALLBACK (on_per_btnp_maj_lic_clicked),
                     NULL);
 
   /* Store pointers to all widgets, for use by lookup_widget(). */
@@ -4042,19 +5574,231 @@ create_window_admin (void)
   GLADE_HOOKUP_OBJECT (window_admin, adm_chiptxt_shell_re, "adm_chiptxt_shell_re");
   GLADE_HOOKUP_OBJECT (window_admin, adm_img_res_re, "adm_img_res_re");
   GLADE_HOOKUP_OBJECT (window_admin, adm_tab_re, "adm_tab_re");
-  GLADE_HOOKUP_OBJECT (window_admin, adm_align_res_pn, "adm_align_res_pn");
-  GLADE_HOOKUP_OBJECT (window_admin, adm_carte_res_pn, "adm_carte_res_pn");
-  GLADE_HOOKUP_OBJECT (window_admin, adm_hbox_res_pn, "adm_hbox_res_pn");
-  GLADE_HOOKUP_OBJECT (window_admin, adm_vbox_res_pn, "adm_vbox_res_pn");
-  GLADE_HOOKUP_OBJECT (window_admin, adm_sur_res_pn, "adm_sur_res_pn");
-  GLADE_HOOKUP_OBJECT (window_admin, adm_stitre_res_pn, "adm_stitre_res_pn");
-  GLADE_HOOKUP_OBJECT (window_admin, adm_t2_res_pn, "adm_t2_res_pn");
-  GLADE_HOOKUP_OBJECT (window_admin, adm_hbox_chips_pn, "adm_hbox_chips_pn");
-  GLADE_HOOKUP_OBJECT (window_admin, adm_chipa_dev_pn, "adm_chipa_dev_pn");
-  GLADE_HOOKUP_OBJECT (window_admin, adm_chiptxt_dev_pn, "adm_chiptxt_dev_pn");
-  GLADE_HOOKUP_OBJECT (window_admin, adm_chip_shell_pn, "adm_chip_shell_pn");
-  GLADE_HOOKUP_OBJECT (window_admin, adm_chiptxt_shell_pn, "adm_chiptxt_shell_pn");
-  GLADE_HOOKUP_OBJECT (window_admin, adm_img_res_pn, "adm_img_res_pn");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_module, "per_vbox_module");
+  GLADE_HOOKUP_OBJECT (window_admin, per_align_piste, "per_align_piste");
+  GLADE_HOOKUP_OBJECT (window_admin, per_piste_onglets, "per_piste_onglets");
+  GLADE_HOOKUP_OBJECT (window_admin, per_hbox_onglets, "per_hbox_onglets");
+  GLADE_HOOKUP_OBJECT (window_admin, per_onglet_liste, "per_onglet_liste");
+  GLADE_HOOKUP_OBJECT (window_admin, per_ongtxt_liste, "per_ongtxt_liste");
+  GLADE_HOOKUP_OBJECT (window_admin, per_onglet_fiche, "per_onglet_fiche");
+  GLADE_HOOKUP_OBJECT (window_admin, per_ongtxt_fiche, "per_ongtxt_fiche");
+  GLADE_HOOKUP_OBJECT (window_admin, per_onglet_stats, "per_onglet_stats");
+  GLADE_HOOKUP_OBJECT (window_admin, per_ongtxt_stats, "per_ongtxt_stats");
+  GLADE_HOOKUP_OBJECT (window_admin, per_onglet_licences, "per_onglet_licences");
+  GLADE_HOOKUP_OBJECT (window_admin, per_ongtxt_licences, "per_ongtxt_licences");
+  GLADE_HOOKUP_OBJECT (window_admin, per_notebook_onglets, "per_notebook_onglets");
+  GLADE_HOOKUP_OBJECT (window_admin, per_carte_liste, "per_carte_liste");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_liste, "per_vbox_liste");
+  GLADE_HOOKUP_OBJECT (window_admin, per_hbox_outils, "per_hbox_outils");
+  GLADE_HOOKUP_OBJECT (window_admin, per_champ_recherche, "per_champ_recherche");
+  GLADE_HOOKUP_OBJECT (window_admin, per_entry_recherche, "per_entry_recherche");
+  GLADE_HOOKUP_OBJECT (window_admin, per_champ_f_base, "per_champ_f_base");
+  GLADE_HOOKUP_OBJECT (window_admin, per_combo_f_base, "per_combo_f_base");
+  GLADE_HOOKUP_OBJECT (window_admin, per_align_nouveau, "per_align_nouveau");
+  GLADE_HOOKUP_OBJECT (window_admin, per_btnp_nouveau, "per_btnp_nouveau");
+  GLADE_HOOKUP_OBJECT (window_admin, per_align_desc, "per_align_desc");
+  GLADE_HOOKUP_OBJECT (window_admin, per_btn_tri_desc, "per_btn_tri_desc");
+  GLADE_HOOKUP_OBJECT (window_admin, per_align_asc, "per_align_asc");
+  GLADE_HOOKUP_OBJECT (window_admin, per_btn_tri_asc, "per_btn_tri_asc");
+  GLADE_HOOKUP_OBJECT (window_admin, per_scroll_liste, "per_scroll_liste");
+  GLADE_HOOKUP_OBJECT (window_admin, per_table_liste, "per_table_liste");
+  GLADE_HOOKUP_OBJECT (window_admin, per_hbox_pied, "per_hbox_pied");
+  GLADE_HOOKUP_OBJECT (window_admin, per_t3_aide, "per_t3_aide");
+  GLADE_HOOKUP_OBJECT (window_admin, per_t2_compte, "per_t2_compte");
+  GLADE_HOOKUP_OBJECT (window_admin, per_tab_liste, "per_tab_liste");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_fiche, "per_vbox_fiche");
+  GLADE_HOOKUP_OBJECT (window_admin, per_hbox_entete, "per_hbox_entete");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_titres_fiche, "per_vbox_titres_fiche");
+  GLADE_HOOKUP_OBJECT (window_admin, per_stitre_fiche, "per_stitre_fiche");
+  GLADE_HOOKUP_OBJECT (window_admin, per_t2_fiche, "per_t2_fiche");
+  GLADE_HOOKUP_OBJECT (window_admin, per_align_infos, "per_align_infos");
+  GLADE_HOOKUP_OBJECT (window_admin, per_hbox_infos, "per_hbox_infos");
+  GLADE_HOOKUP_OBJECT (window_admin, per_chipa_poste, "per_chipa_poste");
+  GLADE_HOOKUP_OBJECT (window_admin, per_chiptxt_poste, "per_chiptxt_poste");
+  GLADE_HOOKUP_OBJECT (window_admin, per_chip_heures, "per_chip_heures");
+  GLADE_HOOKUP_OBJECT (window_admin, per_chiptxt_heures, "per_chiptxt_heures");
+  GLADE_HOOKUP_OBJECT (window_admin, per_chipok_statut, "per_chipok_statut");
+  GLADE_HOOKUP_OBJECT (window_admin, per_chiptxt_statut, "per_chiptxt_statut");
+  GLADE_HOOKUP_OBJECT (window_admin, per_hbox_cartes, "per_hbox_cartes");
+  GLADE_HOOKUP_OBJECT (window_admin, per_carte_identite, "per_carte_identite");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_identite, "per_vbox_identite");
+  GLADE_HOOKUP_OBJECT (window_admin, per_sur_identite, "per_sur_identite");
+  GLADE_HOOKUP_OBJECT (window_admin, per_hbox_identifiant, "per_hbox_identifiant");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_matricule, "per_vbox_matricule");
+  GLADE_HOOKUP_OBJECT (window_admin, per_sur_matricule, "per_sur_matricule");
+  GLADE_HOOKUP_OBJECT (window_admin, per_champ_matricule, "per_champ_matricule");
+  GLADE_HOOKUP_OBJECT (window_admin, per_entry_matricule, "per_entry_matricule");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_poste, "per_vbox_poste");
+  GLADE_HOOKUP_OBJECT (window_admin, per_sur_poste, "per_sur_poste");
+  GLADE_HOOKUP_OBJECT (window_admin, per_champ_poste, "per_champ_poste");
+  GLADE_HOOKUP_OBJECT (window_admin, per_combo_poste, "per_combo_poste");
+  GLADE_HOOKUP_OBJECT (window_admin, per_hbox_noms, "per_hbox_noms");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_nom, "per_vbox_nom");
+  GLADE_HOOKUP_OBJECT (window_admin, per_sur_nom, "per_sur_nom");
+  GLADE_HOOKUP_OBJECT (window_admin, per_champ_nom, "per_champ_nom");
+  GLADE_HOOKUP_OBJECT (window_admin, per_entry_nom, "per_entry_nom");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_prenom, "per_vbox_prenom");
+  GLADE_HOOKUP_OBJECT (window_admin, per_sur_prenom, "per_sur_prenom");
+  GLADE_HOOKUP_OBJECT (window_admin, per_champ_prenom, "per_champ_prenom");
+  GLADE_HOOKUP_OBJECT (window_admin, per_entry_prenom, "per_entry_prenom");
+  GLADE_HOOKUP_OBJECT (window_admin, per_hbox_naiss, "per_hbox_naiss");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_naiss, "per_vbox_naiss");
+  GLADE_HOOKUP_OBJECT (window_admin, per_sur_naiss, "per_sur_naiss");
+  GLADE_HOOKUP_OBJECT (window_admin, per_hbox_date, "per_hbox_date");
+  GLADE_HOOKUP_OBJECT (window_admin, per_champ_jour, "per_champ_jour");
+  GLADE_HOOKUP_OBJECT (window_admin, per_spin_jour, "per_spin_jour");
+  GLADE_HOOKUP_OBJECT (window_admin, per_champ_mois, "per_champ_mois");
+  GLADE_HOOKUP_OBJECT (window_admin, per_spin_mois, "per_spin_mois");
+  GLADE_HOOKUP_OBJECT (window_admin, per_champ_annee, "per_champ_annee");
+  GLADE_HOOKUP_OBJECT (window_admin, per_spin_annee, "per_spin_annee");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_sexe, "per_vbox_sexe");
+  GLADE_HOOKUP_OBJECT (window_admin, per_sur_sexe, "per_sur_sexe");
+  GLADE_HOOKUP_OBJECT (window_admin, per_hbox_sexe, "per_hbox_sexe");
+  GLADE_HOOKUP_OBJECT (window_admin, per_coche_homme, "per_coche_homme");
+  GLADE_HOOKUP_OBJECT (window_admin, per_coche_femme, "per_coche_femme");
+  GLADE_HOOKUP_OBJECT (window_admin, per_carte_contact, "per_carte_contact");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_contact, "per_vbox_contact");
+  GLADE_HOOKUP_OBJECT (window_admin, per_sur_contact, "per_sur_contact");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_attache, "per_vbox_attache");
+  GLADE_HOOKUP_OBJECT (window_admin, per_sur_attache, "per_sur_attache");
+  GLADE_HOOKUP_OBJECT (window_admin, per_champ_attache, "per_champ_attache");
+  GLADE_HOOKUP_OBJECT (window_admin, per_combo_base, "per_combo_base");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_tel, "per_vbox_tel");
+  GLADE_HOOKUP_OBJECT (window_admin, per_sur_tel, "per_sur_tel");
+  GLADE_HOOKUP_OBJECT (window_admin, per_champ_tel, "per_champ_tel");
+  GLADE_HOOKUP_OBJECT (window_admin, per_entry_tel, "per_entry_tel");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_email, "per_vbox_email");
+  GLADE_HOOKUP_OBJECT (window_admin, per_sur_email, "per_sur_email");
+  GLADE_HOOKUP_OBJECT (window_admin, per_champ_email, "per_champ_email");
+  GLADE_HOOKUP_OBJECT (window_admin, per_entry_email, "per_entry_email");
+  GLADE_HOOKUP_OBJECT (window_admin, per_coche_dispo, "per_coche_dispo");
+  GLADE_HOOKUP_OBJECT (window_admin, per_hbox_actions, "per_hbox_actions");
+  GLADE_HOOKUP_OBJECT (window_admin, per_btnp_enregistrer, "per_btnp_enregistrer");
+  GLADE_HOOKUP_OBJECT (window_admin, per_btnf_vider, "per_btnf_vider");
+  GLADE_HOOKUP_OBJECT (window_admin, per_btnd_supprimer, "per_btnd_supprimer");
+  GLADE_HOOKUP_OBJECT (window_admin, per_tab_fiche, "per_tab_fiche");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_stats, "per_vbox_stats");
+  GLADE_HOOKUP_OBJECT (window_admin, per_hbox_kpi, "per_hbox_kpi");
+  GLADE_HOOKUP_OBJECT (window_admin, per_carte_kpi_total, "per_carte_kpi_total");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_kpi_total, "per_vbox_kpi_total");
+  GLADE_HOOKUP_OBJECT (window_admin, per_sur_kpi_total, "per_sur_kpi_total");
+  GLADE_HOOKUP_OBJECT (window_admin, per_chiffre_kpi_total, "per_chiffre_kpi_total");
+  GLADE_HOOKUP_OBJECT (window_admin, per_t3_kpi_total, "per_t3_kpi_total");
+  GLADE_HOOKUP_OBJECT (window_admin, per_carte_kpi_dispo, "per_carte_kpi_dispo");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_kpi_dispo, "per_vbox_kpi_dispo");
+  GLADE_HOOKUP_OBJECT (window_admin, per_sur_kpi_dispo, "per_sur_kpi_dispo");
+  GLADE_HOOKUP_OBJECT (window_admin, per_chiffre_kpi_dispo, "per_chiffre_kpi_dispo");
+  GLADE_HOOKUP_OBJECT (window_admin, per_t3_kpi_dispo, "per_t3_kpi_dispo");
+  GLADE_HOOKUP_OBJECT (window_admin, per_carte_kpi_licences, "per_carte_kpi_licences");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_kpi_licences, "per_vbox_kpi_licences");
+  GLADE_HOOKUP_OBJECT (window_admin, per_sur_kpi_licences, "per_sur_kpi_licences");
+  GLADE_HOOKUP_OBJECT (window_admin, per_chiffre_kpi_licences, "per_chiffre_kpi_licences");
+  GLADE_HOOKUP_OBJECT (window_admin, per_t3_kpi_licences, "per_t3_kpi_licences");
+  GLADE_HOOKUP_OBJECT (window_admin, per_carte_kpi_heures, "per_carte_kpi_heures");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_kpi_heures, "per_vbox_kpi_heures");
+  GLADE_HOOKUP_OBJECT (window_admin, per_sur_kpi_heures, "per_sur_kpi_heures");
+  GLADE_HOOKUP_OBJECT (window_admin, per_chiffre_kpi_heures, "per_chiffre_kpi_heures");
+  GLADE_HOOKUP_OBJECT (window_admin, per_t3_kpi_heures, "per_t3_kpi_heures");
+  GLADE_HOOKUP_OBJECT (window_admin, per_hbox_duo, "per_hbox_duo");
+  GLADE_HOOKUP_OBJECT (window_admin, per_carte_fct, "per_carte_fct");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_fct, "per_vbox_fct");
+  GLADE_HOOKUP_OBJECT (window_admin, per_sur_fct, "per_sur_fct");
+  GLADE_HOOKUP_OBJECT (window_admin, per_hbox_fct1, "per_hbox_fct1");
+  GLADE_HOOKUP_OBJECT (window_admin, per_t2_fct1, "per_t2_fct1");
+  GLADE_HOOKUP_OBJECT (window_admin, per_align_fct1, "per_align_fct1");
+  GLADE_HOOKUP_OBJECT (window_admin, per_jauge_fct1, "per_jauge_fct1");
+  GLADE_HOOKUP_OBJECT (window_admin, per_val_fct1, "per_val_fct1");
+  GLADE_HOOKUP_OBJECT (window_admin, per_hbox_fct2, "per_hbox_fct2");
+  GLADE_HOOKUP_OBJECT (window_admin, per_t2_fct2, "per_t2_fct2");
+  GLADE_HOOKUP_OBJECT (window_admin, per_align_fct2, "per_align_fct2");
+  GLADE_HOOKUP_OBJECT (window_admin, per_jauge_fct2, "per_jauge_fct2");
+  GLADE_HOOKUP_OBJECT (window_admin, per_val_fct2, "per_val_fct2");
+  GLADE_HOOKUP_OBJECT (window_admin, per_hbox_fct3, "per_hbox_fct3");
+  GLADE_HOOKUP_OBJECT (window_admin, per_t2_fct3, "per_t2_fct3");
+  GLADE_HOOKUP_OBJECT (window_admin, per_align_fct3, "per_align_fct3");
+  GLADE_HOOKUP_OBJECT (window_admin, per_jauge_fct3, "per_jauge_fct3");
+  GLADE_HOOKUP_OBJECT (window_admin, per_val_fct3, "per_val_fct3");
+  GLADE_HOOKUP_OBJECT (window_admin, per_hbox_fct4, "per_hbox_fct4");
+  GLADE_HOOKUP_OBJECT (window_admin, per_t2_fct4, "per_t2_fct4");
+  GLADE_HOOKUP_OBJECT (window_admin, per_align_fct4, "per_align_fct4");
+  GLADE_HOOKUP_OBJECT (window_admin, per_jauge_fct4, "per_jauge_fct4");
+  GLADE_HOOKUP_OBJECT (window_admin, per_val_fct4, "per_val_fct4");
+  GLADE_HOOKUP_OBJECT (window_admin, per_carte_base, "per_carte_base");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_base, "per_vbox_base");
+  GLADE_HOOKUP_OBJECT (window_admin, per_sur_base, "per_sur_base");
+  GLADE_HOOKUP_OBJECT (window_admin, per_hbox_base1, "per_hbox_base1");
+  GLADE_HOOKUP_OBJECT (window_admin, per_t2_base1, "per_t2_base1");
+  GLADE_HOOKUP_OBJECT (window_admin, per_align_base1, "per_align_base1");
+  GLADE_HOOKUP_OBJECT (window_admin, per_jauge_base1, "per_jauge_base1");
+  GLADE_HOOKUP_OBJECT (window_admin, per_val_base1, "per_val_base1");
+  GLADE_HOOKUP_OBJECT (window_admin, per_hbox_base2, "per_hbox_base2");
+  GLADE_HOOKUP_OBJECT (window_admin, per_t2_base2, "per_t2_base2");
+  GLADE_HOOKUP_OBJECT (window_admin, per_align_base2, "per_align_base2");
+  GLADE_HOOKUP_OBJECT (window_admin, per_jauge_base2, "per_jauge_base2");
+  GLADE_HOOKUP_OBJECT (window_admin, per_val_base2, "per_val_base2");
+  GLADE_HOOKUP_OBJECT (window_admin, per_hbox_base3, "per_hbox_base3");
+  GLADE_HOOKUP_OBJECT (window_admin, per_t2_base3, "per_t2_base3");
+  GLADE_HOOKUP_OBJECT (window_admin, per_align_base3, "per_align_base3");
+  GLADE_HOOKUP_OBJECT (window_admin, per_jauge_base3, "per_jauge_base3");
+  GLADE_HOOKUP_OBJECT (window_admin, per_val_base3, "per_val_base3");
+  GLADE_HOOKUP_OBJECT (window_admin, per_hbox_base4, "per_hbox_base4");
+  GLADE_HOOKUP_OBJECT (window_admin, per_t2_base4, "per_t2_base4");
+  GLADE_HOOKUP_OBJECT (window_admin, per_align_base4, "per_align_base4");
+  GLADE_HOOKUP_OBJECT (window_admin, per_jauge_base4, "per_jauge_base4");
+  GLADE_HOOKUP_OBJECT (window_admin, per_val_base4, "per_val_base4");
+  GLADE_HOOKUP_OBJECT (window_admin, per_carte_heures, "per_carte_heures");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_heures, "per_vbox_heures");
+  GLADE_HOOKUP_OBJECT (window_admin, per_sur_heures, "per_sur_heures");
+  GLADE_HOOKUP_OBJECT (window_admin, per_scroll_heures, "per_scroll_heures");
+  GLADE_HOOKUP_OBJECT (window_admin, per_table_heures, "per_table_heures");
+  GLADE_HOOKUP_OBJECT (window_admin, per_tab_stats, "per_tab_stats");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_tab_lic, "per_vbox_tab_lic");
+  GLADE_HOOKUP_OBJECT (window_admin, per_carte_licences, "per_carte_licences");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_licences, "per_vbox_licences");
+  GLADE_HOOKUP_OBJECT (window_admin, per_hbox_ent_lic, "per_hbox_ent_lic");
+  GLADE_HOOKUP_OBJECT (window_admin, per_sur_licences, "per_sur_licences");
+  GLADE_HOOKUP_OBJECT (window_admin, per_align_alertes, "per_align_alertes");
+  GLADE_HOOKUP_OBJECT (window_admin, per_btn_alertes, "per_btn_alertes");
+  GLADE_HOOKUP_OBJECT (window_admin, per_scroll_licences, "per_scroll_licences");
+  GLADE_HOOKUP_OBJECT (window_admin, per_table_licences, "per_table_licences");
+  GLADE_HOOKUP_OBJECT (window_admin, per_carte_maj, "per_carte_maj");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_maj, "per_vbox_maj");
+  GLADE_HOOKUP_OBJECT (window_admin, per_sur_maj, "per_sur_maj");
+  GLADE_HOOKUP_OBJECT (window_admin, per_hbox_maj, "per_hbox_maj");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_matbl, "per_vbox_matbl");
+  GLADE_HOOKUP_OBJECT (window_admin, per_sur_matbl, "per_sur_matbl");
+  GLADE_HOOKUP_OBJECT (window_admin, per_champ_matbl, "per_champ_matbl");
+  GLADE_HOOKUP_OBJECT (window_admin, per_entry_mat_lic, "per_entry_mat_lic");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_licence, "per_vbox_licence");
+  GLADE_HOOKUP_OBJECT (window_admin, per_sur_licence, "per_sur_licence");
+  GLADE_HOOKUP_OBJECT (window_admin, per_champ_licence, "per_champ_licence");
+  GLADE_HOOKUP_OBJECT (window_admin, per_entry_licence, "per_entry_licence");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_explic, "per_vbox_explic");
+  GLADE_HOOKUP_OBJECT (window_admin, per_sur_explic, "per_sur_explic");
+  GLADE_HOOKUP_OBJECT (window_admin, per_hbox_dexplic, "per_hbox_dexplic");
+  GLADE_HOOKUP_OBJECT (window_admin, per_champ_jour_lic, "per_champ_jour_lic");
+  GLADE_HOOKUP_OBJECT (window_admin, per_spin_jour_lic, "per_spin_jour_lic");
+  GLADE_HOOKUP_OBJECT (window_admin, per_champ_mois_lic, "per_champ_mois_lic");
+  GLADE_HOOKUP_OBJECT (window_admin, per_spin_mois_lic, "per_spin_mois_lic");
+  GLADE_HOOKUP_OBJECT (window_admin, per_champ_annee_lic, "per_champ_annee_lic");
+  GLADE_HOOKUP_OBJECT (window_admin, per_spin_annee_lic, "per_spin_annee_lic");
+  GLADE_HOOKUP_OBJECT (window_admin, per_hbox_qualif, "per_hbox_qualif");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_qualif, "per_vbox_qualif");
+  GLADE_HOOKUP_OBJECT (window_admin, per_sur_qualif, "per_sur_qualif");
+  GLADE_HOOKUP_OBJECT (window_admin, per_champ_qualif, "per_champ_qualif");
+  GLADE_HOOKUP_OBJECT (window_admin, per_combo_qualif, "per_combo_qualif");
+  GLADE_HOOKUP_OBJECT (window_admin, per_vbox_expqual, "per_vbox_expqual");
+  GLADE_HOOKUP_OBJECT (window_admin, per_sur_expqual, "per_sur_expqual");
+  GLADE_HOOKUP_OBJECT (window_admin, per_hbox_dexpqual, "per_hbox_dexpqual");
+  GLADE_HOOKUP_OBJECT (window_admin, per_champ_jour_qual, "per_champ_jour_qual");
+  GLADE_HOOKUP_OBJECT (window_admin, per_spin_jour_qual, "per_spin_jour_qual");
+  GLADE_HOOKUP_OBJECT (window_admin, per_champ_mois_qual, "per_champ_mois_qual");
+  GLADE_HOOKUP_OBJECT (window_admin, per_spin_mois_qual, "per_spin_mois_qual");
+  GLADE_HOOKUP_OBJECT (window_admin, per_champ_annee_qual, "per_champ_annee_qual");
+  GLADE_HOOKUP_OBJECT (window_admin, per_spin_annee_qual, "per_spin_annee_qual");
+  GLADE_HOOKUP_OBJECT (window_admin, per_align_maj_lic, "per_align_maj_lic");
+  GLADE_HOOKUP_OBJECT (window_admin, per_btnp_maj_lic, "per_btnp_maj_lic");
+  GLADE_HOOKUP_OBJECT (window_admin, per_tab_licences, "per_tab_licences");
   GLADE_HOOKUP_OBJECT (window_admin, adm_tab_pn, "adm_tab_pn");
   GLADE_HOOKUP_OBJECT (window_admin, adm_align_res_av, "adm_align_res_av");
   GLADE_HOOKUP_OBJECT (window_admin, adm_carte_res_av, "adm_carte_res_av");
@@ -5873,5 +7617,1288 @@ create_window_compte_bloque (void)
   GLADE_HOOKUP_OBJECT (window_compte_bloque, blq_btnp_retour, "blq_btnp_retour");
 
   return window_compte_bloque;
+}
+
+GtkWidget*
+create_window_personnel (void)
+{
+  GtkWidget *window_personnel;
+  GdkPixbuf *window_personnel_icon_pixbuf;
+  GtkWidget *epn_vbox_racine;
+  GtkWidget *epn_topbar_barre;
+  GtkWidget *epn_hbox_barre;
+  GtkWidget *epn_icone_burger;
+  GtkWidget *epn_icotxt_burger;
+  GtkWidget *epn_img_logo;
+  GtkWidget *epn_marque_nom;
+  GtkWidget *epn_align_role;
+  GtkWidget *epn_chipa_role;
+  GtkWidget *epn_chiptxt_role;
+  GtkWidget *epn_vide_barre;
+  GtkWidget *epn_align_bascule;
+  GtkWidget *epn_bascule_theme;
+  GtkWidget *epn_val_bascule;
+  GtkWidget *epn_align_avatar;
+  GtkWidget *epn_avatar_initiales;
+  GtkWidget *epn_align_qui;
+  GtkWidget *epn_vbox_qui;
+  GtkWidget *epn_val_nom;
+  GtkWidget *epn_t3_role;
+  GtkWidget *epn_align_deco;
+  GtkWidget *epn_btnf_deconnexion;
+  GtkWidget *epn_ligne_haut;
+  GtkWidget *epn_vide_haut;
+  GtkWidget *epn_hbox_corps;
+  GtkWidget *epn_sidebar_menu;
+  GtkWidget *epn_vbox_nav;
+  GtkWidget *epn_sur_navigation;
+  GtkWidget *epn_nav_pl;
+  GtkWidget *epn_hbox_nav_pl;
+  GtkWidget *epn_badge_pl;
+  GtkWidget *epn_navtxt_pl;
+  GtkWidget *epn_nav_vo;
+  GtkWidget *epn_hbox_nav_vo;
+  GtkWidget *epn_badge_vo;
+  GtkWidget *epn_navtxt_vo;
+  GtkWidget *epn_nav_pr;
+  GtkWidget *epn_hbox_nav_pr;
+  GtkWidget *epn_badge_pr;
+  GtkWidget *epn_navtxt_pr;
+  GtkWidget *epn_nav_av;
+  GtkWidget *epn_hbox_nav_av;
+  GtkWidget *epn_badge_av;
+  GtkWidget *epn_navtxt_av;
+  GtkWidget *epn_ligne_menu;
+  GtkWidget *epn_vide_menu;
+  GtkWidget *epn_vbox_contenu;
+  GtkWidget *epn_hbox_entete;
+  GtkWidget *epn_vbox_titres;
+  GtkWidget *epn_titre_page;
+  GtkWidget *epn_t2_soustitre;
+  GtkWidget *epn_align_toast;
+  GtkWidget *epn_toast_message;
+  GtkWidget *epn_toasttxt_message;
+  GtkWidget *epn_notebook_pages;
+  GtkWidget *per_vbox_planning_page;
+  GtkWidget *per_hboxp_kpp;
+  GtkWidget *per_carte_kpp_total;
+  GtkWidget *per_vbox_kpp_total;
+  GtkWidget *per_sur_kpp_total;
+  GtkWidget *per_chiffre_kpp_total;
+  GtkWidget *per_t3_kpp_total;
+  GtkWidget *per_carte_kpp_dispo;
+  GtkWidget *per_vbox_kpp_dispo;
+  GtkWidget *per_sur_kpp_dispo;
+  GtkWidget *per_chiffre_kpp_dispo;
+  GtkWidget *per_t3_kpp_dispo;
+  GtkWidget *per_carte_kpp_licences;
+  GtkWidget *per_vbox_kpp_licences;
+  GtkWidget *per_sur_kpp_licences;
+  GtkWidget *per_chiffre_kpp_licences;
+  GtkWidget *per_t3_kpp_licences;
+  GtkWidget *per_carte_kpp_heures;
+  GtkWidget *per_vbox_kpp_heures;
+  GtkWidget *per_sur_kpp_heures;
+  GtkWidget *per_chiffre_kpp_heures;
+  GtkWidget *per_t3_kpp_heures;
+  GtkWidget *per_carte_planning;
+  GtkWidget *per_vbox_planning;
+  GtkWidget *per_hbox_ent_plan;
+  GtkWidget *per_sur_planning;
+  GtkWidget *per_align_retirer;
+  GtkWidget *per_btnd_retirer;
+  GtkWidget *per_scroll_planning;
+  GtkWidget *per_table_planning;
+  GtkWidget *epn_tab_pl;
+  GtkWidget *per_carte_vols;
+  GtkWidget *per_vbox_vols;
+  GtkWidget *per_hbox_outils_v;
+  GtkWidget *per_champ_ville;
+  GtkWidget *per_entry_ville;
+  GtkWidget *per_champ_f_dest;
+  GtkWidget *per_combo_f_dest;
+  GtkWidget *per_align_affecter;
+  GtkWidget *per_btnp_affecter;
+  GtkWidget *per_scroll_vols;
+  GtkWidget *per_table_vols;
+  GtkWidget *per_hbox_pied_v;
+  GtkWidget *per_t3_regles;
+  GtkWidget *per_t2_compte_v;
+  GtkWidget *epn_tab_vo;
+  GtkWidget *per_align_profil;
+  GtkWidget *per_hbox_profil;
+  GtkWidget *per_carte_ident_pr;
+  GtkWidget *per_vbox_ident_pr;
+  GtkWidget *per_sur_ident_pr;
+  GtkWidget *per_grille_pr;
+  GtkWidget *per_vbox_i_mat;
+  GtkWidget *per_sur_i_mat;
+  GtkWidget *per_val_i_mat;
+  GtkWidget *per_vbox_i_poste;
+  GtkWidget *per_sur_i_poste;
+  GtkWidget *per_val_i_poste;
+  GtkWidget *per_vbox_i_nom;
+  GtkWidget *per_sur_i_nom;
+  GtkWidget *per_val_i_nom;
+  GtkWidget *per_vbox_i_prenom;
+  GtkWidget *per_sur_i_prenom;
+  GtkWidget *per_val_i_prenom;
+  GtkWidget *per_vbox_i_naiss;
+  GtkWidget *per_sur_i_naiss;
+  GtkWidget *per_val_i_naiss;
+  GtkWidget *per_vbox_i_base;
+  GtkWidget *per_sur_i_base;
+  GtkWidget *per_val_i_base;
+  GtkWidget *per_t3_ident_pr;
+  GtkWidget *per_carte_coord_pr;
+  GtkWidget *per_vbox_coord_pr;
+  GtkWidget *per_sur_coord_pr;
+  GtkWidget *per_vbox_tel_pr;
+  GtkWidget *per_sur_tel_pr;
+  GtkWidget *per_champ_tel_pr;
+  GtkWidget *per_entry_tel_pr;
+  GtkWidget *per_vbox_email_pr;
+  GtkWidget *per_sur_email_pr;
+  GtkWidget *per_champ_email_pr;
+  GtkWidget *per_entry_email_pr;
+  GtkWidget *per_coche_dispo_pr;
+  GtkWidget *per_align_save_pr;
+  GtkWidget *per_btnp_enregistrer_pr;
+  GtkWidget *epn_tab_pr;
+  GtkWidget *epn_align_res_av;
+  GtkWidget *epn_carte_res_av;
+  GtkWidget *epn_hbox_res_av;
+  GtkWidget *epn_vbox_res_av;
+  GtkWidget *epn_sur_res_av;
+  GtkWidget *epn_stitre_res_av;
+  GtkWidget *epn_t2_res_av;
+  GtkWidget *epn_hbox_chips_av;
+  GtkWidget *epn_chipa_dev_av;
+  GtkWidget *epn_chiptxt_dev_av;
+  GtkWidget *epn_chip_shell_av;
+  GtkWidget *epn_chiptxt_shell_av;
+  GtkWidget *epn_img_res_av;
+  GtkWidget *epn_tab_av;
+
+  window_personnel = gtk_window_new (GTK_WINDOW_TOPLEVEL);
+  gtk_widget_set_name (window_personnel, "window_personnel");
+  gtk_window_set_title (GTK_WINDOW (window_personnel), _("Carthage Airways - Espace personnel navigant"));
+  gtk_window_set_position (GTK_WINDOW (window_personnel), GTK_WIN_POS_CENTER);
+  gtk_window_set_default_size (GTK_WINDOW (window_personnel), 1180, 720);
+  window_personnel_icon_pixbuf = create_pixbuf ("logo_ca.png");
+  if (window_personnel_icon_pixbuf)
+    {
+      gtk_window_set_icon (GTK_WINDOW (window_personnel), window_personnel_icon_pixbuf);
+      gdk_pixbuf_unref (window_personnel_icon_pixbuf);
+    }
+
+  epn_vbox_racine = gtk_vbox_new (FALSE, 0);
+  gtk_widget_set_name (epn_vbox_racine, "epn_vbox_racine");
+  gtk_widget_show (epn_vbox_racine);
+  gtk_container_add (GTK_CONTAINER (window_personnel), epn_vbox_racine);
+
+  epn_topbar_barre = gtk_event_box_new ();
+  gtk_widget_set_name (epn_topbar_barre, "epn_topbar_barre");
+  gtk_widget_show (epn_topbar_barre);
+  gtk_box_pack_start (GTK_BOX (epn_vbox_racine), epn_topbar_barre, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (epn_topbar_barre, -1, 66);
+
+  epn_hbox_barre = gtk_hbox_new (FALSE, 0);
+  gtk_widget_set_name (epn_hbox_barre, "epn_hbox_barre");
+  gtk_widget_show (epn_hbox_barre);
+  gtk_container_add (GTK_CONTAINER (epn_topbar_barre), epn_hbox_barre);
+
+  epn_icone_burger = gtk_event_box_new ();
+  gtk_widget_set_name (epn_icone_burger, "epn_icone_burger");
+  gtk_widget_show (epn_icone_burger);
+  gtk_box_pack_start (GTK_BOX (epn_hbox_barre), epn_icone_burger, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (epn_icone_burger, 76, -1);
+  gtk_event_box_set_visible_window (GTK_EVENT_BOX (epn_icone_burger), FALSE);
+
+  epn_icotxt_burger = gtk_label_new (_("\342\230\260"));
+  gtk_widget_set_name (epn_icotxt_burger, "epn_icotxt_burger");
+  gtk_widget_show (epn_icotxt_burger);
+  gtk_container_add (GTK_CONTAINER (epn_icone_burger), epn_icotxt_burger);
+
+  epn_img_logo = create_pixmap (window_personnel, "logo_ca_32.png");
+  gtk_widget_set_name (epn_img_logo, "epn_img_logo");
+  gtk_widget_show (epn_img_logo);
+  gtk_box_pack_start (GTK_BOX (epn_hbox_barre), epn_img_logo, FALSE, FALSE, 0);
+
+  epn_marque_nom = gtk_label_new (_("CARTHAGE AIRWAYS"));
+  gtk_widget_set_name (epn_marque_nom, "epn_marque_nom");
+  gtk_widget_show (epn_marque_nom);
+  gtk_box_pack_start (GTK_BOX (epn_hbox_barre), epn_marque_nom, FALSE, FALSE, 10);
+  gtk_misc_set_alignment (GTK_MISC (epn_marque_nom), 0, 0.5);
+
+  epn_align_role = gtk_alignment_new (0, 0.5, 0, 0);
+  gtk_widget_set_name (epn_align_role, "epn_align_role");
+  gtk_widget_show (epn_align_role);
+  gtk_box_pack_start (GTK_BOX (epn_hbox_barre), epn_align_role, FALSE, FALSE, 4);
+
+  epn_chipa_role = gtk_event_box_new ();
+  gtk_widget_set_name (epn_chipa_role, "epn_chipa_role");
+  gtk_widget_show (epn_chipa_role);
+  gtk_container_add (GTK_CONTAINER (epn_align_role), epn_chipa_role);
+  gtk_event_box_set_visible_window (GTK_EVENT_BOX (epn_chipa_role), FALSE);
+
+  epn_chiptxt_role = gtk_label_new (_("PERSONNEL"));
+  gtk_widget_set_name (epn_chiptxt_role, "epn_chiptxt_role");
+  gtk_widget_show (epn_chiptxt_role);
+  gtk_container_add (GTK_CONTAINER (epn_chipa_role), epn_chiptxt_role);
+  gtk_misc_set_padding (GTK_MISC (epn_chiptxt_role), 11, 5);
+
+  epn_vide_barre = gtk_label_new ("");
+  gtk_widget_set_name (epn_vide_barre, "epn_vide_barre");
+  gtk_widget_show (epn_vide_barre);
+  gtk_box_pack_start (GTK_BOX (epn_hbox_barre), epn_vide_barre, TRUE, TRUE, 0);
+  gtk_misc_set_alignment (GTK_MISC (epn_vide_barre), 0, 0.5);
+
+  epn_align_bascule = gtk_alignment_new (0.5, 0.5, 0, 0);
+  gtk_widget_set_name (epn_align_bascule, "epn_align_bascule");
+  gtk_widget_show (epn_align_bascule);
+  gtk_box_pack_start (GTK_BOX (epn_hbox_barre), epn_align_bascule, FALSE, FALSE, 10);
+
+  epn_bascule_theme = gtk_event_box_new ();
+  gtk_widget_set_name (epn_bascule_theme, "epn_bascule_theme");
+  gtk_widget_show (epn_bascule_theme);
+  gtk_container_add (GTK_CONTAINER (epn_align_bascule), epn_bascule_theme);
+  gtk_event_box_set_visible_window (GTK_EVENT_BOX (epn_bascule_theme), FALSE);
+
+  epn_val_bascule = gtk_label_new (_("\342\230\200  Jour"));
+  gtk_widget_set_name (epn_val_bascule, "epn_val_bascule");
+  gtk_widget_show (epn_val_bascule);
+  gtk_container_add (GTK_CONTAINER (epn_bascule_theme), epn_val_bascule);
+  gtk_misc_set_padding (GTK_MISC (epn_val_bascule), 14, 6);
+
+  epn_align_avatar = gtk_alignment_new (0.5, 0.5, 0, 0);
+  gtk_widget_set_name (epn_align_avatar, "epn_align_avatar");
+  gtk_widget_show (epn_align_avatar);
+  gtk_box_pack_start (GTK_BOX (epn_hbox_barre), epn_align_avatar, FALSE, FALSE, 4);
+
+  epn_avatar_initiales = gtk_drawing_area_new ();
+  gtk_widget_set_name (epn_avatar_initiales, "epn_avatar_initiales");
+  gtk_widget_show (epn_avatar_initiales);
+  gtk_container_add (GTK_CONTAINER (epn_align_avatar), epn_avatar_initiales);
+  gtk_widget_set_size_request (epn_avatar_initiales, 38, 38);
+
+  epn_align_qui = gtk_alignment_new (0, 0.5, 0, 0);
+  gtk_widget_set_name (epn_align_qui, "epn_align_qui");
+  gtk_widget_show (epn_align_qui);
+  gtk_box_pack_start (GTK_BOX (epn_hbox_barre), epn_align_qui, FALSE, FALSE, 6);
+
+  epn_vbox_qui = gtk_vbox_new (FALSE, 1);
+  gtk_widget_set_name (epn_vbox_qui, "epn_vbox_qui");
+  gtk_widget_show (epn_vbox_qui);
+  gtk_container_add (GTK_CONTAINER (epn_align_qui), epn_vbox_qui);
+
+  epn_val_nom = gtk_label_new (_("Membre"));
+  gtk_widget_set_name (epn_val_nom, "epn_val_nom");
+  gtk_widget_show (epn_val_nom);
+  gtk_box_pack_start (GTK_BOX (epn_vbox_qui), epn_val_nom, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (epn_val_nom), 0, 0.5);
+
+  epn_t3_role = gtk_label_new (_("Personnel navigant"));
+  gtk_widget_set_name (epn_t3_role, "epn_t3_role");
+  gtk_widget_show (epn_t3_role);
+  gtk_box_pack_start (GTK_BOX (epn_vbox_qui), epn_t3_role, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (epn_t3_role), 0, 0.5);
+
+  epn_align_deco = gtk_alignment_new (0.5, 0.5, 0, 0);
+  gtk_widget_set_name (epn_align_deco, "epn_align_deco");
+  gtk_widget_show (epn_align_deco);
+  gtk_box_pack_start (GTK_BOX (epn_hbox_barre), epn_align_deco, FALSE, FALSE, 14);
+
+  epn_btnf_deconnexion = gtk_button_new_with_mnemonic (_("Se d\303\251connecter"));
+  gtk_widget_set_name (epn_btnf_deconnexion, "epn_btnf_deconnexion");
+  gtk_widget_show (epn_btnf_deconnexion);
+  gtk_container_add (GTK_CONTAINER (epn_align_deco), epn_btnf_deconnexion);
+
+  epn_ligne_haut = gtk_event_box_new ();
+  gtk_widget_set_name (epn_ligne_haut, "epn_ligne_haut");
+  gtk_widget_show (epn_ligne_haut);
+  gtk_box_pack_start (GTK_BOX (epn_vbox_racine), epn_ligne_haut, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (epn_ligne_haut, -1, 1);
+
+  epn_vide_haut = gtk_label_new ("");
+  gtk_widget_set_name (epn_vide_haut, "epn_vide_haut");
+  gtk_widget_show (epn_vide_haut);
+  gtk_container_add (GTK_CONTAINER (epn_ligne_haut), epn_vide_haut);
+  gtk_misc_set_alignment (GTK_MISC (epn_vide_haut), 0, 0.5);
+
+  epn_hbox_corps = gtk_hbox_new (FALSE, 0);
+  gtk_widget_set_name (epn_hbox_corps, "epn_hbox_corps");
+  gtk_widget_show (epn_hbox_corps);
+  gtk_box_pack_start (GTK_BOX (epn_vbox_racine), epn_hbox_corps, TRUE, TRUE, 0);
+
+  epn_sidebar_menu = gtk_event_box_new ();
+  gtk_widget_set_name (epn_sidebar_menu, "epn_sidebar_menu");
+  gtk_widget_show (epn_sidebar_menu);
+  gtk_box_pack_start (GTK_BOX (epn_hbox_corps), epn_sidebar_menu, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (epn_sidebar_menu, 248, -1);
+
+  epn_vbox_nav = gtk_vbox_new (FALSE, 4);
+  gtk_widget_set_name (epn_vbox_nav, "epn_vbox_nav");
+  gtk_widget_show (epn_vbox_nav);
+  gtk_container_add (GTK_CONTAINER (epn_sidebar_menu), epn_vbox_nav);
+  gtk_container_set_border_width (GTK_CONTAINER (epn_vbox_nav), 14);
+
+  epn_sur_navigation = gtk_label_new (_("NAVIGATION"));
+  gtk_widget_set_name (epn_sur_navigation, "epn_sur_navigation");
+  gtk_widget_show (epn_sur_navigation);
+  gtk_box_pack_start (GTK_BOX (epn_vbox_nav), epn_sur_navigation, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (epn_sur_navigation), 0, 0.5);
+  gtk_misc_set_padding (GTK_MISC (epn_sur_navigation), 10, 6);
+
+  epn_nav_pl = gtk_event_box_new ();
+  gtk_widget_set_name (epn_nav_pl, "epn_nav_pl");
+  gtk_widget_show (epn_nav_pl);
+  gtk_box_pack_start (GTK_BOX (epn_vbox_nav), epn_nav_pl, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (epn_nav_pl, -1, 46);
+  gtk_event_box_set_visible_window (GTK_EVENT_BOX (epn_nav_pl), FALSE);
+
+  epn_hbox_nav_pl = gtk_hbox_new (FALSE, 0);
+  gtk_widget_set_name (epn_hbox_nav_pl, "epn_hbox_nav_pl");
+  gtk_widget_show (epn_hbox_nav_pl);
+  gtk_container_add (GTK_CONTAINER (epn_nav_pl), epn_hbox_nav_pl);
+
+  epn_badge_pl = gtk_label_new (_("PL"));
+  gtk_widget_set_name (epn_badge_pl, "epn_badge_pl");
+  gtk_widget_show (epn_badge_pl);
+  gtk_box_pack_start (GTK_BOX (epn_hbox_nav_pl), epn_badge_pl, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (epn_badge_pl, 54, -1);
+
+  epn_navtxt_pl = gtk_label_new (_("Mon planning"));
+  gtk_widget_set_name (epn_navtxt_pl, "epn_navtxt_pl");
+  gtk_widget_show (epn_navtxt_pl);
+  gtk_box_pack_start (GTK_BOX (epn_hbox_nav_pl), epn_navtxt_pl, TRUE, TRUE, 0);
+  gtk_misc_set_alignment (GTK_MISC (epn_navtxt_pl), 0, 0.5);
+
+  epn_nav_vo = gtk_event_box_new ();
+  gtk_widget_set_name (epn_nav_vo, "epn_nav_vo");
+  gtk_widget_show (epn_nav_vo);
+  gtk_box_pack_start (GTK_BOX (epn_vbox_nav), epn_nav_vo, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (epn_nav_vo, -1, 46);
+  gtk_event_box_set_visible_window (GTK_EVENT_BOX (epn_nav_vo), FALSE);
+
+  epn_hbox_nav_vo = gtk_hbox_new (FALSE, 0);
+  gtk_widget_set_name (epn_hbox_nav_vo, "epn_hbox_nav_vo");
+  gtk_widget_show (epn_hbox_nav_vo);
+  gtk_container_add (GTK_CONTAINER (epn_nav_vo), epn_hbox_nav_vo);
+
+  epn_badge_vo = gtk_label_new (_("VO"));
+  gtk_widget_set_name (epn_badge_vo, "epn_badge_vo");
+  gtk_widget_show (epn_badge_vo);
+  gtk_box_pack_start (GTK_BOX (epn_hbox_nav_vo), epn_badge_vo, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (epn_badge_vo, 54, -1);
+
+  epn_navtxt_vo = gtk_label_new (_("Vols disponibles"));
+  gtk_widget_set_name (epn_navtxt_vo, "epn_navtxt_vo");
+  gtk_widget_show (epn_navtxt_vo);
+  gtk_box_pack_start (GTK_BOX (epn_hbox_nav_vo), epn_navtxt_vo, TRUE, TRUE, 0);
+  gtk_misc_set_alignment (GTK_MISC (epn_navtxt_vo), 0, 0.5);
+
+  epn_nav_pr = gtk_event_box_new ();
+  gtk_widget_set_name (epn_nav_pr, "epn_nav_pr");
+  gtk_widget_show (epn_nav_pr);
+  gtk_box_pack_start (GTK_BOX (epn_vbox_nav), epn_nav_pr, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (epn_nav_pr, -1, 46);
+  gtk_event_box_set_visible_window (GTK_EVENT_BOX (epn_nav_pr), FALSE);
+
+  epn_hbox_nav_pr = gtk_hbox_new (FALSE, 0);
+  gtk_widget_set_name (epn_hbox_nav_pr, "epn_hbox_nav_pr");
+  gtk_widget_show (epn_hbox_nav_pr);
+  gtk_container_add (GTK_CONTAINER (epn_nav_pr), epn_hbox_nav_pr);
+
+  epn_badge_pr = gtk_label_new (_("PR"));
+  gtk_widget_set_name (epn_badge_pr, "epn_badge_pr");
+  gtk_widget_show (epn_badge_pr);
+  gtk_box_pack_start (GTK_BOX (epn_hbox_nav_pr), epn_badge_pr, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (epn_badge_pr, 54, -1);
+
+  epn_navtxt_pr = gtk_label_new (_("Mon profil"));
+  gtk_widget_set_name (epn_navtxt_pr, "epn_navtxt_pr");
+  gtk_widget_show (epn_navtxt_pr);
+  gtk_box_pack_start (GTK_BOX (epn_hbox_nav_pr), epn_navtxt_pr, TRUE, TRUE, 0);
+  gtk_misc_set_alignment (GTK_MISC (epn_navtxt_pr), 0, 0.5);
+
+  epn_nav_av = gtk_event_box_new ();
+  gtk_widget_set_name (epn_nav_av, "epn_nav_av");
+  gtk_widget_show (epn_nav_av);
+  gtk_box_pack_start (GTK_BOX (epn_vbox_nav), epn_nav_av, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (epn_nav_av, -1, 46);
+  gtk_event_box_set_visible_window (GTK_EVENT_BOX (epn_nav_av), FALSE);
+
+  epn_hbox_nav_av = gtk_hbox_new (FALSE, 0);
+  gtk_widget_set_name (epn_hbox_nav_av, "epn_hbox_nav_av");
+  gtk_widget_show (epn_hbox_nav_av);
+  gtk_container_add (GTK_CONTAINER (epn_nav_av), epn_hbox_nav_av);
+
+  epn_badge_av = gtk_label_new (_("AV"));
+  gtk_widget_set_name (epn_badge_av, "epn_badge_av");
+  gtk_widget_show (epn_badge_av);
+  gtk_box_pack_start (GTK_BOX (epn_hbox_nav_av), epn_badge_av, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (epn_badge_av, 54, -1);
+
+  epn_navtxt_av = gtk_label_new (_("Avions"));
+  gtk_widget_set_name (epn_navtxt_av, "epn_navtxt_av");
+  gtk_widget_show (epn_navtxt_av);
+  gtk_box_pack_start (GTK_BOX (epn_hbox_nav_av), epn_navtxt_av, TRUE, TRUE, 0);
+  gtk_misc_set_alignment (GTK_MISC (epn_navtxt_av), 0, 0.5);
+
+  epn_ligne_menu = gtk_event_box_new ();
+  gtk_widget_set_name (epn_ligne_menu, "epn_ligne_menu");
+  gtk_widget_show (epn_ligne_menu);
+  gtk_box_pack_start (GTK_BOX (epn_hbox_corps), epn_ligne_menu, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (epn_ligne_menu, 1, -1);
+
+  epn_vide_menu = gtk_label_new ("");
+  gtk_widget_set_name (epn_vide_menu, "epn_vide_menu");
+  gtk_widget_show (epn_vide_menu);
+  gtk_container_add (GTK_CONTAINER (epn_ligne_menu), epn_vide_menu);
+  gtk_misc_set_alignment (GTK_MISC (epn_vide_menu), 0, 0.5);
+
+  epn_vbox_contenu = gtk_vbox_new (FALSE, 20);
+  gtk_widget_set_name (epn_vbox_contenu, "epn_vbox_contenu");
+  gtk_widget_show (epn_vbox_contenu);
+  gtk_box_pack_start (GTK_BOX (epn_hbox_corps), epn_vbox_contenu, TRUE, TRUE, 0);
+  gtk_container_set_border_width (GTK_CONTAINER (epn_vbox_contenu), 30);
+
+  epn_hbox_entete = gtk_hbox_new (FALSE, 12);
+  gtk_widget_set_name (epn_hbox_entete, "epn_hbox_entete");
+  gtk_widget_show (epn_hbox_entete);
+  gtk_box_pack_start (GTK_BOX (epn_vbox_contenu), epn_hbox_entete, FALSE, FALSE, 0);
+
+  epn_vbox_titres = gtk_vbox_new (FALSE, 6);
+  gtk_widget_set_name (epn_vbox_titres, "epn_vbox_titres");
+  gtk_widget_show (epn_vbox_titres);
+  gtk_box_pack_start (GTK_BOX (epn_hbox_entete), epn_vbox_titres, TRUE, TRUE, 0);
+
+  epn_titre_page = gtk_label_new (_("Mon planning"));
+  gtk_widget_set_name (epn_titre_page, "epn_titre_page");
+  gtk_widget_show (epn_titre_page);
+  gtk_box_pack_start (GTK_BOX (epn_vbox_titres), epn_titre_page, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (epn_titre_page), 0, 0.5);
+
+  epn_t2_soustitre = gtk_label_new (_("Votre solde, votre niveau et vos avantages"));
+  gtk_widget_set_name (epn_t2_soustitre, "epn_t2_soustitre");
+  gtk_widget_show (epn_t2_soustitre);
+  gtk_box_pack_start (GTK_BOX (epn_vbox_titres), epn_t2_soustitre, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (epn_t2_soustitre), 0, 0.5);
+
+  epn_align_toast = gtk_alignment_new (1, 0.5, 0, 0);
+  gtk_widget_set_name (epn_align_toast, "epn_align_toast");
+  gtk_widget_show (epn_align_toast);
+  gtk_box_pack_end (GTK_BOX (epn_hbox_entete), epn_align_toast, FALSE, FALSE, 0);
+
+  epn_toast_message = gtk_event_box_new ();
+  gtk_widget_set_name (epn_toast_message, "epn_toast_message");
+  gtk_container_add (GTK_CONTAINER (epn_align_toast), epn_toast_message);
+  gtk_event_box_set_visible_window (GTK_EVENT_BOX (epn_toast_message), FALSE);
+
+  epn_toasttxt_message = gtk_label_new ("");
+  gtk_widget_set_name (epn_toasttxt_message, "epn_toasttxt_message");
+  gtk_widget_show (epn_toasttxt_message);
+  gtk_container_add (GTK_CONTAINER (epn_toast_message), epn_toasttxt_message);
+  gtk_misc_set_alignment (GTK_MISC (epn_toasttxt_message), 0, 0.5);
+  gtk_misc_set_padding (GTK_MISC (epn_toasttxt_message), 16, 7);
+
+  epn_notebook_pages = gtk_notebook_new ();
+  gtk_widget_set_name (epn_notebook_pages, "epn_notebook_pages");
+  gtk_widget_show (epn_notebook_pages);
+  gtk_box_pack_start (GTK_BOX (epn_vbox_contenu), epn_notebook_pages, TRUE, TRUE, 0);
+  GTK_WIDGET_UNSET_FLAGS (epn_notebook_pages, GTK_CAN_FOCUS);
+  gtk_notebook_set_show_tabs (GTK_NOTEBOOK (epn_notebook_pages), FALSE);
+  gtk_notebook_set_show_border (GTK_NOTEBOOK (epn_notebook_pages), FALSE);
+
+  per_vbox_planning_page = gtk_vbox_new (FALSE, 14);
+  gtk_widget_set_name (per_vbox_planning_page, "per_vbox_planning_page");
+  gtk_widget_show (per_vbox_planning_page);
+  gtk_container_add (GTK_CONTAINER (epn_notebook_pages), per_vbox_planning_page);
+
+  per_hboxp_kpp = gtk_hbox_new (TRUE, 14);
+  gtk_widget_set_name (per_hboxp_kpp, "per_hboxp_kpp");
+  gtk_widget_show (per_hboxp_kpp);
+  gtk_box_pack_start (GTK_BOX (per_vbox_planning_page), per_hboxp_kpp, FALSE, FALSE, 0);
+
+  per_carte_kpp_total = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_carte_kpp_total, "per_carte_kpp_total");
+  gtk_widget_show (per_carte_kpp_total);
+  gtk_box_pack_start (GTK_BOX (per_hboxp_kpp), per_carte_kpp_total, TRUE, TRUE, 0);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_carte_kpp_total), 21, 21, 21, 21);
+
+  per_vbox_kpp_total = gtk_vbox_new (FALSE, 6);
+  gtk_widget_set_name (per_vbox_kpp_total, "per_vbox_kpp_total");
+  gtk_widget_show (per_vbox_kpp_total);
+  gtk_container_add (GTK_CONTAINER (per_carte_kpp_total), per_vbox_kpp_total);
+
+  per_sur_kpp_total = gtk_label_new (_("VOLS \303\200 VENIR"));
+  gtk_widget_set_name (per_sur_kpp_total, "per_sur_kpp_total");
+  gtk_widget_show (per_sur_kpp_total);
+  gtk_box_pack_start (GTK_BOX (per_vbox_kpp_total), per_sur_kpp_total, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_kpp_total), 0, 0.5);
+
+  per_chiffre_kpp_total = gtk_label_new (_("0"));
+  gtk_widget_set_name (per_chiffre_kpp_total, "per_chiffre_kpp_total");
+  gtk_widget_show (per_chiffre_kpp_total);
+  gtk_box_pack_start (GTK_BOX (per_vbox_kpp_total), per_chiffre_kpp_total, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_chiffre_kpp_total), 0, 0.5);
+
+  per_t3_kpp_total = gtk_label_new (_("affectations confirm\303\251es"));
+  gtk_widget_set_name (per_t3_kpp_total, "per_t3_kpp_total");
+  gtk_widget_show (per_t3_kpp_total);
+  gtk_box_pack_start (GTK_BOX (per_vbox_kpp_total), per_t3_kpp_total, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_t3_kpp_total), 0, 0.5);
+
+  per_carte_kpp_dispo = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_carte_kpp_dispo, "per_carte_kpp_dispo");
+  gtk_widget_show (per_carte_kpp_dispo);
+  gtk_box_pack_start (GTK_BOX (per_hboxp_kpp), per_carte_kpp_dispo, TRUE, TRUE, 0);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_carte_kpp_dispo), 21, 21, 21, 21);
+
+  per_vbox_kpp_dispo = gtk_vbox_new (FALSE, 6);
+  gtk_widget_set_name (per_vbox_kpp_dispo, "per_vbox_kpp_dispo");
+  gtk_widget_show (per_vbox_kpp_dispo);
+  gtk_container_add (GTK_CONTAINER (per_carte_kpp_dispo), per_vbox_kpp_dispo);
+
+  per_sur_kpp_dispo = gtk_label_new (_("HEURES DE VOL"));
+  gtk_widget_set_name (per_sur_kpp_dispo, "per_sur_kpp_dispo");
+  gtk_widget_show (per_sur_kpp_dispo);
+  gtk_box_pack_start (GTK_BOX (per_vbox_kpp_dispo), per_sur_kpp_dispo, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_kpp_dispo), 0, 0.5);
+
+  per_chiffre_kpp_dispo = gtk_label_new (_("0"));
+  gtk_widget_set_name (per_chiffre_kpp_dispo, "per_chiffre_kpp_dispo");
+  gtk_widget_show (per_chiffre_kpp_dispo);
+  gtk_box_pack_start (GTK_BOX (per_vbox_kpp_dispo), per_chiffre_kpp_dispo, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_chiffre_kpp_dispo), 0, 0.5);
+
+  per_t3_kpp_dispo = gtk_label_new (_("vols d\303\251j\303\240 effectu\303\251s"));
+  gtk_widget_set_name (per_t3_kpp_dispo, "per_t3_kpp_dispo");
+  gtk_widget_show (per_t3_kpp_dispo);
+  gtk_box_pack_start (GTK_BOX (per_vbox_kpp_dispo), per_t3_kpp_dispo, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_t3_kpp_dispo), 0, 0.5);
+
+  per_carte_kpp_licences = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_carte_kpp_licences, "per_carte_kpp_licences");
+  gtk_widget_show (per_carte_kpp_licences);
+  gtk_box_pack_start (GTK_BOX (per_hboxp_kpp), per_carte_kpp_licences, TRUE, TRUE, 0);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_carte_kpp_licences), 21, 21, 21, 21);
+
+  per_vbox_kpp_licences = gtk_vbox_new (FALSE, 6);
+  gtk_widget_set_name (per_vbox_kpp_licences, "per_vbox_kpp_licences");
+  gtk_widget_show (per_vbox_kpp_licences);
+  gtk_container_add (GTK_CONTAINER (per_carte_kpp_licences), per_vbox_kpp_licences);
+
+  per_sur_kpp_licences = gtk_label_new (_("DISPONIBILIT\303\211"));
+  gtk_widget_set_name (per_sur_kpp_licences, "per_sur_kpp_licences");
+  gtk_widget_show (per_sur_kpp_licences);
+  gtk_box_pack_start (GTK_BOX (per_vbox_kpp_licences), per_sur_kpp_licences, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_kpp_licences), 0, 0.5);
+
+  per_chiffre_kpp_licences = gtk_label_new (_("0"));
+  gtk_widget_set_name (per_chiffre_kpp_licences, "per_chiffre_kpp_licences");
+  gtk_widget_show (per_chiffre_kpp_licences);
+  gtk_box_pack_start (GTK_BOX (per_vbox_kpp_licences), per_chiffre_kpp_licences, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_chiffre_kpp_licences), 0, 0.5);
+
+  per_t3_kpp_licences = gtk_label_new (_("sur les 30 prochains jours"));
+  gtk_widget_set_name (per_t3_kpp_licences, "per_t3_kpp_licences");
+  gtk_widget_show (per_t3_kpp_licences);
+  gtk_box_pack_start (GTK_BOX (per_vbox_kpp_licences), per_t3_kpp_licences, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_t3_kpp_licences), 0, 0.5);
+
+  per_carte_kpp_heures = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_carte_kpp_heures, "per_carte_kpp_heures");
+  gtk_widget_show (per_carte_kpp_heures);
+  gtk_box_pack_start (GTK_BOX (per_hboxp_kpp), per_carte_kpp_heures, TRUE, TRUE, 0);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_carte_kpp_heures), 21, 21, 21, 21);
+
+  per_vbox_kpp_heures = gtk_vbox_new (FALSE, 6);
+  gtk_widget_set_name (per_vbox_kpp_heures, "per_vbox_kpp_heures");
+  gtk_widget_show (per_vbox_kpp_heures);
+  gtk_container_add (GTK_CONTAINER (per_carte_kpp_heures), per_vbox_kpp_heures);
+
+  per_sur_kpp_heures = gtk_label_new (_("LICENCE"));
+  gtk_widget_set_name (per_sur_kpp_heures, "per_sur_kpp_heures");
+  gtk_widget_show (per_sur_kpp_heures);
+  gtk_box_pack_start (GTK_BOX (per_vbox_kpp_heures), per_sur_kpp_heures, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_kpp_heures), 0, 0.5);
+
+  per_chiffre_kpp_heures = gtk_label_new (_("0"));
+  gtk_widget_set_name (per_chiffre_kpp_heures, "per_chiffre_kpp_heures");
+  gtk_widget_show (per_chiffre_kpp_heures);
+  gtk_box_pack_start (GTK_BOX (per_vbox_kpp_heures), per_chiffre_kpp_heures, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_chiffre_kpp_heures), 0, 0.5);
+
+  per_t3_kpp_heures = gtk_label_new (_("jours avant expiration"));
+  gtk_widget_set_name (per_t3_kpp_heures, "per_t3_kpp_heures");
+  gtk_widget_show (per_t3_kpp_heures);
+  gtk_box_pack_start (GTK_BOX (per_vbox_kpp_heures), per_t3_kpp_heures, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_t3_kpp_heures), 0, 0.5);
+
+  per_carte_planning = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_carte_planning, "per_carte_planning");
+  gtk_widget_show (per_carte_planning);
+  gtk_box_pack_start (GTK_BOX (per_vbox_planning_page), per_carte_planning, TRUE, TRUE, 0);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_carte_planning), 23, 23, 23, 23);
+
+  per_vbox_planning = gtk_vbox_new (FALSE, 16);
+  gtk_widget_set_name (per_vbox_planning, "per_vbox_planning");
+  gtk_widget_show (per_vbox_planning);
+  gtk_container_add (GTK_CONTAINER (per_carte_planning), per_vbox_planning);
+
+  per_hbox_ent_plan = gtk_hbox_new (FALSE, 0);
+  gtk_widget_set_name (per_hbox_ent_plan, "per_hbox_ent_plan");
+  gtk_widget_show (per_hbox_ent_plan);
+  gtk_box_pack_start (GTK_BOX (per_vbox_planning), per_hbox_ent_plan, FALSE, FALSE, 0);
+
+  per_sur_planning = gtk_label_new (_("MES VOLS CONFIRM\303\211S"));
+  gtk_widget_set_name (per_sur_planning, "per_sur_planning");
+  gtk_widget_show (per_sur_planning);
+  gtk_box_pack_start (GTK_BOX (per_hbox_ent_plan), per_sur_planning, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_planning), 0, 0.5);
+
+  per_align_retirer = gtk_alignment_new (0, 0.5, 0, 0);
+  gtk_widget_set_name (per_align_retirer, "per_align_retirer");
+  gtk_widget_show (per_align_retirer);
+  gtk_box_pack_end (GTK_BOX (per_hbox_ent_plan), per_align_retirer, FALSE, FALSE, 0);
+
+  per_btnd_retirer = gtk_button_new_with_mnemonic (_("Se retirer du vol"));
+  gtk_widget_set_name (per_btnd_retirer, "per_btnd_retirer");
+  gtk_widget_show (per_btnd_retirer);
+  gtk_container_add (GTK_CONTAINER (per_align_retirer), per_btnd_retirer);
+
+  per_scroll_planning = gtk_scrolled_window_new (NULL, NULL);
+  gtk_widget_set_name (per_scroll_planning, "per_scroll_planning");
+  gtk_widget_show (per_scroll_planning);
+  gtk_box_pack_start (GTK_BOX (per_vbox_planning), per_scroll_planning, TRUE, TRUE, 0);
+  gtk_widget_set_size_request (per_scroll_planning, -1, 130);
+  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (per_scroll_planning), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+
+  per_table_planning = gtk_tree_view_new ();
+  gtk_widget_set_name (per_table_planning, "per_table_planning");
+  gtk_widget_show (per_table_planning);
+  gtk_container_add (GTK_CONTAINER (per_scroll_planning), per_table_planning);
+  gtk_tree_view_set_rules_hint (GTK_TREE_VIEW (per_table_planning), TRUE);
+  gtk_tree_view_set_enable_search (GTK_TREE_VIEW (per_table_planning), FALSE);
+
+  epn_tab_pl = gtk_label_new (_("Mon planning"));
+  gtk_widget_set_name (epn_tab_pl, "epn_tab_pl");
+  gtk_widget_show (epn_tab_pl);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (epn_notebook_pages), gtk_notebook_get_nth_page (GTK_NOTEBOOK (epn_notebook_pages), 0), epn_tab_pl);
+
+  per_carte_vols = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_carte_vols, "per_carte_vols");
+  gtk_widget_show (per_carte_vols);
+  gtk_container_add (GTK_CONTAINER (epn_notebook_pages), per_carte_vols);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_carte_vols), 23, 23, 23, 23);
+
+  per_vbox_vols = gtk_vbox_new (FALSE, 16);
+  gtk_widget_set_name (per_vbox_vols, "per_vbox_vols");
+  gtk_widget_show (per_vbox_vols);
+  gtk_container_add (GTK_CONTAINER (per_carte_vols), per_vbox_vols);
+
+  per_hbox_outils_v = gtk_hbox_new (FALSE, 10);
+  gtk_widget_set_name (per_hbox_outils_v, "per_hbox_outils_v");
+  gtk_widget_show (per_hbox_outils_v);
+  gtk_box_pack_start (GTK_BOX (per_vbox_vols), per_hbox_outils_v, FALSE, FALSE, 0);
+
+  per_champ_ville = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_champ_ville, "per_champ_ville");
+  gtk_widget_show (per_champ_ville);
+  gtk_box_pack_start (GTK_BOX (per_hbox_outils_v), per_champ_ville, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_champ_ville, 215, -1);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_champ_ville), 3, 3, 9, 9);
+
+  per_entry_ville = gtk_entry_new ();
+  gtk_widget_set_name (per_entry_ville, "per_entry_ville");
+  gtk_widget_show (per_entry_ville);
+  gtk_container_add (GTK_CONTAINER (per_champ_ville), per_entry_ville);
+  gtk_entry_set_max_length (GTK_ENTRY (per_entry_ville), 30);
+  gtk_entry_set_has_frame (GTK_ENTRY (per_entry_ville), FALSE);
+  gtk_entry_set_invisible_char (GTK_ENTRY (per_entry_ville), 8226);
+
+  per_champ_f_dest = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_champ_f_dest, "per_champ_f_dest");
+  gtk_widget_show (per_champ_f_dest);
+  gtk_box_pack_start (GTK_BOX (per_hbox_outils_v), per_champ_f_dest, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_champ_f_dest, 212, -1);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_champ_f_dest), 3, 3, 9, 9);
+
+  per_combo_f_dest = gtk_combo_box_new_text ();
+  gtk_widget_set_name (per_combo_f_dest, "per_combo_f_dest");
+  gtk_widget_show (per_combo_f_dest);
+  gtk_container_add (GTK_CONTAINER (per_champ_f_dest), per_combo_f_dest);
+
+  per_align_affecter = gtk_alignment_new (0, 0.5, 0, 0);
+  gtk_widget_set_name (per_align_affecter, "per_align_affecter");
+  gtk_widget_show (per_align_affecter);
+  gtk_box_pack_end (GTK_BOX (per_hbox_outils_v), per_align_affecter, FALSE, FALSE, 0);
+
+  per_btnp_affecter = gtk_button_new_with_mnemonic (_("M'affecter \303\240 ce vol"));
+  gtk_widget_set_name (per_btnp_affecter, "per_btnp_affecter");
+  gtk_widget_show (per_btnp_affecter);
+  gtk_container_add (GTK_CONTAINER (per_align_affecter), per_btnp_affecter);
+
+  per_scroll_vols = gtk_scrolled_window_new (NULL, NULL);
+  gtk_widget_set_name (per_scroll_vols, "per_scroll_vols");
+  gtk_widget_show (per_scroll_vols);
+  gtk_box_pack_start (GTK_BOX (per_vbox_vols), per_scroll_vols, TRUE, TRUE, 0);
+  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (per_scroll_vols), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+
+  per_table_vols = gtk_tree_view_new ();
+  gtk_widget_set_name (per_table_vols, "per_table_vols");
+  gtk_widget_show (per_table_vols);
+  gtk_container_add (GTK_CONTAINER (per_scroll_vols), per_table_vols);
+  gtk_tree_view_set_rules_hint (GTK_TREE_VIEW (per_table_vols), TRUE);
+  gtk_tree_view_set_enable_search (GTK_TREE_VIEW (per_table_vols), FALSE);
+
+  per_hbox_pied_v = gtk_hbox_new (FALSE, 0);
+  gtk_widget_set_name (per_hbox_pied_v, "per_hbox_pied_v");
+  gtk_widget_show (per_hbox_pied_v);
+  gtk_box_pack_start (GTK_BOX (per_vbox_vols), per_hbox_pied_v, FALSE, FALSE, 0);
+
+  per_t3_regles = gtk_label_new (_("Vols \303\240 venir o\303\271 il manque un membre de votre poste."));
+  gtk_widget_set_name (per_t3_regles, "per_t3_regles");
+  gtk_widget_show (per_t3_regles);
+  gtk_box_pack_start (GTK_BOX (per_hbox_pied_v), per_t3_regles, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_t3_regles), 0, 0.5);
+
+  per_t2_compte_v = gtk_label_new ("");
+  gtk_widget_set_name (per_t2_compte_v, "per_t2_compte_v");
+  gtk_widget_show (per_t2_compte_v);
+  gtk_box_pack_end (GTK_BOX (per_hbox_pied_v), per_t2_compte_v, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_t2_compte_v), 1, 0.5);
+
+  epn_tab_vo = gtk_label_new (_("Vols disponibles"));
+  gtk_widget_set_name (epn_tab_vo, "epn_tab_vo");
+  gtk_widget_show (epn_tab_vo);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (epn_notebook_pages), gtk_notebook_get_nth_page (GTK_NOTEBOOK (epn_notebook_pages), 1), epn_tab_vo);
+
+  per_align_profil = gtk_alignment_new (0, 0, 0, 0);
+  gtk_widget_set_name (per_align_profil, "per_align_profil");
+  gtk_widget_show (per_align_profil);
+  gtk_container_add (GTK_CONTAINER (epn_notebook_pages), per_align_profil);
+
+  per_hbox_profil = gtk_hbox_new (FALSE, 18);
+  gtk_widget_set_name (per_hbox_profil, "per_hbox_profil");
+  gtk_widget_show (per_hbox_profil);
+  gtk_container_add (GTK_CONTAINER (per_align_profil), per_hbox_profil);
+
+  per_carte_ident_pr = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_carte_ident_pr, "per_carte_ident_pr");
+  gtk_widget_show (per_carte_ident_pr);
+  gtk_box_pack_start (GTK_BOX (per_hbox_profil), per_carte_ident_pr, FALSE, FALSE, 0);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_carte_ident_pr), 27, 27, 27, 27);
+
+  per_vbox_ident_pr = gtk_vbox_new (FALSE, 16);
+  gtk_widget_set_name (per_vbox_ident_pr, "per_vbox_ident_pr");
+  gtk_widget_show (per_vbox_ident_pr);
+  gtk_container_add (GTK_CONTAINER (per_carte_ident_pr), per_vbox_ident_pr);
+
+  per_sur_ident_pr = gtk_label_new (_("IDENTIT\303\211 \302\267 LECTURE SEULE"));
+  gtk_widget_set_name (per_sur_ident_pr, "per_sur_ident_pr");
+  gtk_widget_show (per_sur_ident_pr);
+  gtk_box_pack_start (GTK_BOX (per_vbox_ident_pr), per_sur_ident_pr, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_ident_pr), 0, 0.5);
+
+  per_grille_pr = gtk_table_new (3, 2, TRUE);
+  gtk_widget_set_name (per_grille_pr, "per_grille_pr");
+  gtk_widget_show (per_grille_pr);
+  gtk_box_pack_start (GTK_BOX (per_vbox_ident_pr), per_grille_pr, FALSE, FALSE, 0);
+  gtk_table_set_row_spacings (GTK_TABLE (per_grille_pr), 20);
+  gtk_table_set_col_spacings (GTK_TABLE (per_grille_pr), 36);
+
+  per_vbox_i_mat = gtk_vbox_new (FALSE, 5);
+  gtk_widget_set_name (per_vbox_i_mat, "per_vbox_i_mat");
+  gtk_widget_show (per_vbox_i_mat);
+  gtk_table_attach (GTK_TABLE (per_grille_pr), per_vbox_i_mat, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (GTK_FILL), 0, 0);
+
+  per_sur_i_mat = gtk_label_new (_("MATRICULE"));
+  gtk_widget_set_name (per_sur_i_mat, "per_sur_i_mat");
+  gtk_widget_show (per_sur_i_mat);
+  gtk_box_pack_start (GTK_BOX (per_vbox_i_mat), per_sur_i_mat, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_i_mat), 0, 0.5);
+
+  per_val_i_mat = gtk_label_new (_("\342\200\224"));
+  gtk_widget_set_name (per_val_i_mat, "per_val_i_mat");
+  gtk_widget_show (per_val_i_mat);
+  gtk_box_pack_start (GTK_BOX (per_vbox_i_mat), per_val_i_mat, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_val_i_mat), 0, 0.5);
+
+  per_vbox_i_poste = gtk_vbox_new (FALSE, 5);
+  gtk_widget_set_name (per_vbox_i_poste, "per_vbox_i_poste");
+  gtk_widget_show (per_vbox_i_poste);
+  gtk_table_attach (GTK_TABLE (per_grille_pr), per_vbox_i_poste, 1, 2, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (GTK_FILL), 0, 0);
+
+  per_sur_i_poste = gtk_label_new (_("POSTE"));
+  gtk_widget_set_name (per_sur_i_poste, "per_sur_i_poste");
+  gtk_widget_show (per_sur_i_poste);
+  gtk_box_pack_start (GTK_BOX (per_vbox_i_poste), per_sur_i_poste, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_i_poste), 0, 0.5);
+
+  per_val_i_poste = gtk_label_new (_("\342\200\224"));
+  gtk_widget_set_name (per_val_i_poste, "per_val_i_poste");
+  gtk_widget_show (per_val_i_poste);
+  gtk_box_pack_start (GTK_BOX (per_vbox_i_poste), per_val_i_poste, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_val_i_poste), 0, 0.5);
+
+  per_vbox_i_nom = gtk_vbox_new (FALSE, 5);
+  gtk_widget_set_name (per_vbox_i_nom, "per_vbox_i_nom");
+  gtk_widget_show (per_vbox_i_nom);
+  gtk_table_attach (GTK_TABLE (per_grille_pr), per_vbox_i_nom, 0, 1, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (GTK_FILL), 0, 0);
+
+  per_sur_i_nom = gtk_label_new (_("NOM"));
+  gtk_widget_set_name (per_sur_i_nom, "per_sur_i_nom");
+  gtk_widget_show (per_sur_i_nom);
+  gtk_box_pack_start (GTK_BOX (per_vbox_i_nom), per_sur_i_nom, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_i_nom), 0, 0.5);
+
+  per_val_i_nom = gtk_label_new (_("\342\200\224"));
+  gtk_widget_set_name (per_val_i_nom, "per_val_i_nom");
+  gtk_widget_show (per_val_i_nom);
+  gtk_box_pack_start (GTK_BOX (per_vbox_i_nom), per_val_i_nom, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_val_i_nom), 0, 0.5);
+
+  per_vbox_i_prenom = gtk_vbox_new (FALSE, 5);
+  gtk_widget_set_name (per_vbox_i_prenom, "per_vbox_i_prenom");
+  gtk_widget_show (per_vbox_i_prenom);
+  gtk_table_attach (GTK_TABLE (per_grille_pr), per_vbox_i_prenom, 1, 2, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (GTK_FILL), 0, 0);
+
+  per_sur_i_prenom = gtk_label_new (_("PR\303\211NOM"));
+  gtk_widget_set_name (per_sur_i_prenom, "per_sur_i_prenom");
+  gtk_widget_show (per_sur_i_prenom);
+  gtk_box_pack_start (GTK_BOX (per_vbox_i_prenom), per_sur_i_prenom, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_i_prenom), 0, 0.5);
+
+  per_val_i_prenom = gtk_label_new (_("\342\200\224"));
+  gtk_widget_set_name (per_val_i_prenom, "per_val_i_prenom");
+  gtk_widget_show (per_val_i_prenom);
+  gtk_box_pack_start (GTK_BOX (per_vbox_i_prenom), per_val_i_prenom, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_val_i_prenom), 0, 0.5);
+
+  per_vbox_i_naiss = gtk_vbox_new (FALSE, 5);
+  gtk_widget_set_name (per_vbox_i_naiss, "per_vbox_i_naiss");
+  gtk_widget_show (per_vbox_i_naiss);
+  gtk_table_attach (GTK_TABLE (per_grille_pr), per_vbox_i_naiss, 0, 1, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (GTK_FILL), 0, 0);
+
+  per_sur_i_naiss = gtk_label_new (_("NAISSANCE"));
+  gtk_widget_set_name (per_sur_i_naiss, "per_sur_i_naiss");
+  gtk_widget_show (per_sur_i_naiss);
+  gtk_box_pack_start (GTK_BOX (per_vbox_i_naiss), per_sur_i_naiss, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_i_naiss), 0, 0.5);
+
+  per_val_i_naiss = gtk_label_new (_("\342\200\224"));
+  gtk_widget_set_name (per_val_i_naiss, "per_val_i_naiss");
+  gtk_widget_show (per_val_i_naiss);
+  gtk_box_pack_start (GTK_BOX (per_vbox_i_naiss), per_val_i_naiss, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_val_i_naiss), 0, 0.5);
+
+  per_vbox_i_base = gtk_vbox_new (FALSE, 5);
+  gtk_widget_set_name (per_vbox_i_base, "per_vbox_i_base");
+  gtk_widget_show (per_vbox_i_base);
+  gtk_table_attach (GTK_TABLE (per_grille_pr), per_vbox_i_base, 1, 2, 2, 3,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (GTK_FILL), 0, 0);
+
+  per_sur_i_base = gtk_label_new (_("BASE D'ATTACHE"));
+  gtk_widget_set_name (per_sur_i_base, "per_sur_i_base");
+  gtk_widget_show (per_sur_i_base);
+  gtk_box_pack_start (GTK_BOX (per_vbox_i_base), per_sur_i_base, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_i_base), 0, 0.5);
+
+  per_val_i_base = gtk_label_new (_("\342\200\224"));
+  gtk_widget_set_name (per_val_i_base, "per_val_i_base");
+  gtk_widget_show (per_val_i_base);
+  gtk_box_pack_start (GTK_BOX (per_vbox_i_base), per_val_i_base, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_val_i_base), 0, 0.5);
+
+  per_t3_ident_pr = gtk_label_new (_("Pour corriger ces informations, contactez l'administration."));
+  gtk_widget_set_name (per_t3_ident_pr, "per_t3_ident_pr");
+  gtk_widget_show (per_t3_ident_pr);
+  gtk_box_pack_start (GTK_BOX (per_vbox_ident_pr), per_t3_ident_pr, FALSE, FALSE, 4);
+  gtk_misc_set_alignment (GTK_MISC (per_t3_ident_pr), 0, 0.5);
+
+  per_carte_coord_pr = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_carte_coord_pr, "per_carte_coord_pr");
+  gtk_widget_show (per_carte_coord_pr);
+  gtk_box_pack_start (GTK_BOX (per_hbox_profil), per_carte_coord_pr, FALSE, FALSE, 0);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_carte_coord_pr), 27, 27, 27, 27);
+
+  per_vbox_coord_pr = gtk_vbox_new (FALSE, 16);
+  gtk_widget_set_name (per_vbox_coord_pr, "per_vbox_coord_pr");
+  gtk_widget_show (per_vbox_coord_pr);
+  gtk_container_add (GTK_CONTAINER (per_carte_coord_pr), per_vbox_coord_pr);
+
+  per_sur_coord_pr = gtk_label_new (_("COORDONN\303\211ES"));
+  gtk_widget_set_name (per_sur_coord_pr, "per_sur_coord_pr");
+  gtk_widget_show (per_sur_coord_pr);
+  gtk_box_pack_start (GTK_BOX (per_vbox_coord_pr), per_sur_coord_pr, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_coord_pr), 0, 0.5);
+
+  per_vbox_tel_pr = gtk_vbox_new (FALSE, 7);
+  gtk_widget_set_name (per_vbox_tel_pr, "per_vbox_tel_pr");
+  gtk_widget_show (per_vbox_tel_pr);
+  gtk_box_pack_start (GTK_BOX (per_vbox_coord_pr), per_vbox_tel_pr, FALSE, FALSE, 0);
+
+  per_sur_tel_pr = gtk_label_new (_("T\303\211L\303\211PHONE"));
+  gtk_widget_set_name (per_sur_tel_pr, "per_sur_tel_pr");
+  gtk_widget_show (per_sur_tel_pr);
+  gtk_box_pack_start (GTK_BOX (per_vbox_tel_pr), per_sur_tel_pr, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_tel_pr), 0, 0.5);
+
+  per_champ_tel_pr = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_champ_tel_pr, "per_champ_tel_pr");
+  gtk_widget_show (per_champ_tel_pr);
+  gtk_box_pack_start (GTK_BOX (per_vbox_tel_pr), per_champ_tel_pr, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_champ_tel_pr, 260, -1);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_champ_tel_pr), 3, 3, 9, 9);
+
+  per_entry_tel_pr = gtk_entry_new ();
+  gtk_widget_set_name (per_entry_tel_pr, "per_entry_tel_pr");
+  gtk_widget_show (per_entry_tel_pr);
+  gtk_container_add (GTK_CONTAINER (per_champ_tel_pr), per_entry_tel_pr);
+  gtk_entry_set_max_length (GTK_ENTRY (per_entry_tel_pr), 8);
+  gtk_entry_set_has_frame (GTK_ENTRY (per_entry_tel_pr), FALSE);
+  gtk_entry_set_invisible_char (GTK_ENTRY (per_entry_tel_pr), 8226);
+
+  per_vbox_email_pr = gtk_vbox_new (FALSE, 7);
+  gtk_widget_set_name (per_vbox_email_pr, "per_vbox_email_pr");
+  gtk_widget_show (per_vbox_email_pr);
+  gtk_box_pack_start (GTK_BOX (per_vbox_coord_pr), per_vbox_email_pr, FALSE, FALSE, 0);
+
+  per_sur_email_pr = gtk_label_new (_("E-MAIL"));
+  gtk_widget_set_name (per_sur_email_pr, "per_sur_email_pr");
+  gtk_widget_show (per_sur_email_pr);
+  gtk_box_pack_start (GTK_BOX (per_vbox_email_pr), per_sur_email_pr, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (per_sur_email_pr), 0, 0.5);
+
+  per_champ_email_pr = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (per_champ_email_pr, "per_champ_email_pr");
+  gtk_widget_show (per_champ_email_pr);
+  gtk_box_pack_start (GTK_BOX (per_vbox_email_pr), per_champ_email_pr, FALSE, FALSE, 0);
+  gtk_widget_set_size_request (per_champ_email_pr, 300, -1);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (per_champ_email_pr), 3, 3, 9, 9);
+
+  per_entry_email_pr = gtk_entry_new ();
+  gtk_widget_set_name (per_entry_email_pr, "per_entry_email_pr");
+  gtk_widget_show (per_entry_email_pr);
+  gtk_container_add (GTK_CONTAINER (per_champ_email_pr), per_entry_email_pr);
+  gtk_entry_set_max_length (GTK_ENTRY (per_entry_email_pr), 50);
+  gtk_entry_set_has_frame (GTK_ENTRY (per_entry_email_pr), FALSE);
+  gtk_entry_set_invisible_char (GTK_ENTRY (per_entry_email_pr), 8226);
+
+  per_coche_dispo_pr = gtk_check_button_new_with_mnemonic (_("Disponible pour voler"));
+  gtk_widget_set_name (per_coche_dispo_pr, "per_coche_dispo_pr");
+  gtk_widget_show (per_coche_dispo_pr);
+  gtk_box_pack_start (GTK_BOX (per_vbox_coord_pr), per_coche_dispo_pr, FALSE, FALSE, 0);
+
+  per_align_save_pr = gtk_alignment_new (0, 0.5, 0, 0);
+  gtk_widget_set_name (per_align_save_pr, "per_align_save_pr");
+  gtk_widget_show (per_align_save_pr);
+  gtk_box_pack_start (GTK_BOX (per_vbox_coord_pr), per_align_save_pr, FALSE, FALSE, 4);
+
+  per_btnp_enregistrer_pr = gtk_button_new_with_mnemonic (_("Enregistrer"));
+  gtk_widget_set_name (per_btnp_enregistrer_pr, "per_btnp_enregistrer_pr");
+  gtk_widget_show (per_btnp_enregistrer_pr);
+  gtk_container_add (GTK_CONTAINER (per_align_save_pr), per_btnp_enregistrer_pr);
+
+  epn_tab_pr = gtk_label_new (_("Mon profil"));
+  gtk_widget_set_name (epn_tab_pr, "epn_tab_pr");
+  gtk_widget_show (epn_tab_pr);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (epn_notebook_pages), gtk_notebook_get_nth_page (GTK_NOTEBOOK (epn_notebook_pages), 2), epn_tab_pr);
+
+  epn_align_res_av = gtk_alignment_new (0, 0, 0, 0);
+  gtk_widget_set_name (epn_align_res_av, "epn_align_res_av");
+  gtk_widget_show (epn_align_res_av);
+  gtk_container_add (GTK_CONTAINER (epn_notebook_pages), epn_align_res_av);
+
+  epn_carte_res_av = gtk_alignment_new (0, 0, 1, 1);
+  gtk_widget_set_name (epn_carte_res_av, "epn_carte_res_av");
+  gtk_widget_show (epn_carte_res_av);
+  gtk_container_add (GTK_CONTAINER (epn_align_res_av), epn_carte_res_av);
+  gtk_widget_set_size_request (epn_carte_res_av, 640, -1);
+  gtk_alignment_set_padding (GTK_ALIGNMENT (epn_carte_res_av), 31, 31, 31, 31);
+
+  epn_hbox_res_av = gtk_hbox_new (FALSE, 24);
+  gtk_widget_set_name (epn_hbox_res_av, "epn_hbox_res_av");
+  gtk_widget_show (epn_hbox_res_av);
+  gtk_container_add (GTK_CONTAINER (epn_carte_res_av), epn_hbox_res_av);
+
+  epn_vbox_res_av = gtk_vbox_new (FALSE, 16);
+  gtk_widget_set_name (epn_vbox_res_av, "epn_vbox_res_av");
+  gtk_widget_show (epn_vbox_res_av);
+  gtk_box_pack_start (GTK_BOX (epn_hbox_res_av), epn_vbox_res_av, TRUE, TRUE, 0);
+
+  epn_sur_res_av = gtk_label_new (_("ESPACE R\303\211SERV\303\211"));
+  gtk_widget_set_name (epn_sur_res_av, "epn_sur_res_av");
+  gtk_widget_show (epn_sur_res_av);
+  gtk_box_pack_start (GTK_BOX (epn_vbox_res_av), epn_sur_res_av, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (epn_sur_res_av), 0, 0.5);
+
+  epn_stitre_res_av = gtk_label_new (_("Avions"));
+  gtk_widget_set_name (epn_stitre_res_av, "epn_stitre_res_av");
+  gtk_widget_show (epn_stitre_res_av);
+  gtk_box_pack_start (GTK_BOX (epn_vbox_res_av), epn_stitre_res_av, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (epn_stitre_res_av), 0, 0.5);
+
+  epn_t2_res_av = gtk_label_new (_("Recherche et fiche d'un avion \342\200\224 module 5."));
+  gtk_widget_set_name (epn_t2_res_av, "epn_t2_res_av");
+  gtk_widget_show (epn_t2_res_av);
+  gtk_box_pack_start (GTK_BOX (epn_vbox_res_av), epn_t2_res_av, FALSE, FALSE, 0);
+  gtk_misc_set_alignment (GTK_MISC (epn_t2_res_av), 0, 0.5);
+
+  epn_hbox_chips_av = gtk_hbox_new (FALSE, 8);
+  gtk_widget_set_name (epn_hbox_chips_av, "epn_hbox_chips_av");
+  gtk_widget_show (epn_hbox_chips_av);
+  gtk_box_pack_start (GTK_BOX (epn_vbox_res_av), epn_hbox_chips_av, FALSE, FALSE, 4);
+
+  epn_chipa_dev_av = gtk_event_box_new ();
+  gtk_widget_set_name (epn_chipa_dev_av, "epn_chipa_dev_av");
+  gtk_widget_show (epn_chipa_dev_av);
+  gtk_box_pack_start (GTK_BOX (epn_hbox_chips_av), epn_chipa_dev_av, FALSE, FALSE, 0);
+  gtk_event_box_set_visible_window (GTK_EVENT_BOX (epn_chipa_dev_av), FALSE);
+
+  epn_chiptxt_dev_av = gtk_label_new (_("EN D\303\211VELOPPEMENT"));
+  gtk_widget_set_name (epn_chiptxt_dev_av, "epn_chiptxt_dev_av");
+  gtk_widget_show (epn_chiptxt_dev_av);
+  gtk_container_add (GTK_CONTAINER (epn_chipa_dev_av), epn_chiptxt_dev_av);
+  gtk_misc_set_padding (GTK_MISC (epn_chiptxt_dev_av), 11, 5);
+
+  epn_chip_shell_av = gtk_event_box_new ();
+  gtk_widget_set_name (epn_chip_shell_av, "epn_chip_shell_av");
+  gtk_widget_show (epn_chip_shell_av);
+  gtk_box_pack_start (GTK_BOX (epn_hbox_chips_av), epn_chip_shell_av, FALSE, FALSE, 0);
+  gtk_event_box_set_visible_window (GTK_EVENT_BOX (epn_chip_shell_av), FALSE);
+
+  epn_chiptxt_shell_av = gtk_label_new (_("M\303\212ME COQUILLE, M\303\212MES COULEURS"));
+  gtk_widget_set_name (epn_chiptxt_shell_av, "epn_chiptxt_shell_av");
+  gtk_widget_show (epn_chiptxt_shell_av);
+  gtk_container_add (GTK_CONTAINER (epn_chip_shell_av), epn_chiptxt_shell_av);
+  gtk_misc_set_padding (GTK_MISC (epn_chiptxt_shell_av), 11, 5);
+
+  epn_img_res_av = create_pixmap (window_personnel, "illus_module.png");
+  gtk_widget_set_name (epn_img_res_av, "epn_img_res_av");
+  gtk_widget_show (epn_img_res_av);
+  gtk_box_pack_start (GTK_BOX (epn_hbox_res_av), epn_img_res_av, FALSE, FALSE, 0);
+
+  epn_tab_av = gtk_label_new (_("Avions"));
+  gtk_widget_set_name (epn_tab_av, "epn_tab_av");
+  gtk_widget_show (epn_tab_av);
+  gtk_notebook_set_tab_label (GTK_NOTEBOOK (epn_notebook_pages), gtk_notebook_get_nth_page (GTK_NOTEBOOK (epn_notebook_pages), 3), epn_tab_av);
+
+  g_signal_connect ((gpointer) window_personnel, "destroy",
+                    G_CALLBACK (on_window_personnel_destroy),
+                    NULL);
+  g_signal_connect ((gpointer) window_personnel, "key_press_event",
+                    G_CALLBACK (on_window_personnel_key_press_event),
+                    NULL);
+  g_signal_connect ((gpointer) epn_icone_burger, "button_press_event",
+                    G_CALLBACK (on_icone_burger_button_press_event),
+                    NULL);
+  g_signal_connect ((gpointer) epn_bascule_theme, "button_press_event",
+                    G_CALLBACK (on_bascule_theme_button_press_event),
+                    NULL);
+  g_signal_connect ((gpointer) epn_btnf_deconnexion, "clicked",
+                    G_CALLBACK (on_btnf_deconnexion_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) epn_nav_pl, "button_press_event",
+                    G_CALLBACK (on_nav_button_press_event),
+                    NULL);
+  g_signal_connect ((gpointer) epn_nav_vo, "button_press_event",
+                    G_CALLBACK (on_nav_button_press_event),
+                    NULL);
+  g_signal_connect ((gpointer) epn_nav_pr, "button_press_event",
+                    G_CALLBACK (on_nav_button_press_event),
+                    NULL);
+  g_signal_connect ((gpointer) epn_nav_av, "button_press_event",
+                    G_CALLBACK (on_nav_button_press_event),
+                    NULL);
+  g_signal_connect ((gpointer) per_btnd_retirer, "clicked",
+                    G_CALLBACK (on_per_btnd_retirer_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) per_entry_ville, "changed",
+                    G_CALLBACK (on_per_entry_ville_changed),
+                    NULL);
+  g_signal_connect ((gpointer) per_combo_f_dest, "changed",
+                    G_CALLBACK (on_per_combo_f_dest_changed),
+                    NULL);
+  g_signal_connect ((gpointer) per_btnp_affecter, "clicked",
+                    G_CALLBACK (on_per_btnp_affecter_clicked),
+                    NULL);
+  g_signal_connect ((gpointer) per_btnp_enregistrer_pr, "clicked",
+                    G_CALLBACK (on_per_btnp_enregistrer_pr_clicked),
+                    NULL);
+
+  /* Store pointers to all widgets, for use by lookup_widget(). */
+  GLADE_HOOKUP_OBJECT_NO_REF (window_personnel, window_personnel, "window_personnel");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_vbox_racine, "epn_vbox_racine");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_topbar_barre, "epn_topbar_barre");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_hbox_barre, "epn_hbox_barre");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_icone_burger, "epn_icone_burger");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_icotxt_burger, "epn_icotxt_burger");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_img_logo, "epn_img_logo");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_marque_nom, "epn_marque_nom");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_align_role, "epn_align_role");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_chipa_role, "epn_chipa_role");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_chiptxt_role, "epn_chiptxt_role");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_vide_barre, "epn_vide_barre");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_align_bascule, "epn_align_bascule");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_bascule_theme, "epn_bascule_theme");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_val_bascule, "epn_val_bascule");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_align_avatar, "epn_align_avatar");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_avatar_initiales, "epn_avatar_initiales");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_align_qui, "epn_align_qui");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_vbox_qui, "epn_vbox_qui");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_val_nom, "epn_val_nom");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_t3_role, "epn_t3_role");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_align_deco, "epn_align_deco");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_btnf_deconnexion, "epn_btnf_deconnexion");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_ligne_haut, "epn_ligne_haut");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_vide_haut, "epn_vide_haut");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_hbox_corps, "epn_hbox_corps");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_sidebar_menu, "epn_sidebar_menu");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_vbox_nav, "epn_vbox_nav");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_sur_navigation, "epn_sur_navigation");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_nav_pl, "epn_nav_pl");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_hbox_nav_pl, "epn_hbox_nav_pl");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_badge_pl, "epn_badge_pl");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_navtxt_pl, "epn_navtxt_pl");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_nav_vo, "epn_nav_vo");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_hbox_nav_vo, "epn_hbox_nav_vo");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_badge_vo, "epn_badge_vo");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_navtxt_vo, "epn_navtxt_vo");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_nav_pr, "epn_nav_pr");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_hbox_nav_pr, "epn_hbox_nav_pr");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_badge_pr, "epn_badge_pr");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_navtxt_pr, "epn_navtxt_pr");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_nav_av, "epn_nav_av");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_hbox_nav_av, "epn_hbox_nav_av");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_badge_av, "epn_badge_av");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_navtxt_av, "epn_navtxt_av");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_ligne_menu, "epn_ligne_menu");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_vide_menu, "epn_vide_menu");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_vbox_contenu, "epn_vbox_contenu");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_hbox_entete, "epn_hbox_entete");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_vbox_titres, "epn_vbox_titres");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_titre_page, "epn_titre_page");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_t2_soustitre, "epn_t2_soustitre");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_align_toast, "epn_align_toast");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_toast_message, "epn_toast_message");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_toasttxt_message, "epn_toasttxt_message");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_notebook_pages, "epn_notebook_pages");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_vbox_planning_page, "per_vbox_planning_page");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_hboxp_kpp, "per_hboxp_kpp");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_carte_kpp_total, "per_carte_kpp_total");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_vbox_kpp_total, "per_vbox_kpp_total");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_sur_kpp_total, "per_sur_kpp_total");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_chiffre_kpp_total, "per_chiffre_kpp_total");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_t3_kpp_total, "per_t3_kpp_total");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_carte_kpp_dispo, "per_carte_kpp_dispo");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_vbox_kpp_dispo, "per_vbox_kpp_dispo");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_sur_kpp_dispo, "per_sur_kpp_dispo");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_chiffre_kpp_dispo, "per_chiffre_kpp_dispo");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_t3_kpp_dispo, "per_t3_kpp_dispo");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_carte_kpp_licences, "per_carte_kpp_licences");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_vbox_kpp_licences, "per_vbox_kpp_licences");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_sur_kpp_licences, "per_sur_kpp_licences");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_chiffre_kpp_licences, "per_chiffre_kpp_licences");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_t3_kpp_licences, "per_t3_kpp_licences");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_carte_kpp_heures, "per_carte_kpp_heures");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_vbox_kpp_heures, "per_vbox_kpp_heures");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_sur_kpp_heures, "per_sur_kpp_heures");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_chiffre_kpp_heures, "per_chiffre_kpp_heures");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_t3_kpp_heures, "per_t3_kpp_heures");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_carte_planning, "per_carte_planning");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_vbox_planning, "per_vbox_planning");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_hbox_ent_plan, "per_hbox_ent_plan");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_sur_planning, "per_sur_planning");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_align_retirer, "per_align_retirer");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_btnd_retirer, "per_btnd_retirer");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_scroll_planning, "per_scroll_planning");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_table_planning, "per_table_planning");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_tab_pl, "epn_tab_pl");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_carte_vols, "per_carte_vols");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_vbox_vols, "per_vbox_vols");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_hbox_outils_v, "per_hbox_outils_v");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_champ_ville, "per_champ_ville");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_entry_ville, "per_entry_ville");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_champ_f_dest, "per_champ_f_dest");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_combo_f_dest, "per_combo_f_dest");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_align_affecter, "per_align_affecter");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_btnp_affecter, "per_btnp_affecter");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_scroll_vols, "per_scroll_vols");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_table_vols, "per_table_vols");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_hbox_pied_v, "per_hbox_pied_v");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_t3_regles, "per_t3_regles");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_t2_compte_v, "per_t2_compte_v");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_tab_vo, "epn_tab_vo");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_align_profil, "per_align_profil");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_hbox_profil, "per_hbox_profil");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_carte_ident_pr, "per_carte_ident_pr");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_vbox_ident_pr, "per_vbox_ident_pr");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_sur_ident_pr, "per_sur_ident_pr");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_grille_pr, "per_grille_pr");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_vbox_i_mat, "per_vbox_i_mat");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_sur_i_mat, "per_sur_i_mat");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_val_i_mat, "per_val_i_mat");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_vbox_i_poste, "per_vbox_i_poste");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_sur_i_poste, "per_sur_i_poste");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_val_i_poste, "per_val_i_poste");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_vbox_i_nom, "per_vbox_i_nom");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_sur_i_nom, "per_sur_i_nom");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_val_i_nom, "per_val_i_nom");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_vbox_i_prenom, "per_vbox_i_prenom");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_sur_i_prenom, "per_sur_i_prenom");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_val_i_prenom, "per_val_i_prenom");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_vbox_i_naiss, "per_vbox_i_naiss");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_sur_i_naiss, "per_sur_i_naiss");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_val_i_naiss, "per_val_i_naiss");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_vbox_i_base, "per_vbox_i_base");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_sur_i_base, "per_sur_i_base");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_val_i_base, "per_val_i_base");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_t3_ident_pr, "per_t3_ident_pr");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_carte_coord_pr, "per_carte_coord_pr");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_vbox_coord_pr, "per_vbox_coord_pr");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_sur_coord_pr, "per_sur_coord_pr");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_vbox_tel_pr, "per_vbox_tel_pr");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_sur_tel_pr, "per_sur_tel_pr");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_champ_tel_pr, "per_champ_tel_pr");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_entry_tel_pr, "per_entry_tel_pr");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_vbox_email_pr, "per_vbox_email_pr");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_sur_email_pr, "per_sur_email_pr");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_champ_email_pr, "per_champ_email_pr");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_entry_email_pr, "per_entry_email_pr");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_coche_dispo_pr, "per_coche_dispo_pr");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_align_save_pr, "per_align_save_pr");
+  GLADE_HOOKUP_OBJECT (window_personnel, per_btnp_enregistrer_pr, "per_btnp_enregistrer_pr");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_tab_pr, "epn_tab_pr");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_align_res_av, "epn_align_res_av");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_carte_res_av, "epn_carte_res_av");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_hbox_res_av, "epn_hbox_res_av");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_vbox_res_av, "epn_vbox_res_av");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_sur_res_av, "epn_sur_res_av");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_stitre_res_av, "epn_stitre_res_av");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_t2_res_av, "epn_t2_res_av");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_hbox_chips_av, "epn_hbox_chips_av");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_chipa_dev_av, "epn_chipa_dev_av");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_chiptxt_dev_av, "epn_chiptxt_dev_av");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_chip_shell_av, "epn_chip_shell_av");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_chiptxt_shell_av, "epn_chiptxt_shell_av");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_img_res_av, "epn_img_res_av");
+  GLADE_HOOKUP_OBJECT (window_personnel, epn_tab_av, "epn_tab_av");
+
+  return window_personnel;
 }
 

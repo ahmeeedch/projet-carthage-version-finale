@@ -6,3 +6,4 @@ GtkWidget* create_window_connexion (void);
 GtkWidget* create_window_admin (void);
 GtkWidget* create_window_passager (void);
 GtkWidget* create_window_compte_bloque (void);
+GtkWidget* create_window_personnel (void);

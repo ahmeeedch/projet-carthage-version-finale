@@ -21,7 +21,7 @@
 #include "ui_anim.h"
 #include "ui_shell.h"
 #include "vol.h"
-
+#include "personnel.h"
 /* #####################################################################
  * 1. BACK : fonctions sur passagers.txt
  * ##################################################################### */
@@ -831,6 +831,33 @@ void bloque_fermer(void)
 
 /* ---------- validation ---------- */
 
+static Shell *shell_pn = NULL;
+
+void personnel_ouvrir(char *login)
+{
+    static const char *codes[] = {"pl", "vo", "pr", "av"};
+    static const char *sous[] = {"Vos vols confirmés et vos heures de vol",
+                                 "Vols à venir qui recherchent votre poste",
+                                 "Identité et coordonnées", "Recherche d'un avion"};
+    char nom[80], ini[3];
+    Membre m = chercher_membre(FICHIER_PERSONNEL, login);
+    GtkWidget *fen = create_window_personnel();
+
+    ui_habiller(fen);
+    sprintf(nom, "%s %s", m.prenom, m.nom);
+    sprintf(ini, "%c%c", m.prenom[0], m.nom[0]);
+    shell_pn = shell_attacher(fen, "epn", codes, sous, 4, nom, ini);
+    per_espace_ouvrir(fen, login);
+    shell_montrer(shell_pn);
+}
+
+void personnel_fermer(void)
+{
+    if (shell_pn == NULL) return;
+    shell_liberer(shell_pn);
+    shell_pn = NULL;
+    connexion_revenir();
+}
 void connexion_valider(void)
 {
     char login[32], mdp[32], role[16];
@@ -857,7 +884,16 @@ void connexion_valider(void)
         g_timeout_add(350, ouvrir_espace, NULL);
         return;
     }
-    p = chercher_passager(FICHIER_PASSAGERS, login);                   /* 3. passager : sa fiche */
+    p = chercher_passager(FICHIER_PASSAGERS, login); 
+    if (strcmp(role, "personnel") == 0) {
+        if (strcmp(chercher_membre(FICHIER_PERSONNEL, login).matricule, "-1") == 0) {
+            erreur("Aucune fiche pour ce matricule.", "cnx_entry_login");
+            return;
+        }
+        personnel_ouvrir(login);
+        gtk_widget_hide(fen_cnx);
+        return;
+    }                  /* 3. passager : sa fiche */
     if (strcmp(p.cin, "-1") == 0) { erreur("Aucune fiche passager pour cet identifiant.", "cnx_entry_login"); return; }
     if (p.bloque == 1) { bloque_afficher(p); return; }                 /* 4. compte suspendu */
     en_cours = TRUE;
@@ -1484,6 +1520,7 @@ void admin_ouvrir(void)
     ui_habiller(fen_adm);
     shell_adm = shell_attacher(fen_adm, "adm", codes, sous, 6, "admin", "AD");
     vol_admin_ouvrir(fen_adm);
+    per_admin_ouvrir(fen_adm);
     memset(&ong, 0, sizeof ong);
     for (i = 0; i < 4; i++) g_object_set_data(G_OBJECT(Wa(ONGLETS[i])), "index", GINT_TO_POINTER(i));
     gtk_widget_set_state(Wa(ONGLETS[0]), GTK_STATE_SELECTED);

@@ -99,6 +99,9 @@ void connexion_valider(void);     /* bouton « Se connecter » ou Entrée dans l
 void connexion_focus_mdp(void);   /* Entrée dans l'identifiant */
 void bloque_fermer(void);         /* bouton « Retour à la connexion » de window_compte_bloque */
 
+void personnel_ouvrir(char *login);
+void personnel_fermer(void);
+
 /* ===================== 3. espace administrateur ===================== */
 void     admin_ouvrir(void);
 void     admin_fermer(void);                       /* destroy de window_admin */
