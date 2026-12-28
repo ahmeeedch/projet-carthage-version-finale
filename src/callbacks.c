@@ -511,3 +511,197 @@ on_window_personnel_key_press_event (GtkWidget *widget, GdkEventKey *event, gpoi
 {
   return shell_touche (shell_de (widget), event);
 }
+/* ===================== MODULE : à copier à la fusion ===================== */
+
+#include "avion.h"
+
+void
+on_av_btnf_tous_clicked                (GtkButton *button,
+                                        gpointer user_data)
+{
+  av_tous ();
+}
+
+void
+on_av_btnp_rechercher_clicked          (GtkButton *button,
+                                        gpointer user_data)
+{
+  av_rechercher ();
+}
+
+void
+on_av_coche_tri_id_toggled             (GtkToggleButton *togglebutton,
+                                        gpointer user_data)
+{
+  if (gtk_toggle_button_get_active (togglebutton)) av_rechercher ();
+}
+
+void
+on_av_coche_tri_capacite_toggled       (GtkToggleButton *togglebutton,
+                                        gpointer user_data)
+{
+  if (gtk_toggle_button_get_active (togglebutton)) av_rechercher ();
+}
+
+void
+on_av_coche_tri_heures_toggled         (GtkToggleButton *togglebutton,
+                                        gpointer user_data)
+{
+  if (gtk_toggle_button_get_active (togglebutton)) av_rechercher ();
+}
+
+void
+on_av_coche_revision_depassee_toggled  (GtkToggleButton *togglebutton,
+                                        gpointer user_data)
+{
+  av_rechercher ();
+}
+
+void
+on_av_table_avions_row_activated       (GtkTreeView *treeview,
+                                        GtkTreePath *path,
+                                        GtkTreeViewColumn *column,
+                                        gpointer user_data)
+{
+  av_ligne_activee (path);
+}
+
+void
+on_av_btnf_actualiser_clicked          (GtkButton *button,
+                                        gpointer user_data)
+{
+  av_rechercher ();
+}
+
+void
+on_av_btn_maintenance_clicked          (GtkButton *button,
+                                        gpointer user_data)
+{
+  av_en_maintenance ();
+}
+
+void
+on_av_btn_ouvrir_clicked               (GtkButton *button,
+                                        gpointer user_data)
+{
+  av_ouvrir_selection ();
+}
+
+void
+on_av_btn_nouveau_clicked              (GtkButton *button,
+                                        gpointer user_data)
+{
+  av_nouveau ();
+}
+
+void
+on_av_btnp_ajouter_clicked             (GtkButton *button,
+                                        gpointer user_data)
+{
+  av_ajouter ();
+}
+
+void
+on_av_btn_modifier_clicked             (GtkButton *button,
+                                        gpointer user_data)
+{
+  av_modifier ();
+}
+
+void
+on_av_btnf_vider_clicked               (GtkButton *button,
+                                        gpointer user_data)
+{
+  av_vider ();
+}
+
+void
+on_av_btnd_supprimer_clicked           (GtkButton *button,
+                                        gpointer user_data)
+{
+  av_supprimer ();
+}
+
+void
+on_av_combo_vol_changed                (GtkComboBox *combobox,
+                                        gpointer user_data)
+{
+  av_vol_choisi ();
+}
+
+void
+on_av_btnp_avions_disponibles_clicked  (GtkButton *button,
+                                        gpointer user_data)
+{
+  av_disponibles ();
+}
+
+void
+on_av_coche_capacite_proche_toggled    (GtkToggleButton *togglebutton,
+                                        gpointer user_data)
+{
+  if (gtk_toggle_button_get_active (togglebutton)) av_disponibles ();
+}
+
+void
+on_av_coche_moins_heures_toggled       (GtkToggleButton *togglebutton,
+                                        gpointer user_data)
+{
+  if (gtk_toggle_button_get_active (togglebutton)) av_disponibles ();
+}
+
+void
+on_av_coche_exclure_revision_toggled   (GtkToggleButton *togglebutton,
+                                        gpointer user_data)
+{
+  av_disponibles ();
+}
+
+void
+on_av_table_dispo_cursor_changed       (GtkTreeView *treeview,
+                                        gpointer user_data)
+{
+  av_avion_choisi ();
+}
+
+void
+on_av_btn_selectionner_avion_clicked   (GtkButton *button,
+                                        gpointer user_data)
+{
+  av_affecter ();
+}
+
+void
+on_av_combo_int_avion_changed          (GtkComboBox *combobox,
+                                        gpointer user_data)
+{
+  av_historique ();
+}
+
+void
+on_av_combo_int_type_changed           (GtkComboBox *combobox,
+                                        gpointer user_data)
+{
+  av_type_choisi ();
+}
+
+void
+on_av_btnp_intervention_clicked        (GtkButton *button,
+                                        gpointer user_data)
+{
+  av_intervention ();
+}
+
+void
+on_av_entry_consultation_activate      (GtkEntry *entry,
+                                        gpointer user_data)
+{
+  av_consulter ();
+}
+
+void
+on_av_btnp_consultation_rechercher_clicked(GtkButton *button,
+                                        gpointer user_data)
+{
+  av_consulter ();
+}

@@ -22,6 +22,8 @@
 #include "ui_shell.h"
 #include "vol.h"
 #include "personnel.h"
+#include "avion.h"
+
 /* #####################################################################
  * 1. BACK : fonctions sur passagers.txt
  * ##################################################################### */
@@ -848,6 +850,7 @@ void personnel_ouvrir(char *login)
     sprintf(ini, "%c%c", m.prenom[0], m.nom[0]);
     shell_pn = shell_attacher(fen, "epn", codes, sous, 4, nom, ini);
     per_espace_ouvrir(fen, login);
+    av_espace_ouvrir(fen);
     shell_montrer(shell_pn);
 }
 
@@ -1521,6 +1524,7 @@ void admin_ouvrir(void)
     shell_adm = shell_attacher(fen_adm, "adm", codes, sous, 6, "admin", "AD");
     vol_admin_ouvrir(fen_adm);
     per_admin_ouvrir(fen_adm);
+    av_admin_ouvrir(fen_adm);
     memset(&ong, 0, sizeof ong);
     for (i = 0; i < 4; i++) g_object_set_data(G_OBJECT(Wa(ONGLETS[i])), "index", GINT_TO_POINTER(i));
     gtk_widget_set_state(Wa(ONGLETS[0]), GTK_STATE_SELECTED);
