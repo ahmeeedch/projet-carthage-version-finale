@@ -705,3 +705,127 @@ on_av_btnp_consultation_rechercher_clicked(GtkButton *button,
 {
   av_consulter ();
 }
+/* ===================== MODULE : à copier à la fusion ===================== */
+
+#include "aeroport.h"
+
+void
+on_ae_entry_recherche_changed          (GtkEditable *editable,
+                                        gpointer user_data)
+{
+  ae_rechercher ();
+}
+
+void
+on_ae_combo_filtre_changed             (GtkComboBox *combobox,
+                                        gpointer user_data)
+{
+  ae_rechercher ();
+}
+
+void
+on_ae_btnp_nouveau_clicked             (GtkButton *button,
+                                        gpointer user_data)
+{
+  ae_nouveau ();
+}
+
+void
+on_ae_btnf_modifier_clicked            (GtkButton *button,
+                                        gpointer user_data)
+{
+  ae_modifier ();
+}
+
+void
+on_ae_table_liste_row_activated        (GtkTreeView *treeview,
+                                        GtkTreePath *path,
+                                        GtkTreeViewColumn *column,
+                                        gpointer user_data)
+{
+  ae_ligne_activee (path);
+}
+
+void
+on_ae_btnf_reset_clicked               (GtkButton *button,
+                                        gpointer user_data)
+{
+  ae_reinitialiser ();
+}
+
+void
+on_ae_btnp_enregistrer_clicked         (GtkButton *button,
+                                        gpointer user_data)
+{
+  ae_enregistrer ();
+}
+
+void
+on_ae_btnf_vider_clicked               (GtkButton *button,
+                                        gpointer user_data)
+{
+  ae_vider ();
+}
+
+void
+on_ae_btnd_supprimer_clicked           (GtkButton *button,
+                                        gpointer user_data)
+{
+  ae_supprimer ();
+}
+
+void
+on_ae_table_vols_cursor_changed        (GtkTreeView *treeview,
+                                        gpointer user_data)
+{
+  ae_vol_choisi ();
+}
+
+void
+on_ae_combo_affect_changed             (GtkComboBox *combobox,
+                                        gpointer user_data)
+{
+  ae_controler_affectation ();
+}
+
+void
+on_ae_btnp_affecter_clicked            (GtkButton *button,
+                                        gpointer user_data)
+{
+  ae_affecter ();
+}
+
+void
+on_ae_combo_periode_changed            (GtkComboBox *combobox,
+                                        gpointer user_data)
+{
+  ae_statistiques ();
+}
+
+void
+on_ae_entry_jour_activate              (GtkEntry *entry,
+                                        gpointer user_data)
+{
+  ae_charge ();
+}
+
+void
+on_ae_btn_voir_clicked                 (GtkButton *button,
+                                        gpointer user_data)
+{
+  ae_charge ();
+}
+
+void
+on_ae_entry_e_mot_changed              (GtkEditable *editable,
+                                        gpointer user_data)
+{
+  ae_espace_rechercher ();
+}
+
+void
+on_ae_table_e_liste_cursor_changed     (GtkTreeView *treeview,
+                                        gpointer user_data)
+{
+  ae_espace_details ();
+}

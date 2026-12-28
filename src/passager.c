@@ -23,6 +23,7 @@
 #include "vol.h"
 #include "personnel.h"
 #include "avion.h"
+#include "aeroport.h"
 
 /* #####################################################################
  * 1. BACK : fonctions sur passagers.txt
@@ -1525,6 +1526,7 @@ void admin_ouvrir(void)
     vol_admin_ouvrir(fen_adm);
     per_admin_ouvrir(fen_adm);
     av_admin_ouvrir(fen_adm);
+    ae_admin_ouvrir(fen_adm);
     memset(&ong, 0, sizeof ong);
     for (i = 0; i < 4; i++) g_object_set_data(G_OBJECT(Wa(ONGLETS[i])), "index", GINT_TO_POINTER(i));
     gtk_widget_set_state(Wa(ONGLETS[0]), GTK_STATE_SELECTED);
@@ -1762,12 +1764,13 @@ void espace_enregistrer_profil(void)
 
 void espace_ouvrir(const char *identifiant)
 {
-    static const char *codes[] = {"fi", "pr", "vo", "re"};
+    static const char *codes[] = {"fi", "pr", "vo", "re", "ae"};
     static const char *sous[] = {
         "Votre solde, votre niveau et vos avantages",
         "Identité et coordonnées",
         "Recherche par ville et par date — module 2",
         "Consulter et modifier vos réservations — module 3",
+	"Recherche par ville ou par code IATA",
     };
     static const char *fichiers[] = {"carte_standard.png", "carte_silver.png", "carte_gold.png", "carte_platinum.png"};
     char nom[128], ini[8];
@@ -1779,10 +1782,11 @@ void espace_ouvrir(const char *identifiant)
     ui_habiller(fen_esp);
     g_snprintf(nom, sizeof nom, "%s %s", moi.prenom, moi.nom);
     g_snprintf(ini, sizeof ini, "%c%c", moi.prenom[0], moi.nom[0]);
-    shell_esp = shell_attacher(fen_esp, "esp", codes, sous, 4, nom, ini);
+    shell_esp = shell_attacher(fen_esp, "esp", codes, sous, 5, nom, ini);
     g_snprintf(shell_esp->titres[0], sizeof shell_esp->titres[0], "Bonjour, %s", moi.prenom);   /* « Bonjour, Rania » */
     shell_esp->montree = page_montree;
     vol_espace_ouvrir(fen_esp);
+    ae_espace_ouvrir(fen_esp);
     g_signal_connect(We("pas_cartefid_dessin"), "expose-event", G_CALLBACK(carte_expose), NULL);
     fidelite_remplir();
     profil_remplir();
